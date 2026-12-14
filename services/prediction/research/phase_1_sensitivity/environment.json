@@ -1,0 +1,13 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "executable": "/opt/anaconda3/bin/python",
+  "torch": "2.14.1",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "git_branch": "onboarding-redesign",
+  "git_commit": "afc4e3f48799a3b8a10de526a85fec199cbbea5c",
+  "git_status_at_execution": "## onboarding-redesign...origin/onboarding-redesign\n?? services/prediction/research/phase_1_sensitivity/"
+}

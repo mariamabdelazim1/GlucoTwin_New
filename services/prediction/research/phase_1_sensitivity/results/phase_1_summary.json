@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "result_label": "Phase 1 isolated research simulation under the Phase 0.5 authorized dataset-hash override.",
+  "elapsed_seconds": 208.38127374649048,
+  "reproduction": {
+    "native_vs_stateful_announced_max_abs_mg_dl": 0.0,
+    "native_vs_stateful_announced_mean_abs_mg_dl": 0.0,
+    "zero_perturbation_repeat_max_abs_mg_dl": 0.0,
+    "zero_perturbation_repeat_failures": [],
+    "tolerance_mg_dl": 0.0001,
+    "passed": true
+  },
+  "selected_episodes": 184,
+  "development_episodes": 136,
+  "validation_episodes": 48,
+  "test_episodes": 0,
+  "fixed_subset_selected_on_development": [],
+  "compensation_pairs": [
+    [
+      "f01",
+      "si3"
+    ],
+    [
+      "egp0",
+      "si2"
+    ],
+    [
+      "f01",
+      "si2"
+    ],
+    [
+      "si1",
+      "tmax_i"
+    ],
+    [
+      "si2",
+      "si3"
+    ],
+    [
+      "f01",
+      "tmax_i"
+    ],
+    [
+      "si1",
+      "si2"
+    ]
+  ],
+  "sobol_status": "not_run; Morris-style screening prioritized; independent-input Sobol would not represent correlated GRU outputs",
+  "failures_or_limitations": [
+    "No calibrated measurement-noise model",
+    "Overlapping temporal observations remain correlated",
+    "Global screening uses one base point per patient",
+    "Inference-time fixing does not represent retraining"
+  ]
+}

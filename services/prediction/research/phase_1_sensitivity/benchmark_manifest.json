@@ -1,0 +1,181 @@
+{
+  "result_label": "Phase 1 isolated research simulation under the Phase 0.5 authorized dataset-hash override.",
+  "seed": 42,
+  "repository_commit": "afc4e3f48799a3b8a10de526a85fec199cbbea5c",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "splits_used": [
+    "development",
+    "validation"
+  ],
+  "test_rows_used": 0,
+  "selected_episode_count": 184,
+  "selected_by_split": {
+    "development": 136,
+    "validation": 48
+  },
+  "selected_by_patient": [
+    {
+      "split": "development",
+      "patient_id": "adolescent#001",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adolescent#002",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adolescent#004",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adolescent#005",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adolescent#007",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adolescent#010",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adult#004",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adult#005",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adult#006",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adult#007",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adult#008",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "adult#009",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "child#002",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "child#004",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "child#005",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "child#007",
+      "episodes": 8
+    },
+    {
+      "split": "development",
+      "patient_id": "child#009",
+      "episodes": 8
+    },
+    {
+      "split": "validation",
+      "patient_id": "adolescent#003",
+      "episodes": 8
+    },
+    {
+      "split": "validation",
+      "patient_id": "adolescent#006",
+      "episodes": 8
+    },
+    {
+      "split": "validation",
+      "patient_id": "adult#003",
+      "episodes": 8
+    },
+    {
+      "split": "validation",
+      "patient_id": "adult#010",
+      "episodes": 8
+    },
+    {
+      "split": "validation",
+      "patient_id": "child#003",
+      "episodes": 8
+    },
+    {
+      "split": "validation",
+      "patient_id": "child#010",
+      "episodes": 8
+    }
+  ],
+  "selection_file": "results/selected_episodes.csv",
+  "candidate_file": "results/eligible_episode_candidates.parquet",
+  "condition_definitions": {
+    "fasting": "no consumed carbohydrate or bolus in preceding 4h",
+    "overnight": "origin hour 00:00-05:59",
+    "post_meal": "consumed carbohydrate >0 in preceding 2h",
+    "recent_bolus": "bolus >0 in preceding 2h",
+    "basal_dominated": "same operational criterion as fasting",
+    "starting_low": "origin CGM <70",
+    "starting_normal": "origin CGM 70-180 inclusive",
+    "starting_high": "origin CGM >180",
+    "basal_low_middle_high": "origin basal rate split by development+validation tertiles"
+  },
+  "patient_balance": "at most eight greedily condition-covering episodes per patient; deterministic random tie breaks",
+  "future_contract": "recorded basal, bolus, consumed carbohydrate; no future CGM correction or parameter refresh",
+  "fixed_subset_selected_on_development": [],
+  "compensation_pairs": [
+    [
+      "f01",
+      "si3"
+    ],
+    [
+      "egp0",
+      "si2"
+    ],
+    [
+      "f01",
+      "si2"
+    ],
+    [
+      "si1",
+      "tmax_i"
+    ],
+    [
+      "si2",
+      "si3"
+    ],
+    [
+      "f01",
+      "tmax_i"
+    ],
+    [
+      "si1",
+      "si2"
+    ]
+  ]
+}
