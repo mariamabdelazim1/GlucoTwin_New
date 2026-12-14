@@ -1,0 +1,292 @@
+{
+  "locked_selection": {
+    "selection_source": "patient-disjoint inner development only",
+    "inner_validation_patients": [
+      "adolescent#001",
+      "adolescent#007",
+      "adult#006",
+      "child#002"
+    ],
+    "selected_population_lambda": 0.0001,
+    "selected_weak_lambda": 0.0001,
+    "selected_residual_lambda": 0.0001,
+    "best_phase2b": "B2",
+    "best_phase2b_config": {
+      "lambda_weak": 0.0001
+    },
+    "best_d": "D1",
+    "best_d_config": {
+      "lambda_residual": 0.0001
+    },
+    "full_epochs": 4,
+    "shortlisted_three_seed_models": [
+      "A1",
+      "B2",
+      "C",
+      "D1"
+    ],
+    "final_seeds": [
+      42,
+      123,
+      456
+    ],
+    "primary_outcomes": [
+      "patient-macro 120-minute forecast MAE",
+      "patient-macro 24-hour open-loop trajectory MAE",
+      "patient-macro 48-hour open-loop trajectory MAE"
+    ],
+    "engineering_noninferiority_margin": "development-derived descriptive margin: 1.0 mg/dL at 120 min and 2.0 mg/dL at 24/48 h; not clinically validated",
+    "validation_locked": true,
+    "test_prohibited": true
+  },
+  "runs": [
+    {
+      "run_id": "final_A1_seed42_p0_w0_r0",
+      "model": "A1",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07160618901252747,
+      "epochs": 4,
+      "runtime_seconds": 21.470600843429565,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_A1_seed42_p0_w0_r0.pt",
+      "checkpoint_sha256": "d622c576626eba3acfc77b763c0644b47ec814d0e5d50a3c1dc022ee7d207bf0"
+    },
+    {
+      "run_id": "final_A1_seed123_p0_w0_r0",
+      "model": "A1",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_selection_total": 0.07155948877334595,
+      "epochs": 4,
+      "runtime_seconds": 20.950852870941162,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_A1_seed123_p0_w0_r0.pt",
+      "checkpoint_sha256": "37946cdfd56f4b654e38dbb792330476d00145135e96d9e63ea6640ebe88dd27"
+    },
+    {
+      "run_id": "final_A1_seed456_p0_w0_r0",
+      "model": "A1",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_selection_total": 0.07132031954824924,
+      "epochs": 4,
+      "runtime_seconds": 21.013049840927124,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_A1_seed456_p0_w0_r0.pt",
+      "checkpoint_sha256": "b5563a1619dd9f3903bc1d041a3a6ff21ba3c6a3f491dedc0ea2cb476d0cb5aa"
+    },
+    {
+      "run_id": "final_B1_seed42_p0.0001_w0_r0",
+      "model": "B1",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07163640297949314,
+      "epochs": 4,
+      "runtime_seconds": 22.206280946731567,
+      "config": {
+        "lambda_population": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_B1_seed42_p0.0001_w0_r0.pt",
+      "checkpoint_sha256": "5c500eea5249b7bda5e829417fd36c4142cbb4be41ea914cafed70cae4a6fb21"
+    },
+    {
+      "run_id": "final_B2_seed42_p0_w0.0001_r0",
+      "model": "B2",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07161127962172031,
+      "epochs": 4,
+      "runtime_seconds": 21.917794704437256,
+      "config": {
+        "lambda_weak": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_B2_seed42_p0_w0.0001_r0.pt",
+      "checkpoint_sha256": "e0bfee13eb664d567805faac0d6a043e9c1d8713753339509a3bcb25123a84a8"
+    },
+    {
+      "run_id": "final_B2_seed123_p0_w0.0001_r0",
+      "model": "B2",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_selection_total": 0.0715683065354824,
+      "epochs": 4,
+      "runtime_seconds": 20.9122531414032,
+      "config": {
+        "lambda_weak": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_B2_seed123_p0_w0.0001_r0.pt",
+      "checkpoint_sha256": "9050188c7fcc4bfe8649a2e4fab9d76fdd28343270247ab8f5c06d5f253037f9"
+    },
+    {
+      "run_id": "final_B2_seed456_p0_w0.0001_r0",
+      "model": "B2",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_selection_total": 0.07132401876151562,
+      "epochs": 4,
+      "runtime_seconds": 20.894407033920288,
+      "config": {
+        "lambda_weak": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_B2_seed456_p0_w0.0001_r0.pt",
+      "checkpoint_sha256": "fb842e1db4777c5c6d5bc07e972ef72d0ac7240e8e0946944ccfa13c9edaa698"
+    },
+    {
+      "run_id": "final_B3_seed42_p0.0001_w0.0001_r0",
+      "model": "B3",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07164168357849121,
+      "epochs": 4,
+      "runtime_seconds": 21.84233593940735,
+      "config": {
+        "lambda_population": 0.0001,
+        "lambda_weak": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_B3_seed42_p0.0001_w0.0001_r0.pt",
+      "checkpoint_sha256": "dfdba78c6bf95184afaeffe5e5fb0a61b0daea622bf3966e4e9b5b0d532840ef"
+    },
+    {
+      "run_id": "final_C_seed42_p0_w0_r0",
+      "model": "C",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07335053384304047,
+      "epochs": 4,
+      "runtime_seconds": 20.75015616416931,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_C_seed42_p0_w0_r0.pt",
+      "checkpoint_sha256": "e7b56e842e67cee9614d8e9876086b6a5d91bc7e9ac82dd10933567587080b9e"
+    },
+    {
+      "run_id": "final_C_seed123_p0_w0_r0",
+      "model": "C",
+      "seed": 123,
+      "best_epoch": 1,
+      "best_selection_total": 0.07353418134152889,
+      "epochs": 4,
+      "runtime_seconds": 21.11233401298523,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_C_seed123_p0_w0_r0.pt",
+      "checkpoint_sha256": "115d00965a81befbcce375cbf6e02c18a05b4b5a519113953b31d64825fe494c"
+    },
+    {
+      "run_id": "final_C_seed456_p0_w0_r0",
+      "model": "C",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_selection_total": 0.07338054850697517,
+      "epochs": 4,
+      "runtime_seconds": 20.788259983062744,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_C_seed456_p0_w0_r0.pt",
+      "checkpoint_sha256": "15245eb3edea0e67d9eaa667cfcf4410812b5f1f57d2f67fb54a98f646bdf921"
+    },
+    {
+      "run_id": "final_D0_seed42_p0_w0_r0",
+      "model": "D0",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07299132272601128,
+      "epochs": 4,
+      "runtime_seconds": 21.246225833892822,
+      "config": {},
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_D0_seed42_p0_w0_r0.pt",
+      "checkpoint_sha256": "957afae2fcd31e5b9805eb7df8da5ec56c22d68f7e0b486ee1cd86ca7e1d5f60"
+    },
+    {
+      "run_id": "final_D1_seed42_p0_w0_r0.0001",
+      "model": "D1",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07299162819981575,
+      "epochs": 4,
+      "runtime_seconds": 20.856886863708496,
+      "config": {
+        "lambda_residual": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_D1_seed42_p0_w0_r0.0001.pt",
+      "checkpoint_sha256": "8ae006f295300a8cad3f4be0ecf5b94f3c720bcc63bec438589e0224e0ac8901"
+    },
+    {
+      "run_id": "final_D1_seed123_p0_w0_r0.0001",
+      "model": "D1",
+      "seed": 123,
+      "best_epoch": 1,
+      "best_selection_total": 0.07330784574151039,
+      "epochs": 4,
+      "runtime_seconds": 21.203986167907715,
+      "config": {
+        "lambda_residual": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_D1_seed123_p0_w0_r0.0001.pt",
+      "checkpoint_sha256": "eddd28e9b86490e5acacb9828305bcdf74bec0f908980a240544175fa9f571d0"
+    },
+    {
+      "run_id": "final_D1_seed456_p0_w0_r0.0001",
+      "model": "D1",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_selection_total": 0.07306641340255737,
+      "epochs": 4,
+      "runtime_seconds": 21.07146906852722,
+      "config": {
+        "lambda_residual": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_D1_seed456_p0_w0_r0.0001.pt",
+      "checkpoint_sha256": "67c524bc01ab815180307a13046cd21692b1b22b9e7e4552b85065045677edc4"
+    },
+    {
+      "run_id": "final_D2_seed42_p0_w0.0001_r0.0001",
+      "model": "D2",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_selection_total": 0.07300072908401489,
+      "epochs": 4,
+      "runtime_seconds": 20.779696941375732,
+      "config": {
+        "lambda_weak": 0.0001,
+        "lambda_residual": 0.0001
+      },
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_2_regularization/checkpoints/final_D2_seed42_p0_w0.0001_r0.0001.pt",
+      "checkpoint_sha256": "dfd51da872c73089809c1bf9d432b41b2df46473a0688ef213bc329bf82cfc85"
+    }
+  ],
+  "development_patients": 17,
+  "training_windows": 2176,
+  "validation_used": false,
+  "test_used": false
+}

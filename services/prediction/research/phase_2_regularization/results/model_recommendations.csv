@@ -1,0 +1,6 @@
+candidate,decision,reason
+A0,retain production baseline,No experimental candidate delivered consistent material improvement across primary outcomes and patients.
+B2,"research-equivalent, do not promote",Weak-direction penalty selected on development but validation performance is effectively identical to matched A1; it does not add observational information.
+B1/B3,follow-up only,"Single-seed validation is slightly better, but these were not the locked development winner and lack three-seed confirmation."
+C,reject pure five-output architecture,Shared SI worsened short- and long-horizon validation accuracy despite reducing intrinsic coordinate count.
+D1,do not promote,Residual flexibility did not recover A1 accuracy in four training epochs and introduced seed variability without a compensating validation benefit.

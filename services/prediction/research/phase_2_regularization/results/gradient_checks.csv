@@ -1,0 +1,9 @@
+model,shape_ok,finite_parameters,bounds_ok,finite_prediction,finite_all_gradients,shared_relationship_ok,zero_sum_residual_max,reload_max_abs,loss,controlled_initial_loss,controlled_final_loss,controlled_loss_reduced,extreme_logits_bounds_ok,passed
+A1,True,True,True,True,True,True,0.0,0.0,0.05612922087311745,0.05803076922893524,0.05696205794811249,True,True,True
+B1,True,True,True,True,True,True,0.0,0.0,0.05918034911155701,0.05803076922893524,0.05696205794811249,True,True,True
+B2,True,True,True,True,True,True,0.0,0.0,0.05186361446976662,0.05803076922893524,0.05696205794811249,True,True,True
+B3,True,True,True,True,True,True,0.0,0.0,0.05234485864639282,0.05803076922893524,0.05696205794811249,True,True,True
+C,True,True,True,True,True,True,0.0,0.0,0.12961959838867188,0.13239189982414246,0.12463553249835968,True,True,True
+D0,True,True,True,True,True,True,0.0,0.0,0.1259395182132721,0.13239213824272156,0.12366290390491486,True,True,True
+D1,True,True,True,True,True,True,0.0,0.0,0.14446914196014404,0.13239213824272156,0.12366290390491486,True,True,True
+D2,True,True,True,True,True,True,0.0,0.0,0.13842926919460297,0.13239213824272156,0.12366290390491486,True,True,True

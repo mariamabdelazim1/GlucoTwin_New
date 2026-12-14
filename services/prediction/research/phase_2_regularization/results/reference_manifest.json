@@ -1,0 +1,13 @@
+{
+  "windows": 2176,
+  "patients": 17,
+  "inner_validation_patients": [
+    "adolescent#001",
+    "adolescent#007",
+    "adult#006",
+    "child#002"
+  ],
+  "training_windows": 1664,
+  "selection_windows": 512,
+  "equal_windows_per_patient": true
+}

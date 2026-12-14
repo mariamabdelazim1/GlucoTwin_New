@@ -1,0 +1,14 @@
+{
+  "phase1_exact_reproduction": {
+    "native_vs_stateful_announced_max_abs_mg_dl": 0.0,
+    "native_vs_stateful_announced_mean_abs_mg_dl": 0.0,
+    "zero_perturbation_repeat_max_abs_mg_dl": 0.0,
+    "zero_perturbation_repeat_failures": [],
+    "tolerance_mg_dl": 0.0001,
+    "passed": true
+  },
+  "phase2_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "phase2_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "production_checkpoint_unchanged": true,
+  "test_used": false
+}

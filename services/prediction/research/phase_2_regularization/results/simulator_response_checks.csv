@@ -1,0 +1,16 @@
+model,stimulus,episodes,mean_120min_response_mg_dl,median_120min_response_mg_dl,expected_direction,expected_direction_fraction,mean_absolute_response_mg_dl,nonfinite
+A0,basal_insulin_plus_10_percent,48,-0.5898493,-0.47259903,negative,1.0,0.16101366,0
+A0,bolus_insulin_plus_10_percent,48,-0.602555,0.0,negative,0.1875,0.19850396,0
+A0,carbohydrate_plus_10_percent,48,1.0012347,0.0,positive,0.1875,0.40383112,0
+A1,basal_insulin_plus_10_percent,48,-0.60317916,-0.47948837,negative,1.0,0.16493724,0
+A1,bolus_insulin_plus_10_percent,48,-0.6162071,0.0,negative,0.1875,0.20683195,0
+A1,carbohydrate_plus_10_percent,48,0.98626184,0.0,positive,0.1875,0.4019159,0
+B2,basal_insulin_plus_10_percent,48,-0.60315657,-0.4796486,negative,1.0,0.16492756,0
+B2,bolus_insulin_plus_10_percent,48,-0.61619806,0.0,negative,0.1875,0.20680696,0
+B2,carbohydrate_plus_10_percent,48,0.9863529,0.0,positive,0.1875,0.40192735,0
+C,basal_insulin_plus_10_percent,48,-0.6889455,-0.49853134,negative,1.0,0.18999802,0
+C,bolus_insulin_plus_10_percent,48,-0.63005906,0.0,negative,0.1875,0.21760674,0
+C,carbohydrate_plus_10_percent,48,0.99102974,0.0,positive,0.1875,0.41123194,0
+D1,basal_insulin_plus_10_percent,48,-0.67624885,-0.50030136,negative,1.0,0.18615097,0
+D1,bolus_insulin_plus_10_percent,48,-0.62264603,0.0,negative,0.1875,0.2139979,0
+D1,carbohydrate_plus_10_percent,48,0.9909461,0.0,positive,0.1875,0.4088201,0

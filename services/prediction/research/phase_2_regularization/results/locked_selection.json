@@ -1,0 +1,40 @@
+{
+  "selection_source": "patient-disjoint inner development only",
+  "inner_validation_patients": [
+    "adolescent#001",
+    "adolescent#007",
+    "adult#006",
+    "child#002"
+  ],
+  "selected_population_lambda": 0.0001,
+  "selected_weak_lambda": 0.0001,
+  "selected_residual_lambda": 0.0001,
+  "best_phase2b": "B2",
+  "best_phase2b_config": {
+    "lambda_weak": 0.0001
+  },
+  "best_d": "D1",
+  "best_d_config": {
+    "lambda_residual": 0.0001
+  },
+  "full_epochs": 4,
+  "shortlisted_three_seed_models": [
+    "A1",
+    "B2",
+    "C",
+    "D1"
+  ],
+  "final_seeds": [
+    42,
+    123,
+    456
+  ],
+  "primary_outcomes": [
+    "patient-macro 120-minute forecast MAE",
+    "patient-macro 24-hour open-loop trajectory MAE",
+    "patient-macro 48-hour open-loop trajectory MAE"
+  ],
+  "engineering_noninferiority_margin": "development-derived descriptive margin: 1.0 mg/dL at 120 min and 2.0 mg/dL at 24/48 h; not clinically validated",
+  "validation_locked": true,
+  "test_prohibited": true
+}

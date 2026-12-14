@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "architecture": "two-layer GRU(4->64), pooled 15-minute history plus origin, 128-d encoding, 64-d SiLU head, seven bounded log parameters",
+  "input_features": [
+    "cgm_mg_dl",
+    "basal_rate_u_per_hour",
+    "bolus_u",
+    "carbs_g"
+  ],
+  "history_steps": 288,
+  "training_horizon_steps": 24,
+  "hard_bounds": {
+    "lower": [
+      0.00019999999494757503,
+      4.999999873689376e-05,
+      0.0010000000474974513,
+      15.0,
+      10.0,
+      0.0020000000949949026,
+      0.0010000000474974513
+    ],
+    "upper": [
+      0.019999999552965164,
+      0.004999999888241291,
+      0.10000000149011612,
+      180.0,
+      180.0,
+      0.05000000074505806,
+      0.029999999329447746
+    ]
+  },
+  "differentiable_simulator": "float32 RK4, 5 substeps per five-minute interval",
+  "verified_parent_loss": "0.5 normalized MSE + 0.5 normalized Huber + 1e-4 nominal log-parameter prior",
+  "existing_regularization": [
+    "GRU dropout=0.1 between layers",
+    "AdamW weight_decay=1e-5 in parent",
+    "1e-4 nominal log-parameter prior in verified parent"
+  ],
+  "exact_current_finetune_loss": "unavailable; checkpoint says high_weight=2.0 while optimize.py header says 1.25x",
+  "optimizer": "AdamW; Phase 2 matched lr=0.00025, weight_decay=1e-5",
+  "gradient_clip_norm": 1.0,
+  "checkpoint_config": {
+    "data": "model_ready_5min_cleaned.parquet",
+    "out": "results/weighted_2x",
+    "epochs": 15,
+    "min_epochs": 5,
+    "patience": 5,
+    "batch_size": 2048,
+    "lr": 0.00025,
+    "weight_kg": 70.0,
+    "substeps": 5,
+    "seed": 42,
+    "threads": 1,
+    "compile": true,
+    "resume": false,
+    "high_weight": 2.0,
+    "recent_raw": false,
+    "finetune_lr": 0.00025,
+    "finetune_max_epochs": 15,
+    "training_mode": "fine_tune"
+  },
+  "split_counts": {
+    "development": 17,
+    "validation": 6,
+    "testing": 6
+  },
+  "patient_overlap": false,
+  "current_checkpoint_validation_previously_exposed": true,
+  "test_loaded_or_used": false,
+  "mps_available": true,
+  "cuda_available": false,
+  "selected_device": "cpu",
+  "device_reason": "measured differentiable batch CPU 0.49s versus MPS 1.32s; CPU gradient path reliable",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "torch": "2.14.1",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "phase1_si3_vif_discrepancy": {
+    "recommendation_text_approx": 19.7,
+    "raw_validation_24h": 16.022572,
+    "source_of_truth": "raw parameter_identifiability.csv"
+  },
+  "limitations": [
+    "exact current fine-tune implementation absent",
+    "checkpoint-recorded original dataset bytes unavailable",
+    "current validation patients were used by original checkpoint selection"
+  ]
+}

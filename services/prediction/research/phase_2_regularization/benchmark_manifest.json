@@ -1,0 +1,18 @@
+{
+  "branch": "onboarding-redesign",
+  "starting_commit": "32a7c96",
+  "production_checkpoint": "services/prediction/baseline/model.pt",
+  "production_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "dataset": "services/prediction/model_ready_5min.parquet",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "authorized_hash_override": "exact Phase 0.5 expected/actual pair only",
+  "splits": {"development": 17, "validation": 6, "testing": 6},
+  "testing_loaded": false,
+  "forecast_scenarios": ["known_future_inputs", "deployment_no_new_events"],
+  "forecast_horizons_minutes": [30, 60, 90, 120, 180, 240],
+  "open_loop_horizons_hours": [2, 4, 6, 12, 24, 48],
+  "open_loop_contract": "recorded basal, bolus, consumed carbohydrate; no future CGM correction, reset, alignment, parameter refresh, or correction mechanism",
+  "baseline_reproduction_tolerance_mg_dl": 0.0001,
+  "phase1_si3_vif_discrepancy": "Raw validation 24-hour value 16.022572 is authoritative; Phase 1 recommendation prose approximately 19.7 is incorrect.",
+  "privacy": "Synthetic patient identifiers only; large predictions and checkpoints remain ignored and local."
+}

@@ -1,0 +1,22 @@
+{
+  "validation_patients": 6,
+  "forecast_origins": 1425,
+  "forecast_origins_per_patient": {
+    "adolescent#003": 256,
+    "adolescent#006": 256,
+    "adult#003": 256,
+    "adult#010": 256,
+    "child#010": 256,
+    "child#003": 145
+  },
+  "open_loop_episodes": 48,
+  "open_loop_per_patient": {
+    "adolescent#003": 8,
+    "adolescent#006": 8,
+    "adult#003": 8,
+    "adult#010": 8,
+    "child#003": 8,
+    "child#010": 8
+  },
+  "test_patients_loaded": 0
+}
