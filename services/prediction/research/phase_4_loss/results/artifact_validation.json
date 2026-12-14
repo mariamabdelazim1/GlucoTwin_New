@@ -1,0 +1,22 @@
+{
+  "all_passed": true,
+  "checks": {
+    "branch": true,
+    "head": true,
+    "source_checkpoint_unchanged": true,
+    "source_dataset_unchanged": true,
+    "compact_results": true,
+    "final_checkpoints": true,
+    "figures": true,
+    "figure_source_tables": true,
+    "forecast_origins": true,
+    "open_loop_episodes": true,
+    "test_not_used": true,
+    "production_paths_unmodified": true,
+    "all_csv_json_parse": true
+  },
+  "parse_failures": [],
+  "git_status_at_precommit_validation": [
+    "?? services/prediction/research/phase_4_loss/"
+  ]
+}

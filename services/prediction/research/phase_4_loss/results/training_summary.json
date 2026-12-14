@@ -1,0 +1,345 @@
+{
+  "locked_selection": {
+    "locked_before_validation": true,
+    "selection_source": "patient-disjoint development only",
+    "inner_training_patients": 13,
+    "inner_training_windows": 1664,
+    "inner_selection_patients": [
+      "adolescent#001",
+      "adolescent#007",
+      "adult#006",
+      "child#002"
+    ],
+    "inner_selection_windows": 512,
+    "component_configs": {
+      "A1": {},
+      "L1": {
+        "horizon_strength": 1.0
+      },
+      "L2": {
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "L3": {
+        "asym_strength": 0.25
+      },
+      "L4": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "L5": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473,
+        "asym_strength": 0.25
+      }
+    },
+    "selected_epochs": 4,
+    "candidate_epochs": [
+      4,
+      8,
+      12,
+      20
+    ],
+    "budget_mean_selection_base": {
+      "4": 0.07888493811090787,
+      "8": 0.08074743549029033,
+      "12": 0.08170529827475548,
+      "20": 0.08871974671880405
+    },
+    "final_models": [
+      "A1",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "final_seeds": [
+      42,
+      123,
+      456
+    ],
+    "thresholds": {
+      "hypoglycemia_recall_or_f1_absolute_improvement": 0.05,
+      "precision_deterioration": 0.05,
+      "false_alerts_per_patient_day_increase": 0.25,
+      "mae_120_deterioration_mg_dl": 0.5,
+      "open_loop_deterioration_mg_dl": 1.0,
+      "bias_floor_change_mg_dl": -2.0
+    },
+    "test_prohibited": true
+  },
+  "runs": [
+    {
+      "run_id": "final_A1_44136fa3_seed42_epochs4",
+      "model": "A1",
+      "seed": 42,
+      "epochs": 4,
+      "config": {},
+      "runtime_seconds": 22.18535804748535,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_A1_44136fa3_seed42_epochs4.pt",
+      "checkpoint_sha256": "fef04390906d01bb98415f5b80f3fdd9978af1d2f7b93be8e8ce00eebba77401"
+    },
+    {
+      "run_id": "final_A1_44136fa3_seed123_epochs4",
+      "model": "A1",
+      "seed": 123,
+      "epochs": 4,
+      "config": {},
+      "runtime_seconds": 22.2791531085968,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_A1_44136fa3_seed123_epochs4.pt",
+      "checkpoint_sha256": "45c68d9f19af6064d633f2efd3eaa1c17f1538c2b909dab5bd900d4560e0c765"
+    },
+    {
+      "run_id": "final_A1_44136fa3_seed456_epochs4",
+      "model": "A1",
+      "seed": 456,
+      "epochs": 4,
+      "config": {},
+      "runtime_seconds": 20.473636150360107,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_A1_44136fa3_seed456_epochs4.pt",
+      "checkpoint_sha256": "06dc78c251790c018b2887eae8f50993f4d45d7d06afb1ee552028c0d26213de"
+    },
+    {
+      "run_id": "final_L1_8e4cb693_seed42_epochs4",
+      "model": "L1",
+      "seed": 42,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0
+      },
+      "runtime_seconds": 21.477355003356934,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L1_8e4cb693_seed42_epochs4.pt",
+      "checkpoint_sha256": "2872e8716be35cb513a6bd91480902c5246996384c78172b7a297e05960944a0"
+    },
+    {
+      "run_id": "final_L1_8e4cb693_seed123_epochs4",
+      "model": "L1",
+      "seed": 123,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0
+      },
+      "runtime_seconds": 22.286359786987305,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L1_8e4cb693_seed123_epochs4.pt",
+      "checkpoint_sha256": "81ffcddea515ca370081f37406eb9a169440c4051b335fc64d2c5b4f0af03451"
+    },
+    {
+      "run_id": "final_L1_8e4cb693_seed456_epochs4",
+      "model": "L1",
+      "seed": 456,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0
+      },
+      "runtime_seconds": 21.547450065612793,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L1_8e4cb693_seed456_epochs4.pt",
+      "checkpoint_sha256": "5153abb94cf3a495081554dd675077cc8c2e2dd4ded5b532bda7e4589f556745"
+    },
+    {
+      "run_id": "final_L2_cdaa787e_seed42_epochs4",
+      "model": "L2",
+      "seed": 42,
+      "epochs": 4,
+      "config": {
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "runtime_seconds": 20.69222903251648,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L2_cdaa787e_seed42_epochs4.pt",
+      "checkpoint_sha256": "6fbeffe43f9c84d93c9e80875084b29b3f1b953c110e9f852ab300422494f936"
+    },
+    {
+      "run_id": "final_L2_cdaa787e_seed123_epochs4",
+      "model": "L2",
+      "seed": 123,
+      "epochs": 4,
+      "config": {
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "runtime_seconds": 21.273870944976807,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L2_cdaa787e_seed123_epochs4.pt",
+      "checkpoint_sha256": "9538344916dcc7a5107a24ea43ba074285f35249e37ab131f7580515f4d7a3b2"
+    },
+    {
+      "run_id": "final_L2_cdaa787e_seed456_epochs4",
+      "model": "L2",
+      "seed": 456,
+      "epochs": 4,
+      "config": {
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "runtime_seconds": 22.024622201919556,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L2_cdaa787e_seed456_epochs4.pt",
+      "checkpoint_sha256": "01cc1e1cdbce3d2391139d31b2852fe3aecc77c3dad76fe697eb6a96c5ceaa35"
+    },
+    {
+      "run_id": "final_L3_25527436_seed42_epochs4",
+      "model": "L3",
+      "seed": 42,
+      "epochs": 4,
+      "config": {
+        "asym_strength": 0.25
+      },
+      "runtime_seconds": 20.815832138061523,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L3_25527436_seed42_epochs4.pt",
+      "checkpoint_sha256": "b8456561d40e856349f6f1b4435799870448f0180c5fc8e42126a3adfff5b485"
+    },
+    {
+      "run_id": "final_L3_25527436_seed123_epochs4",
+      "model": "L3",
+      "seed": 123,
+      "epochs": 4,
+      "config": {
+        "asym_strength": 0.25
+      },
+      "runtime_seconds": 20.991529941558838,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L3_25527436_seed123_epochs4.pt",
+      "checkpoint_sha256": "46157bfed960eabc889f187130b8c9497191b6d655cd41926006c27721f1e77c"
+    },
+    {
+      "run_id": "final_L3_25527436_seed456_epochs4",
+      "model": "L3",
+      "seed": 456,
+      "epochs": 4,
+      "config": {
+        "asym_strength": 0.25
+      },
+      "runtime_seconds": 21.15105676651001,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L3_25527436_seed456_epochs4.pt",
+      "checkpoint_sha256": "843ec6b005ad2542659186b4c6e6d8de322f965c500fdfbdf706f1900692c224"
+    },
+    {
+      "run_id": "final_L4_4d64f3b4_seed42_epochs4",
+      "model": "L4",
+      "seed": 42,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "runtime_seconds": 21.30368685722351,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L4_4d64f3b4_seed42_epochs4.pt",
+      "checkpoint_sha256": "454b5fdcfd5e73051a043cb0d55ca3b7cbeb52f9d15bd53c04d22295512bcab9"
+    },
+    {
+      "run_id": "final_L4_4d64f3b4_seed123_epochs4",
+      "model": "L4",
+      "seed": 123,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "runtime_seconds": 20.856089115142822,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L4_4d64f3b4_seed123_epochs4.pt",
+      "checkpoint_sha256": "0b5c3e3e0c2d2179e41f9d39d4ec6423283ff7898ba3291e95a0576b3a9b3e85"
+    },
+    {
+      "run_id": "final_L4_4d64f3b4_seed456_epochs4",
+      "model": "L4",
+      "seed": 456,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "runtime_seconds": 20.714568853378296,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L4_4d64f3b4_seed456_epochs4.pt",
+      "checkpoint_sha256": "7c6e9d4c13b46ec83ce123808829e6dc798115c5f00c51b6642be0b82796f5ca"
+    },
+    {
+      "run_id": "final_L5_a45ada44_seed42_epochs4",
+      "model": "L5",
+      "seed": 42,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473,
+        "asym_strength": 0.25
+      },
+      "runtime_seconds": 22.76234197616577,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L5_a45ada44_seed42_epochs4.pt",
+      "checkpoint_sha256": "37daf1bf64c7c5d13b72ede90a32f410dba215962fc809151bdb54e246210466"
+    },
+    {
+      "run_id": "final_L5_a45ada44_seed123_epochs4",
+      "model": "L5",
+      "seed": 123,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473,
+        "asym_strength": 0.25
+      },
+      "runtime_seconds": 21.429145097732544,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L5_a45ada44_seed123_epochs4.pt",
+      "checkpoint_sha256": "f2e014accd829fd5e2d5bd5b801f99b3b37f1d02c82b0b00baf65ea1295d4e3b"
+    },
+    {
+      "run_id": "final_L5_a45ada44_seed456_epochs4",
+      "model": "L5",
+      "seed": 456,
+      "epochs": 4,
+      "config": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473,
+        "asym_strength": 0.25
+      },
+      "runtime_seconds": 20.8227641582489,
+      "training_windows": 2176,
+      "selection_windows": 0,
+      "checkpoint": "services/prediction/research/phase_4_loss/checkpoints/final_L5_a45ada44_seed456_epochs4.pt",
+      "checkpoint_sha256": "105482c81d84ee79438ccb274250844e4a7c80546dd8a5ab74134cdd944428a1"
+    }
+  ],
+  "development_patients": 17,
+  "training_windows": 2176,
+  "validation_used": false,
+  "test_used": false,
+  "total_runtime_seconds": 999.6624503135681
+}

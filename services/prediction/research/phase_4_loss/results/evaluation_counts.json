@@ -1,0 +1,6 @@
+{
+  "validation_patients": 6,
+  "forecast_origins": 1425,
+  "open_loop_episodes": 48,
+  "test_used": false
+}

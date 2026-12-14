@@ -1,0 +1,14 @@
+{
+  "duration_minutes": 15,
+  "separation_minutes": 30,
+  "matching_window_minutes": {
+    "before_actual_onset": 60,
+    "after_actual_onset": 30
+  },
+  "forecast_window_minutes": 120,
+  "episode_spacing_minutes": 120,
+  "deduplication": "each observed and predicted event matched at most once; nonoverlapping forecast episodes",
+  "new_event": "origin glucose at or above threshold",
+  "persistent_event": "origin glucose already below threshold",
+  "limitations": "sparse sampled forecast coverage; patient-days denote evaluated two-hour windows, not continuous calendar monitoring"
+}

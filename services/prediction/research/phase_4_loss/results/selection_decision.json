@@ -1,0 +1,34 @@
+{
+  "recommendation": "retain_original_A0",
+  "phase_5_checkpoint": "services/prediction/baseline/model.pt",
+  "reason": "No loss candidate met the predeclared +0.05 deployment hypoglycemia recall/F1 improvement threshold while satisfying all safeguards.",
+  "candidate_threshold_results": [
+    {
+      "model": "L1",
+      "maximum_recall_or_f1_gain_vs_A1": 0.0,
+      "meets_0_05_event_threshold": false
+    },
+    {
+      "model": "L2",
+      "maximum_recall_or_f1_gain_vs_A1": 0.02738346924393431,
+      "meets_0_05_event_threshold": false
+    },
+    {
+      "model": "L3",
+      "maximum_recall_or_f1_gain_vs_A1": 0.01554979637171422,
+      "meets_0_05_event_threshold": false
+    },
+    {
+      "model": "L4",
+      "maximum_recall_or_f1_gain_vs_A1": 0.0244291231238217,
+      "meets_0_05_event_threshold": false
+    },
+    {
+      "model": "L5",
+      "maximum_recall_or_f1_gain_vs_A1": 0.030892262125138847,
+      "meets_0_05_event_threshold": false
+    }
+  ],
+  "validation_patients": 6,
+  "test_used": false
+}

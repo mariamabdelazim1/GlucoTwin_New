@@ -1,0 +1,75 @@
+{
+  "corrected_rule": "F1=2TP/(2TP+FP+FN); zero when positives exist but none are detected; NaN only when denominator is zero",
+  "a0_patient_horizon_scenario_event_cells_with_positives_but_no_called_positive": 11,
+  "a0_hypoglycemia_affected_cells": [
+    {
+      "scenario": "known_future_inputs",
+      "horizon_minutes": 30,
+      "patient_id": "adolescent#003",
+      "positive_observations": 2
+    },
+    {
+      "scenario": "known_future_inputs",
+      "horizon_minutes": 60,
+      "patient_id": "adolescent#003",
+      "positive_observations": 3
+    },
+    {
+      "scenario": "known_future_inputs",
+      "horizon_minutes": 60,
+      "patient_id": "adult#010",
+      "positive_observations": 1
+    },
+    {
+      "scenario": "known_future_inputs",
+      "horizon_minutes": 60,
+      "patient_id": "child#003",
+      "positive_observations": 27
+    },
+    {
+      "scenario": "known_future_inputs",
+      "horizon_minutes": 120,
+      "patient_id": "adolescent#003",
+      "positive_observations": 3
+    },
+    {
+      "scenario": "known_future_inputs",
+      "horizon_minutes": 240,
+      "patient_id": "adolescent#003",
+      "positive_observations": 2
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_minutes": 30,
+      "patient_id": "adolescent#003",
+      "positive_observations": 2
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_minutes": 60,
+      "patient_id": "adolescent#003",
+      "positive_observations": 3
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_minutes": 60,
+      "patient_id": "child#003",
+      "positive_observations": 27
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_minutes": 120,
+      "patient_id": "adolescent#003",
+      "positive_observations": 3
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_minutes": 240,
+      "patient_id": "adolescent#003",
+      "positive_observations": 2
+    }
+  ],
+  "pooled_direct_vs_old_algebra_max_abs_when_defined": 1.1102230246251565e-16,
+  "patient_macro_method": "compute each patient from counts, assign zero to eligible no-detection patients, then mean over eligible patients; separately report eligible patient counts",
+  "rank_correction": "numerical_rank_1e_2 is count of singular ratios >1e-2; entropy_effective_rank is exp entropy of squared-singular-value probabilities; full trajectory matrix uses Phase 1/2 normalization"
+}

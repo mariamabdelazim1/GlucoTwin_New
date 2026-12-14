@@ -1,0 +1,120 @@
+{
+  "phase": 4,
+  "title": "Multi-horizon and hypoglycemia-weighted loss",
+  "git_start_commit": "e84bcb8",
+  "production_modified": false,
+  "test_used": false,
+  "source": {
+    "dataset": "services/prediction/model_ready_5min.parquet",
+    "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "checkpoint": "services/prediction/baseline/model.pt",
+    "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "authorized_compatibility_result": "compatible_for_declared_benchmark_under_authorized_hash_override"
+  },
+  "architecture": {
+    "input_shape": [
+      null,
+      97,
+      4
+    ],
+    "gru_layers": 2,
+    "hidden_units": 64,
+    "outputs": [
+      "si1",
+      "si2",
+      "si3",
+      "tmax_i",
+      "tmax_g",
+      "egp0",
+      "f01"
+    ],
+    "trainable_parameters": 47111
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.00025,
+    "weight_decay": 1e-05,
+    "batch_size": 256,
+    "gradient_clip": 1.0,
+    "selected_epochs": 4,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "configs": {
+      "A1": {},
+      "L1": {
+        "horizon_strength": 1.0
+      },
+      "L2": {
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "L3": {
+        "asym_strength": 0.25
+      },
+      "L4": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473
+      },
+      "L5": {
+        "horizon_strength": 1.0,
+        "low_strength": 0.25,
+        "low_normalizer": 1.0641274452209473,
+        "asym_strength": 0.25
+      }
+    },
+    "backend": "CPU",
+    "checkpoint_hashes": {
+      "A1_seed42": "fef04390906d01bb98415f5b80f3fdd9978af1d2f7b93be8e8ce00eebba77401",
+      "A1_seed123": "45c68d9f19af6064d633f2efd3eaa1c17f1538c2b909dab5bd900d4560e0c765",
+      "A1_seed456": "06dc78c251790c018b2887eae8f50993f4d45d7d06afb1ee552028c0d26213de",
+      "L1_seed42": "2872e8716be35cb513a6bd91480902c5246996384c78172b7a297e05960944a0",
+      "L1_seed123": "81ffcddea515ca370081f37406eb9a169440c4051b335fc64d2c5b4f0af03451",
+      "L1_seed456": "5153abb94cf3a495081554dd675077cc8c2e2dd4ded5b532bda7e4589f556745",
+      "L2_seed42": "6fbeffe43f9c84d93c9e80875084b29b3f1b953c110e9f852ab300422494f936",
+      "L2_seed123": "9538344916dcc7a5107a24ea43ba074285f35249e37ab131f7580515f4d7a3b2",
+      "L2_seed456": "01cc1e1cdbce3d2391139d31b2852fe3aecc77c3dad76fe697eb6a96c5ceaa35",
+      "L3_seed42": "b8456561d40e856349f6f1b4435799870448f0180c5fc8e42126a3adfff5b485",
+      "L3_seed123": "46157bfed960eabc889f187130b8c9497191b6d655cd41926006c27721f1e77c",
+      "L3_seed456": "843ec6b005ad2542659186b4c6e6d8de322f965c500fdfbdf706f1900692c224",
+      "L4_seed42": "454b5fdcfd5e73051a043cb0d55ca3b7cbeb52f9d15bd53c04d22295512bcab9",
+      "L4_seed123": "0b5c3e3e0c2d2179e41f9d39d4ec6423283ff7898ba3291e95a0576b3a9b3e85",
+      "L4_seed456": "7c6e9d4c13b46ec83ce123808829e6dc798115c5f00c51b6642be0b82796f5ca",
+      "L5_seed42": "37daf1bf64c7c5d13b72ede90a32f410dba215962fc809151bdb54e246210466",
+      "L5_seed123": "f2e014accd829fd5e2d5bd5b801f99b3b37f1d02c82b0b00baf65ea1295d4e3b",
+      "L5_seed456": "105482c81d84ee79438ccb274250844e4a7c80546dd8a5ab74134cdd944428a1"
+    }
+  },
+  "loss_definitions": {
+    "base": "0.5 MSE((prediction-target)/50) + 0.5 SmoothL1(prediction/50,target/50,beta=1)",
+    "prior": "1e-4 mean(log(theta/nominal)^2)",
+    "L1": "normalized endpoint emphasis at 30/60/90/120 minutes",
+    "L2": "1 + lambda sigmoid((70-y)/5) + 2 lambda sigmoid((54-y)/4), globally normalized",
+    "L3": "lambda mean(sigmoid((70-y)/5) * (10 softplus((prediction-y)/10)/50)^2)"
+  },
+  "evaluation": {
+    "forecast_horizons_minutes": [
+      5,
+      30,
+      60,
+      120,
+      240
+    ],
+    "open_loop_hours": [
+      2,
+      4,
+      6,
+      12,
+      24,
+      48
+    ],
+    "forecast_origins": 1425,
+    "open_loop_episodes": 48,
+    "validation_patients": 6,
+    "f1": "2TP/(2TP+FP+FN)",
+    "event_definition": "results/event_definition.json"
+  }
+}

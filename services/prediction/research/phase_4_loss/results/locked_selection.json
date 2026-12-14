@@ -1,0 +1,72 @@
+{
+  "locked_before_validation": true,
+  "selection_source": "patient-disjoint development only",
+  "inner_training_patients": 13,
+  "inner_training_windows": 1664,
+  "inner_selection_patients": [
+    "adolescent#001",
+    "adolescent#007",
+    "adult#006",
+    "child#002"
+  ],
+  "inner_selection_windows": 512,
+  "component_configs": {
+    "A1": {},
+    "L1": {
+      "horizon_strength": 1.0
+    },
+    "L2": {
+      "low_strength": 0.25,
+      "low_normalizer": 1.0641274452209473
+    },
+    "L3": {
+      "asym_strength": 0.25
+    },
+    "L4": {
+      "horizon_strength": 1.0,
+      "low_strength": 0.25,
+      "low_normalizer": 1.0641274452209473
+    },
+    "L5": {
+      "horizon_strength": 1.0,
+      "low_strength": 0.25,
+      "low_normalizer": 1.0641274452209473,
+      "asym_strength": 0.25
+    }
+  },
+  "selected_epochs": 4,
+  "candidate_epochs": [
+    4,
+    8,
+    12,
+    20
+  ],
+  "budget_mean_selection_base": {
+    "4": 0.07888493811090787,
+    "8": 0.08074743549029033,
+    "12": 0.08170529827475548,
+    "20": 0.08871974671880405
+  },
+  "final_models": [
+    "A1",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+  ],
+  "final_seeds": [
+    42,
+    123,
+    456
+  ],
+  "thresholds": {
+    "hypoglycemia_recall_or_f1_absolute_improvement": 0.05,
+    "precision_deterioration": 0.05,
+    "false_alerts_per_patient_day_increase": 0.25,
+    "mae_120_deterioration_mg_dl": 0.5,
+    "open_loop_deterioration_mg_dl": 1.0,
+    "bias_floor_change_mg_dl": -2.0
+  },
+  "test_prohibited": true
+}

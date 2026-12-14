@@ -1,0 +1,15 @@
+{
+  "verified_objective": "0.5 mean(((prediction-target)/50)^2) + 0.5 SmoothL1(prediction/50,target/50,beta=1) + 1e-4 mean(log(theta/nominal)^2)",
+  "existing_horizon_weighting": "uniform over all 24 five-minute targets; no explicit clinical-horizon weights",
+  "forecast_length_steps": 24,
+  "forecast_length_minutes": 120,
+  "simulator": "differentiable Hovorka RK4, five numerical substeps per five-minute interval",
+  "normalization": "glucose errors divided by 50 mg/dL",
+  "parameter_prior_preserved": true,
+  "future_glucose_role": "supervised target only",
+  "inner_training_below_70_percent": 12.880608974358973,
+  "inner_training_normal_70_180_percent": 81.33764022435898,
+  "low_examples_are_minority": true,
+  "underrepresented_relative_to_normal_targets": true,
+  "test_used": false
+}
