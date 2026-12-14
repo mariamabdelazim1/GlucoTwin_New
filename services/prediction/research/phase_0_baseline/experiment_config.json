@@ -1,0 +1,40 @@
+{
+  "phase": 0,
+  "generated_on": "2026-12-14",
+  "repository_commit": "ae520190b883dd26d1521119f67b8380ea46c924",
+  "branch": "onboarding-redesign",
+  "evaluation_python": "/opt/anaconda3/bin/python",
+  "seed": 42,
+  "patient_bootstrap_draws": 10000,
+  "forecast_horizons_minutes": [5, 30, 60, 120],
+  "long_term_horizons_hours": [2, 4, 6, 12, 24, 48],
+  "glucose_ranges_mg_dl": ["<54", "54-<70", "70-180", ">180-250", ">250"],
+  "hypoglycemia_threshold_mg_dl": 70,
+  "current_checkpoint": {
+    "path": "services/prediction/baseline/model.pt",
+    "sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d"
+  },
+  "available_dataset": {
+    "path": "services/prediction/model_ready_5min.parquet",
+    "sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "strictly_compatible_with_current_checkpoint": false
+  },
+  "historical_parent_checkpoint": {
+    "sha256": "23a2bbde9b576ed116ae69c1e08fe2877a9bbabcbd30b847c71f32858157d553",
+    "result_source": "../attempts/GlucoTwin_GRU_Hovorka/results/test",
+    "status": "preserved held-out outputs; not the current production checkpoint"
+  },
+  "current_checkpoint_long_term_pilot": {
+    "result_source": "services/prediction/results/basal_diagnostics/diagnostics.json",
+    "status": "preserved development-only pilot generated with an explicit dataset-hash mismatch; not a strict baseline"
+  },
+  "optimizer_baseline": {
+    "result_source": "services/prediction/results/expanded_exploratory_20u_no_insulin_penalty_20261113_165200",
+    "status": "preserved exploratory model-generated counterfactuals with dataset-hash mismatch; not independent ground truth"
+  },
+  "commands": [
+    "/opt/anaconda3/bin/python services/prediction/research/phase_0_baseline/scripts/smoke_test.py",
+    "/opt/anaconda3/bin/python services/prediction/research/phase_0_baseline/scripts/analyze_artifacts.py"
+  ]
+}
