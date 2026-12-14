@@ -1,0 +1,54 @@
+{
+  "status": "partially_recovered_from_checkpoint_and protected manifests; exact training implementation remains unavailable",
+  "current_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "verified": {
+    "training_mode": "fine_tune",
+    "parent_checkpoint_sha256": "23a2bbde9b576ed116ae69c1e08fe2877a9bbabcbd30b847c71f32858157d553",
+    "parent_best_epoch": 22,
+    "fine_tune_best_epoch": 15,
+    "maximum_epochs": 15,
+    "minimum_epochs": 5,
+    "patience": 5,
+    "learning_rate": 0.00025,
+    "batch_size": 2048,
+    "seed": 42,
+    "weight_kg": 70.0,
+    "solver_substeps": 5,
+    "high_weight_metadata": 2.0,
+    "recent_raw": false,
+    "patient_splits_source": "embedded checkpoint patient_splits",
+    "checkpoint_selection": "first-hour range-balanced MAE with guardrails",
+    "validation_metric_scope": "5-60 minute trajectory",
+    "all_model_parameters_present_in_state_dict": true,
+    "inference_model_parameter_count": 47111
+  },
+  "parent_training_source_verified": {
+    "loss": "0.5 * mean(((prediction-target)/50)^2) + 0.5 * Huber(prediction/50,target/50,delta=1) + 0.0001 * mean(log(theta/nominal)^2)",
+    "optimizer": "AdamW",
+    "weight_decay": 0.00001,
+    "gradient_clip": 2.0,
+    "trajectory_steps": 24,
+    "hypoglycemia_weighting": "none"
+  },
+  "unknown": [
+    "Exact fine-tuning script or function body",
+    "Exact mathematical placement of high_weight=2.0",
+    "Whether the parent nominal-parameter regularizer was retained during fine-tuning",
+    "Whether any hypoglycemia weighting was added (no evidence found)",
+    "Exact frozen-versus-trainable layer policy during fine-tuning",
+    "Original training dataset bytes with checkpoint-recorded SHA-256",
+    "Original weighted_2x training_history.csv and summary.json contents"
+  ],
+  "conflicts": [
+    "Current optimize.py header describes a 1.25x trial, while checkpoint metadata records high_weight=2.0; the file contains inference/residual code but no fine-tuning loop."
+  ],
+  "search_evidence": [
+    "services/prediction/baseline/model.pt metadata",
+    "services/prediction/optimize.py",
+    "services/prediction/final_model_adapter.py",
+    "Git history for model.pt and optimize.py",
+    "sibling attempts/GlucoTwin_finalGated/protected.json, which records hashes for missing hovorka_high_glucose/results/weighted_2x artifacts",
+    "sibling attempts/GlucoTwin_GRU_Hovorka parent training source and artifacts",
+    "sibling attempts/GlucoTwin_GRU_Hovorka_Weights, which is a separate patient-weight-conditioning experiment and not the current checkpoint provenance"
+  ]
+}

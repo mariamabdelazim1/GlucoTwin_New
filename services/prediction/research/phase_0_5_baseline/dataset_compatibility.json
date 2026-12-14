@@ -1,0 +1,127 @@
+{
+  "result_label": "Current checkpoint evaluated on the available research dataset under an authorized dataset-hash override.",
+  "status": "compatible_for_declared_benchmark_under_authorized_hash_override",
+  "strict_production_check_result": "rejected_as_expected",
+  "strict_error": "Final-model dataset SHA-256 mismatch: expected 95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d, found 21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017: /Users/mariammohamed/Documents/uni/sem8/grad/GlucoTwin_New/services/prediction/model_ready_5min.parquet",
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "override_scope": "dataset file hash only",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "required_columns_present": true,
+  "feature_order": [
+    "cgm_mg_dl",
+    "basal_rate_u_per_hour",
+    "bolus_u",
+    "carbs_g"
+  ],
+  "feature_units": {
+    "cgm_mg_dl": "mg/dL",
+    "basal_rate_u_per_hour": "U/hour",
+    "bolus_u": "U per five-minute interval",
+    "carbs_g": "announced g per five-minute interval",
+    "consumed_carbs_g": "consumed g per five-minute interval"
+  },
+  "shape": [
+    1455319,
+    18
+  ],
+  "patient_split_counts": {
+    "development": 17,
+    "testing": 6,
+    "validation": 6
+  },
+  "patient_splits_exactly_match_checkpoint": true,
+  "duplicate_patient_timestamps": 0,
+  "non_five_minute_gaps": 0,
+  "missing_required_values": 0,
+  "invalid_required_values": 0,
+  "partial_source_intervals": 1,
+  "partial_source_interval_records": [
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#003",
+      "split": "validation",
+      "timestamp": "2027-01-14 04:30:00",
+      "source_minute_count": 4
+    }
+  ],
+  "partial_intervals_in_test": 0,
+  "eligibility_handling": "source_minute_count must equal 5; the single partial terminal validation row is excluded and never enters test evaluation",
+  "checkpoint_normalization": {
+    "mean": [
+      116.0080795288086,
+      0.8596470355987549,
+      0.06934994459152222,
+      0.6724956631660461
+    ],
+    "scale": [
+      39.22925567626953,
+      0.3553018569946289,
+      0.6858758926391602,
+      6.4792585372924805
+    ],
+    "test_standardized_abs_max_by_feature": {
+      "cgm_mg_dl": 6.556505478302947,
+      "basal_rate_u_per_hour": 1.4349853634706804,
+      "bolus_u": 40.83194985560203,
+      "carbs_g": 18.41684563905331
+    },
+    "test_standardized_p99_abs_by_feature": {
+      "cgm_mg_dl": 3.274992667068658,
+      "basal_rate_u_per_hour": 1.4349853634706804,
+      "bolus_u": 3.2036651902433237,
+      "carbs_g": 4.618970544944469
+    },
+    "finite": true
+  },
+  "timestamp_semantics": "timezone-naive simulator-local start of [t,t+5min)",
+  "sensor_measurement_age_minutes": {
+    "minimum": 0.0,
+    "maximum": 2.0
+  },
+  "alias_and_unit_checks": {
+    "CGM_equals_cgm_mg_dl": true,
+    "CarbSize_equals_carbs_g": true,
+    "Basal_equals_basal_u": true,
+    "TotalBolus_equals_bolus_u": true,
+    "basal_interval_conversion_max_abs_error_u": 1.3877787807814457e-17,
+    "announced_carbs_total_g": 981883.8999999999,
+    "consumed_carbs_total_g": 981883.8999999999,
+    "rows_where_announced_differs_from_consumed": 54734
+  },
+  "archived_cleaned_dataset_evidence": {
+    "path": "/Users/mariammohamed/Documents/uni/sem8/grad/attempts/GlucoTwin_2LSTMs/model_ready_5min_cleaned.parquet",
+    "exists": true,
+    "sha256": "a3b7e40019abbbef0ca0004d8a4c04bf62da7fc15804e05f7a5d9a487e75e072",
+    "shape": [
+      1455319,
+      11
+    ],
+    "current_shape": [
+      1455319,
+      18
+    ],
+    "columns": [
+      "dataset",
+      "patient_id",
+      "split",
+      "timestamp",
+      "cgm_mg_dl",
+      "cgm_measurement_timestamp",
+      "carbs_g",
+      "consumed_carbs_g",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "source_minute_count"
+    ],
+    "common_columns_exactly_equal_in_value_and_order": true,
+    "interpretation": "Supports a schema/serialization explanation, but does not prove identity with the unavailable checkpoint-recorded file."
+  },
+  "leakage_assessment": {
+    "patient_overlap_across_splits": false,
+    "future_cgm_used_as_input": false,
+    "overlapping_history_between_adjacent_episodes": true,
+    "scenario_a_uses_recorded_future_therapy_and_announced_meals": true,
+    "scenario_b_uses_no_new_post_origin_bolus_or_carbohydrate_events": true
+  }
+}

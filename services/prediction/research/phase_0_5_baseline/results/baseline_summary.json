@@ -1,0 +1,14 @@
+{
+  "result_label": "Current checkpoint evaluated on the available research dataset under an authorized dataset-hash override.",
+  "status": "complete",
+  "elapsed_seconds": 12.179486989974976,
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "forecast_episodes": 12882,
+  "forecast_patients": 6,
+  "long_term_windows": 156,
+  "long_term_patients": 6,
+  "raw_gru_hovorka_evaluated": true,
+  "corrected_predictions_evaluated": false,
+  "corrected_prediction_reason": "saved residual selection is disabled and is not part of physiological candidate scoring"
+}

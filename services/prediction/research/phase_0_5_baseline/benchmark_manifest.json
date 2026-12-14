@@ -1,0 +1,89 @@
+{
+  "result_label": "Current checkpoint evaluated on the available research dataset under an authorized dataset-hash override.",
+  "created_client_date": "2026-12-14",
+  "seed": 42,
+  "repository_commit": "50a00c02d3d950a91e6cde49df036921fe509d85",
+  "branch": "onboarding-redesign",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "patient_splits": {
+    "('PadovaBaseline', 'adolescent#001')": "development",
+    "('PadovaBaseline', 'adolescent#002')": "development",
+    "('PadovaBaseline', 'adolescent#003')": "validation",
+    "('PadovaBaseline', 'adolescent#004')": "development",
+    "('PadovaBaseline', 'adolescent#005')": "development",
+    "('PadovaBaseline', 'adolescent#006')": "validation",
+    "('PadovaBaseline', 'adolescent#007')": "development",
+    "('PadovaBaseline', 'adolescent#008')": "testing",
+    "('PadovaBaseline', 'adolescent#009')": "testing",
+    "('PadovaBaseline', 'adolescent#010')": "development",
+    "('PadovaBaseline', 'adult#001')": "testing",
+    "('PadovaBaseline', 'adult#002')": "testing",
+    "('PadovaBaseline', 'adult#003')": "validation",
+    "('PadovaBaseline', 'adult#004')": "development",
+    "('PadovaBaseline', 'adult#005')": "development",
+    "('PadovaBaseline', 'adult#006')": "development",
+    "('PadovaBaseline', 'adult#007')": "development",
+    "('PadovaBaseline', 'adult#008')": "development",
+    "('PadovaBaseline', 'adult#009')": "development",
+    "('PadovaBaseline', 'adult#010')": "validation",
+    "('PadovaBaseline', 'child#001')": "testing",
+    "('PadovaBaseline', 'child#002')": "development",
+    "('PadovaBaseline', 'child#003')": "validation",
+    "('PadovaBaseline', 'child#004')": "development",
+    "('PadovaBaseline', 'child#005')": "development",
+    "('PadovaBaseline', 'child#006')": "testing",
+    "('PadovaBaseline', 'child#007')": "development",
+    "('PadovaBaseline', 'child#009')": "development",
+    "('PadovaBaseline', 'child#010')": "validation"
+  },
+  "forecast_episode_count": 12882,
+  "forecast_patient_count": 6,
+  "forecast_episode_ids_file": "results/evaluation_episodes.csv",
+  "forecast_timestamps_file": "results/forecast_predictions.parquet",
+  "long_term_episode_count": 156,
+  "long_term_patient_count": 6,
+  "eligibility": [
+    "checkpoint split is testing",
+    "289-row history available",
+    "complete target horizon available",
+    "all source_minute_count values equal 5",
+    "finite nonnegative inputs and positive CGM"
+  ],
+  "exclusions": {
+    "forecast": [],
+    "dataset_partial_intervals": [
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#003",
+        "split": "validation",
+        "timestamp": "2027-01-14 04:30:00",
+        "source_minute_count": 4
+      }
+    ]
+  },
+  "preprocessing": {
+    "feature_order": [
+      "cgm_mg_dl",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "carbs_g"
+    ],
+    "history_steps": 288,
+    "pooled_gru_steps": 97,
+    "normalization_mean": [
+      116.0080795288086,
+      0.8596470355987549,
+      0.06934994459152222,
+      0.6724956631660461
+    ],
+    "normalization_scale": [
+      39.22925567626953,
+      0.3553018569946289,
+      0.6858758926391602,
+      6.4792585372924805
+    ]
+  },
+  "test_used_for_hyperparameter_selection": false
+}

@@ -1,0 +1,196 @@
+{
+  "config": {
+    "data": "model_ready_5min_cleaned.parquet",
+    "out": "results/weighted_2x",
+    "epochs": 15,
+    "min_epochs": 5,
+    "patience": 5,
+    "batch_size": 2048,
+    "lr": 0.00025,
+    "weight_kg": 70.0,
+    "substeps": 5,
+    "seed": 42,
+    "threads": 1,
+    "compile": true,
+    "resume": false,
+    "high_weight": 2.0,
+    "recent_raw": false,
+    "finetune_lr": 0.00025,
+    "finetune_max_epochs": 15,
+    "training_mode": "fine_tune"
+  },
+  "features": [
+    "cgm_mg_dl",
+    "basal_rate_u_per_hour",
+    "bolus_u",
+    "carbs_g"
+  ],
+  "parameter_names": [
+    "si1",
+    "si2",
+    "si3",
+    "tmax_i",
+    "tmax_g",
+    "egp0",
+    "f01"
+  ],
+  "nominal_parameters": [
+    0.00512,
+    0.00082,
+    0.052,
+    55.0,
+    40.0,
+    0.0161,
+    0.0097
+  ],
+  "lower_bounds": [
+    0.0002,
+    5e-05,
+    0.001,
+    15.0,
+    10.0,
+    0.002,
+    0.001
+  ],
+  "upper_bounds": [
+    0.02,
+    0.005,
+    0.1,
+    180.0,
+    180.0,
+    0.05,
+    0.03
+  ],
+  "fixed_parameters": {
+    "weight_kg": 70.0,
+    "vg": 0.16,
+    "vi": 0.12,
+    "k12": 0.066,
+    "ka1": 0.006,
+    "ka2": 0.06,
+    "ka3": 0.03,
+    "ke": 0.138,
+    "ag": 0.8
+  },
+  "patient_splits": {
+    "('PadovaBaseline', 'adolescent#001')": "development",
+    "('PadovaBaseline', 'adolescent#002')": "development",
+    "('PadovaBaseline', 'adolescent#003')": "validation",
+    "('PadovaBaseline', 'adolescent#004')": "development",
+    "('PadovaBaseline', 'adolescent#005')": "development",
+    "('PadovaBaseline', 'adolescent#006')": "validation",
+    "('PadovaBaseline', 'adolescent#007')": "development",
+    "('PadovaBaseline', 'adolescent#008')": "testing",
+    "('PadovaBaseline', 'adolescent#009')": "testing",
+    "('PadovaBaseline', 'adolescent#010')": "development",
+    "('PadovaBaseline', 'adult#001')": "testing",
+    "('PadovaBaseline', 'adult#002')": "testing",
+    "('PadovaBaseline', 'adult#003')": "validation",
+    "('PadovaBaseline', 'adult#004')": "development",
+    "('PadovaBaseline', 'adult#005')": "development",
+    "('PadovaBaseline', 'adult#006')": "development",
+    "('PadovaBaseline', 'adult#007')": "development",
+    "('PadovaBaseline', 'adult#008')": "development",
+    "('PadovaBaseline', 'adult#009')": "development",
+    "('PadovaBaseline', 'adult#010')": "validation",
+    "('PadovaBaseline', 'child#001')": "testing",
+    "('PadovaBaseline', 'child#002')": "development",
+    "('PadovaBaseline', 'child#003')": "validation",
+    "('PadovaBaseline', 'child#004')": "development",
+    "('PadovaBaseline', 'child#005')": "development",
+    "('PadovaBaseline', 'child#006')": "testing",
+    "('PadovaBaseline', 'child#007')": "development",
+    "('PadovaBaseline', 'child#009')": "development",
+    "('PadovaBaseline', 'child#010')": "validation"
+  },
+  "data_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "history_steps": 288,
+  "horizon_steps": 24,
+  "nominal_validation_mae": 70.16133232526882,
+  "best_epoch": 15,
+  "validation_mae": 12.87704830311664,
+  "parent_best_epoch": 22,
+  "parent_sha256": "23a2bbde9b576ed116ae69c1e08fe2877a9bbabcbd30b847c71f32858157d553",
+  "validation_metrics": {
+    "n": 130572,
+    "mae": 12.87704830311664,
+    "rmse": 19.234693369372188,
+    "mixed_accuracy": 0.8376604478755016,
+    "high_recall": 0.5868155236576289,
+    "false_high_rate": 0.021103105631071165,
+    "low_mae": 14.278502756530068,
+    "low_bias": 13.475368136565892,
+    "low_n": 3172,
+    "normal_mae": 11.351805363423168,
+    "normal_bias": 0.9887994676117392,
+    "normal_n": 117995,
+    "high_mae": 31.54006022687037,
+    "high_bias": -27.95955269472324,
+    "high_n": 9405,
+    "high_precision": 0.683382862803368,
+    "balanced_mae": 19.056789448941203
+  },
+  "validation_selection": "first-hour range-balanced MAE with guardrails",
+  "checkpoint_eligible": true,
+  "validation_balanced_mae": 19.056789448941203,
+  "validation_metric_scope": "5_to_60_min",
+  "original_parent_validation_mae": 16.305231500628008,
+  "original_parent_validation_scope": "5_to_120_min",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "state_dict_tensor_shapes": {
+    "mean": [
+      4
+    ],
+    "scale": [
+      4
+    ],
+    "lower": [
+      7
+    ],
+    "upper": [
+      7
+    ],
+    "gru.weight_ih_l0": [
+      192,
+      4
+    ],
+    "gru.weight_hh_l0": [
+      192,
+      64
+    ],
+    "gru.bias_ih_l0": [
+      192
+    ],
+    "gru.bias_hh_l0": [
+      192
+    ],
+    "gru.weight_ih_l1": [
+      192,
+      64
+    ],
+    "gru.weight_hh_l1": [
+      192,
+      64
+    ],
+    "gru.bias_ih_l1": [
+      192
+    ],
+    "gru.bias_hh_l1": [
+      192
+    ],
+    "head.0.weight": [
+      64,
+      128
+    ],
+    "head.0.bias": [
+      64
+    ],
+    "head.2.weight": [
+      7,
+      64
+    ],
+    "head.2.bias": [
+      7
+    ]
+  }
+}
