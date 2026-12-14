@@ -1,0 +1,23 @@
+{
+  "all_passed": true,
+  "checks": {
+    "branch_is_onboarding_redesign": true,
+    "head_is_expected": true,
+    "source_checkpoint_unchanged": true,
+    "source_dataset_unchanged": true,
+    "all_compact_results_present": true,
+    "sixteen_figures_present": true,
+    "sixteen_figure_source_tables_present": true,
+    "final_checkpoints": true,
+    "test_not_used": true,
+    "forecast_origins": true,
+    "open_loop_episodes": true,
+    "architecture_parameter_increase_exact": true,
+    "all_csv_json_parse": true,
+    "a0_reproduced_within_0.001": true
+  },
+  "parse_failures": [],
+  "git_status_at_precommit_validation": [
+    "?? services/prediction/research/phase_3_time_features/"
+  ]
+}

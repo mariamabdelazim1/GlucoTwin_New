@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "timestamp_dtype": "datetime64[us]",
+  "timezone": "None",
+  "semantics": "simulator-local interval start [t,t+5 minutes)",
+  "minimum": "2027-01-01 00:00:00",
+  "maximum": "2027-06-29 23:55:00",
+  "five_minute_differences": 1455290,
+  "non_five_minute_differences": 0,
+  "duplicates": 0,
+  "source_minute_counts": {
+    "5": 1455318,
+    "4": 1
+  },
+  "daylight_saving": "not applicable: timezone-naive simulator-local clock with continuous five-minute cadence",
+  "aggregation": "three interval-start rows pooled into [t,t+15m); clock representative is t+7.5m midpoint; current boundary retains exact timestamp",
+  "event_alignment": "all glucose, basal, bolus, and carbohydrate columns share the row interval-start timestamp",
+  "simulator_mechanisms": {
+    "explicit_circadian_insulin_sensitivity": false,
+    "explicit_dawn_phenomenon": false,
+    "time_varying_endogenous_glucose_production": false,
+    "scheduled_meals": true,
+    "time_dependent_bolus_behavior": true,
+    "scheduled_or_time_varying_basal": true,
+    "interpretation": "clock can encode behavioral schedules; it is not evidence of circadian physiology"
+  },
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "test_loaded": false
+}

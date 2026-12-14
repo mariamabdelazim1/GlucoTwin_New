@@ -1,0 +1,3 @@
+backend,batch_size,repetitions,seconds,finite
+cpu,256,10,1.462496166001074,True
+mps,256,10,4.647089624999353,True

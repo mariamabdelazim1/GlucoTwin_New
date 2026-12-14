@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-12-15 01:00:45.289756+02:00",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpus": 10,
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "torch": "2.14.1",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.10.6",
+    "scipy": "1.16.3"
+  },
+  "torch_mps_available": true,
+  "git_branch": "onboarding-redesign",
+  "git_head": "59adf44d630c88f4cc4c4dcee1eb5fdc10f7d740",
+  "backend_selected": "cpu"
+}

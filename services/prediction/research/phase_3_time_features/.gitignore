@@ -1,0 +1,9 @@
+checkpoints/
+figures/
+logs/
+cache/
+results/*.npz
+results/*.parquet
+__pycache__/
+architectures/__pycache__/
+scripts/__pycache__/
