@@ -1,3 +1,4 @@
+import { mealPreview } from './meal-preview.mjs';
 import { createServer } from 'node:http';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -162,6 +163,10 @@ const server = createServer(async (req, res) => {
       return reply(res, 200, { ratings: await rateDoctor(pool, user.id, input.doctorId, input.score) });
     }
 
+    const preview = path.match(/^\/api\/meal-preview\/(estimate|forecast)$/);
+    if (req.method === 'POST' && preview) {
+      return reply(res, 200, await mealPreview(pool, user, preview[1], await readBody(req)));
+    }
     const recordMatch = path.match(/^\/api\/(food|bolus|glucose)$/);
     if (req.method === 'POST' && recordMatch) return reply(res, 200, await addPatientRecord(pool, recordMatch[1], await readBody(req), user));
     const mealMatch = path.match(/^\/api\/food\/([^/]+)$/);

@@ -251,7 +251,8 @@ class SyncApi {
       }
       if (data != null) request.body = jsonEncode(data);
       final streamed =
-          await _client.send(request).timeout(const Duration(seconds: 12));
+          await _client.send(request).timeout(Duration(
+              seconds: path.startsWith('meal-preview/') ? 130 : 12));
       final response = await http.Response.fromStream(streamed);
       JsonMap result = {};
       if (response.body.trim().isNotEmpty) {
@@ -384,6 +385,17 @@ class SyncApi {
 
   Future<List<OutboxOperation>> _loadOutbox(String id) =>
       _withOutboxLock(id, () => _readOutboxUnlocked(id));
+
+  Future<JsonMap> previewMeal(double grams) async {
+    final id = currentPatientId;
+    final session = token;
+    if (id != null && (await _loadOutbox(id)).isNotEmpty) {
+      throw ApiException('Sync pending records before previewing glucose.');
+    }
+    if (session != token) throw ApiException('Sign in again.');
+    return request('meal-preview/forecast',
+        method: 'POST', data: {'confirmed_g': grams});
+  }
 
   Future<void> queueAdd(String kind, JsonMap item) async {
     final id = currentPatientId;

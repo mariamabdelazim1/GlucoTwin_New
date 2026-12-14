@@ -11,6 +11,15 @@ import 'package:glucotwin/presentation/widgets/bolus_recommendation_card.dart';
 import 'package:glucotwin/presentation/widgets/portal_message_bubble.dart';
 import 'package:glucotwin/core/constants/app_colors.dart';
 
+class _MealApi extends SyncApi {
+  final saved = <JsonMap>[];
+  @override
+  Future<void> queueAdd(String kind, JsonMap item) async {
+    expect(kind, 'food');
+    saved.add(item);
+  }
+}
+
 class _ProfileTestApi extends SyncApi {
   bool failSave = false;
   final List<Map<String, dynamic>> savedProfiles = [];
@@ -257,9 +266,10 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    final api = _MealApi();
     await tester.pumpWidget(MaterialApp(
         home: PatientPortal(
-      api: SyncApi(),
+      api: api,
       account: const {
         'id': 'p1',
         'patientProfile': {'fullName': 'Patient'}
@@ -300,6 +310,13 @@ void main() {
     expect(find.text('Plan for later'), findsNothing);
     expect(find.text('Already eaten'), findsNothing);
     expect(find.text('Glucose'), findsNothing);
+    expect(find.text('Estimate carbs from photo'), findsOneWidget);
+    expect(api.saved, isEmpty);
+    await tester.enterText(find.widgetWithText(TextField, 'Food items'), 'Rice');
+    await tester.enterText(find.widgetWithText(TextField, 'Carbs g'), '26');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(api.saved.single['consumedCarbsG'], 26);
     expect(tester.takeException(), isNull);
   });
 

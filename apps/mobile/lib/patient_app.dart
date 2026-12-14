@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'core/constants/app_colors.dart';
 import 'data/sync_api.dart';
+import 'presentation/widgets/meal_preview.dart';
 import 'presentation/widgets/bolus_recommendation_card.dart';
 import 'presentation/widgets/portal_message_bubble.dart';
 
@@ -1710,6 +1711,7 @@ class _PatientPortalState extends State<PatientPortal>
         context: context,
         barrierDismissible: false,
         builder: (dialogContext) => _ClinicalEntryDialog(
+            api: widget.api,
             kind: kind,
             patientId: patientId,
             patientName: '${profile['fullName'] ?? ''}',
@@ -2397,8 +2399,9 @@ class _PatientProfileEditorState extends State<_PatientProfileEditor> {
 }
 
 class _ClinicalEntryDialog extends StatefulWidget {
+  final SyncApi api;
   const _ClinicalEntryDialog(
-      {required this.kind,
+      {required this.api, required this.kind,
       required this.patientId,
       required this.patientName,
       required this.onSave});
@@ -2531,7 +2534,9 @@ class _ClinicalEntryDialogState extends State<_ClinicalEntryDialog> {
                 enabled: !saving,
                 controller: second,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Carbs g'))
+                decoration: const InputDecoration(labelText: 'Carbs g')),
+            const Divider(height: 28),
+            MealPreview(api: widget.api),
           ],
           if (error != null)
             Padding(
