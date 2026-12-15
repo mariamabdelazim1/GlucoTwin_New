@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": 11,
+  "unity_max_abs_mg_dl": 0.0,
+  "daily_mean": 1.0,
+  "minimum_multiplier": 0.8562213778495789,
+  "maximum_multiplier": 1.1608591079711914,
+  "deterministic_offset_minutes": 900
+}

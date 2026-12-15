@@ -1,0 +1,21 @@
+{
+  "phase": 7,
+  "blocks": ["00:00-06:00", "06:00-12:00", "12:00-18:00", "18:00-24:00"],
+  "block_centers_hours": [3, 9, 15, 21],
+  "interpolation": "periodic raised cosine",
+  "multiplier_bounds": [0.8, 1.2],
+  "daily_time_weighted_mean": 1.0,
+  "families": {"V1": ["shared_si"], "V2": ["egp0"], "V3": ["shared_si", "egp0"]},
+  "screen_configurations": [
+    {"name": "R1", "unity_lambda": 0.1, "smoothness_lambda": 0.1, "learning_rate": 0.05, "max_updates": 20},
+    {"name": "R2", "unity_lambda": 0.5, "smoothness_lambda": 0.25, "learning_rate": 0.05, "max_updates": 20}
+  ],
+  "validation_max_historical_episodes": 28,
+  "calibration_days": 7,
+  "calibration_horizons_minutes": [30, 60, 120],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261215,
+  "random_clock_offsets_minutes": [180, 360, 540, 720, 900, 1080, 1260],
+  "future_cgm_updates": false,
+  "test_rows_loaded": false
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": {
+    "six_forecast_models": true,
+    "six_open_models": true,
+    "development_patients_17": true,
+    "validation_patients_6": true,
+    "forecast_origins_288": true,
+    "open_episodes_42": true,
+    "test_not_loaded": true,
+    "future_cgm_absent": true,
+    "temporal_integrity": true,
+    "references_within_0_001": true,
+    "unity_tests_pass": true,
+    "profiles_finite": true,
+    "profiles_bounded": true,
+    "profiles_mean_one": true,
+    "zero_saturation": true,
+    "finite_predictions": true,
+    "selection_locked_v1_r2": true,
+    "predeclared_rejection": true
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.14.1",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  }
+}

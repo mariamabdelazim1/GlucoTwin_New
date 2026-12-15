@@ -1,0 +1,22 @@
+{
+  "known_120": {
+    "observed": 23.94543046421475,
+    "expected_rounded": 23.945,
+    "absolute_difference": 0.00043046421474812746
+  },
+  "deployment_120": {
+    "observed": 31.008880032433407,
+    "expected_rounded": 31.009,
+    "absolute_difference": 0.00011996756659371499
+  },
+  "open_24": {
+    "observed": 39.95434158479358,
+    "expected_rounded": 39.954,
+    "absolute_difference": 0.00034158479358126215
+  },
+  "open_48": {
+    "observed": 43.30927687507235,
+    "expected_rounded": 43.309,
+    "absolute_difference": 0.0002768750723518565
+  }
+}

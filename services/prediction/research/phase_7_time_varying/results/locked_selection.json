@@ -1,0 +1,12 @@
+{
+  "family": "V1",
+  "configuration": {
+    "name": "R2",
+    "unity_lambda": 0.5,
+    "smoothness_lambda": 0.25,
+    "learning_rate": 0.05,
+    "max_updates": 20
+  },
+  "selection_source": "17 development patients, 136 origins",
+  "validation_seen": false
+}

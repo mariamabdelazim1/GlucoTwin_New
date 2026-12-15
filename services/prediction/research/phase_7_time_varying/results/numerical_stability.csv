@@ -1,0 +1,7 @@
+model,physiological_bound_saturation,finite
+A0,0,True
+P2_fixed,0,True
+V1,0,True
+V2,0,True
+V3,0,True
+V4,0,True

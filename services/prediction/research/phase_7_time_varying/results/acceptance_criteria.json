@@ -1,0 +1,14 @@
+{
+  "deployment_120_improvement_at_least_0_5": true,
+  "open_24_improvement_at_least_1": false,
+  "open_48_improvement_at_least_1": true,
+  "short_horizon_deterioration_below_0_5": true,
+  "hypoglycemia_precision_deterioration_below_0_05": true,
+  "hypoglycemia_f1_deterioration_below_0_05": true,
+  "false_alert_increase_below_0_25": true,
+  "aligned_outperforms_randomized_deployment_120": true,
+  "aligned_outperforms_randomized_open_24": true,
+  "aligned_outperforms_randomized_open_48": true,
+  "zero_numerical_failures": true,
+  "all_acceptance_criteria_pass": false
+}
