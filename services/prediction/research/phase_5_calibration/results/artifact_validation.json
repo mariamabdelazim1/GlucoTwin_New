@@ -1,0 +1,22 @@
+{
+  "all_passed": true,
+  "checks": {
+    "branch": true,
+    "start_head": true,
+    "source_checkpoint_unchanged": true,
+    "source_dataset_unchanged": true,
+    "compact_results": true,
+    "figures": true,
+    "figure_source_tables": true,
+    "forecast_origins": true,
+    "origins_per_patient": true,
+    "test_not_loaded": true,
+    "gru_frozen": true,
+    "production_paths_unmodified": true,
+    "all_csv_json_parse": true
+  },
+  "parse_failures": [],
+  "git_status_at_precommit_validation": [
+    "?? services/prediction/research/phase_5_calibration/"
+  ]
+}

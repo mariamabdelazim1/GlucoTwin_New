@@ -1,0 +1,12 @@
+{
+  "zero_correction_max_abs": 0.0,
+  "calibration_success": true,
+  "delta_finite": true,
+  "corrected_finite": true,
+  "bounds_respected": true,
+  "gru_trainable_parameters": 0,
+  "test_rows_loaded": false,
+  "source_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "source_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "all_passed": true
+}

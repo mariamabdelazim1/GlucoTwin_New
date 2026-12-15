@@ -1,0 +1,7 @@
+{
+  "full_locked_optimizer": true,
+  "max_iterations": 30,
+  "historical_episodes": 28,
+  "patients": 6,
+  "replaced_previous_bounded_screen_outputs": true
+}

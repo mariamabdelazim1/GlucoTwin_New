@@ -1,0 +1,13 @@
+model,stimulus,mean_120min_response_mg_dl,expected_direction_fraction,nonfinite
+A0,basal_plus_10_percent,-0.5066452,1.0,0
+A0,bolus_plus_10_percent,-0.64627784,0.19047619047619047,0
+A0,carbohydrate_plus_10_percent,1.0682522,0.19047619047619047,0
+P1,basal_plus_10_percent,-0.53344345,1.0,0
+P1,bolus_plus_10_percent,-0.648399,0.19047619047619047,0
+P1,carbohydrate_plus_10_percent,1.1143296,0.19047619047619047,0
+P2,basal_plus_10_percent,-0.50122833,1.0,0
+P2,bolus_plus_10_percent,-0.5959885,0.19047619047619047,0
+P2,carbohydrate_plus_10_percent,1.1342645,0.19047619047619047,0
+P5,basal_plus_10_percent,-0.4956163,1.0,0
+P5,bolus_plus_10_percent,-0.6744472,0.19047619047619047,0
+P5,carbohydrate_plus_10_percent,1.1187304,0.19047619047619047,0

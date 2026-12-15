@@ -1,0 +1,3 @@
+model,days,lambda_c,frequency,origins,patients,mae_120,bias_120,patients_improved_placeholder,failure_rate,calibration_runtime_seconds,calibration_horizon_hours
+P1,7,0.1,frozen,32,4,24.067609786987305,-9.263399124145508,0,0.0,4.523169916999905,2.0
+P1,7,0.1,frozen,32,4,25.315698385238647,-8.556214570999146,0,0.0,9.934495582998352,6.0

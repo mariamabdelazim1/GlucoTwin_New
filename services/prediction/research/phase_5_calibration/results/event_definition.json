@@ -1,0 +1,10 @@
+{
+  "minimum_duration_minutes": 15,
+  "separation_minutes": 30,
+  "matching_window_minutes": {
+    "before_onset": 60,
+    "after_onset": 30
+  },
+  "one_to_one_matching": true,
+  "coverage": "48 sampled nonoverlapping two-hour windows per patient; not continuous monitoring"
+}

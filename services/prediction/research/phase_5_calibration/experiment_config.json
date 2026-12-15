@@ -1,0 +1,157 @@
+{
+  "phase": 5,
+  "title": "Frozen-GRU persistent patient calibration",
+  "git_start_commit": "4234e66",
+  "production_modified": false,
+  "test_rows_loaded": false,
+  "source": {
+    "dataset": "services/prediction/model_ready_5min.parquet",
+    "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "checkpoint": "services/prediction/baseline/model.pt",
+    "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac"
+  },
+  "architecture": {
+    "input_shape": [
+      null,
+      97,
+      4
+    ],
+    "outputs": [
+      "si1",
+      "si2",
+      "si3",
+      "tmax_i",
+      "tmax_g",
+      "egp0",
+      "f01"
+    ],
+    "trainable_gru_parameters": 0,
+    "calibration_formula": "theta_final=clamp(theta_GRU*exp(delta_patient),existing bounds)"
+  },
+  "locked_selection": {
+    "locked_before_validation": true,
+    "selection_patients": [
+      "adolescent#001",
+      "adolescent#007",
+      "adult#006",
+      "child#002"
+    ],
+    "selection_source": "patient-disjoint inner development only",
+    "configurations": {
+      "P1": {
+        "days": 7,
+        "lambda_c": 0.1,
+        "frequency": "frozen"
+      },
+      "P2": {
+        "days": 7,
+        "lambda_c": 1.0,
+        "frequency": "frozen"
+      },
+      "P3": {
+        "days": 7,
+        "lambda_c": 1.0,
+        "frequency": "rolling_24h"
+      },
+      "P4": {
+        "days": 7,
+        "lambda_c": 1.0,
+        "frequency": "rolling_24h"
+      },
+      "P5": {
+        "days": 3,
+        "lambda_c": 0.0,
+        "frequency": "rolling_24h"
+      }
+    },
+    "lambda_p": 0.001,
+    "optimizer": {
+      "name": "Adam",
+      "learning_rate": 0.05,
+      "max_iterations": 30,
+      "gradient_clip": 5,
+      "delta_bounds_log_factor": 0.6931471805599453,
+      "convergence_relative_tolerance": 1e-05,
+      "convergence_patience": 5
+    },
+    "calibration_objective_horizons_minutes": [
+      30,
+      60,
+      120
+    ],
+    "long_objective_development_subset_hours": [
+      2,
+      4,
+      6
+    ],
+    "primary_validation_outcomes": [
+      "deployment 120-minute patient-macro MAE",
+      "24-hour open-loop trajectory MAE",
+      "48-hour open-loop trajectory MAE",
+      "hypoglycemia F1",
+      "duration-event recall and false alerts"
+    ],
+    "thresholds": {
+      "deployment_120_improvement_mg_dl": 0.5,
+      "open_loop_improvement_mg_dl": 1.0,
+      "short_horizon_deterioration_mg_dl": 0.5,
+      "event_metric_deterioration": 0.05,
+      "false_alert_increase_per_patient_day": 0.25,
+      "failure_rate": 0.05
+    },
+    "test_rows_loaded": false
+  },
+  "promoted_research_configuration": {
+    "model": "P2",
+    "parameters": [
+      "tmax_i",
+      "tmax_g",
+      "egp0"
+    ],
+    "window_days": 7,
+    "frequency": "initial_then_frozen",
+    "lambda_c": 1.0,
+    "lambda_p": 0.001,
+    "optimizer": "Adam",
+    "learning_rate": 0.05,
+    "max_iterations": 30,
+    "max_historical_episodes": 28,
+    "delta_bounds": [
+      -0.6931471805599453,
+      0.6931471805599453
+    ]
+  },
+  "calibration_runtime": {
+    "development_logged_seconds": 144.01946012000553,
+    "validation_logged_seconds": 990.2863919589727,
+    "p2_mean_seconds_per_patient": 5.731888409666378
+  },
+  "evaluation": {
+    "forecast_horizons_minutes": [
+      5,
+      30,
+      60,
+      120,
+      240
+    ],
+    "open_loop_hours": [
+      2,
+      4,
+      6,
+      12,
+      24,
+      48
+    ],
+    "matched_forecast_origins": 288,
+    "forecast_origins_per_patient": {
+      "adolescent#003": 48,
+      "adolescent#006": 48,
+      "adult#003": 48,
+      "adult#010": 48,
+      "child#003": 48,
+      "child#010": 48
+    },
+    "open_loop_episodes": 42,
+    "validation_patients": 6
+  }
+}
