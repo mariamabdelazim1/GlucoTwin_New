@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": 8,
+  "score_example": 0.22,
+  "fold_sizes": {
+    "0": 4,
+    "1": 4,
+    "2": 3,
+    "3": 3,
+    "4": 3
+  },
+  "deterministic_offsets": [
+    1080,
+    180,
+    1260,
+    720,
+    360
+  ]
+}

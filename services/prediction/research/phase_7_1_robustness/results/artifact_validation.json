@@ -1,0 +1,22 @@
+{
+  "passed": 16,
+  "total": 16,
+  "checks": {
+    "selection_regression_tests_pass": true,
+    "all_six_configurations_evaluated": true,
+    "all_candidate_development_scores_negative": true,
+    "best_development_candidate_is_v2_r2": true,
+    "development_scope_is_patient_disjoint": true,
+    "development_temporal_integrity": true,
+    "validation_scope_matches_phase_7": true,
+    "validation_marked_previously_exposed": true,
+    "validation_temporal_integrity": true,
+    "five_random_controls_per_required_comparison": true,
+    "second_period_profiles_cover_all_development_patients": true,
+    "no_profile_bound_saturation": true,
+    "phase_8_baseline_is_p2_fixed": true,
+    "phase_7_1_acceptance_rejected": true,
+    "frozen_checkpoint_verified": true,
+    "override_remains_dataset_hash_only": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "v3_consistently_better_than_p2_fixed": false,
+  "v3_outperforms_v1_and_v2_on_exposed_validation_primary_metrics": true,
+  "v3_outperforms_v1_and_v2_on_development_composite": false,
+  "v3_hypoglycemia_improvement_generalizes_beyond_child_003": false,
+  "v3_temporal_profiles_stable_across_seven_day_periods": false,
+  "phase_8_candidate": "P2_fixed",
+  "reason": "No temporal configuration achieved positive robust development score; selected V2/R2 failed development robustness and validation 48-hour threshold."
+}

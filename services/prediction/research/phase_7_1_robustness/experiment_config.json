@@ -1,0 +1,20 @@
+{
+  "phase": "7.1",
+  "exploratory_follow_up": true,
+  "families": ["V1", "V2", "V3"],
+  "regularization_configurations": ["R1", "R2"],
+  "score_weights": {"deployment_120": 0.3, "open_24": 0.3, "open_48": 0.3, "known_120": 0.1},
+  "patient_disjoint_folds": 5,
+  "consistency_minimum_improved_fraction": 0.6,
+  "maximum_single_patient_positive_gain_fraction": 0.5,
+  "unchanged_tolerance_mg_dl": 0.001,
+  "short_horizon_max_deterioration_mg_dl": 0.5,
+  "event_max_deterioration": 0.05,
+  "false_alert_max_increase_per_patient_day": 0.25,
+  "randomized_clock_replicates": 5,
+  "randomized_clock_offsets_minutes": [180, 360, 540, 720, 900, 1080, 1260],
+  "profile_stability_second_cutoff_days": 7,
+  "test_rows_loaded": false,
+  "future_cgm_updates": false,
+  "validation_previously_exposed": true
+}

@@ -1,0 +1,13 @@
+model,scenario,horizon_minutes,event,patient_id,precision,recall,specificity,f1,true_positive,true_negative,false_positive,false_negative,positive_observations
+P2_fixed,deployment_no_new_events,120,hypoglycemia,adolescent#003,0.0,0.0,1.0,0.0,0,47,0,1,1
+P2_fixed,deployment_no_new_events,120,hypoglycemia,adolescent#006,,,1.0,,0,48,0,0,0
+P2_fixed,deployment_no_new_events,120,hypoglycemia,adult#003,,,1.0,,0,48,0,0,0
+P2_fixed,deployment_no_new_events,120,hypoglycemia,adult#010,0.0,,0.9791666666666666,0.0,0,47,1,0,0
+P2_fixed,deployment_no_new_events,120,hypoglycemia,child#003,0.0,0.0,0.9142857142857144,0.0,0,32,3,13,13
+P2_fixed,deployment_no_new_events,120,hypoglycemia,child#010,0.2,1.0,0.9148936170212766,0.3333333333333333,1,43,4,0,1
+V3,deployment_no_new_events,120,hypoglycemia,adolescent#003,0.0,0.0,1.0,0.0,0,47,0,1,1
+V3,deployment_no_new_events,120,hypoglycemia,adolescent#006,,,1.0,,0,48,0,0,0
+V3,deployment_no_new_events,120,hypoglycemia,adult#003,,,1.0,,0,48,0,0,0
+V3,deployment_no_new_events,120,hypoglycemia,adult#010,0.0,,0.9791666666666666,0.0,0,47,1,0,0
+V3,deployment_no_new_events,120,hypoglycemia,child#003,0.6363636363636364,0.5384615384615384,0.8857142857142857,0.5833333333333334,7,31,4,6,13
+V3,deployment_no_new_events,120,hypoglycemia,child#010,0.25,1.0,0.9361702127659576,0.4,1,44,3,0,1

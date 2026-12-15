@@ -1,0 +1,9 @@
+{
+  "checkpoint_expected_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "checkpoint_path": "/Users/mariammohamed/Documents/uni/sem8/grad/GlucoTwin_New/services/prediction/baseline/model.pt",
+  "checkpoint_present": true,
+  "checkpoint_actual_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "authorized_dataset_hash_override_scope": "dataset file hash only",
+  "strict_production_check_rejected_as_expected": true,
+  "checkpoint_matches": true
+}

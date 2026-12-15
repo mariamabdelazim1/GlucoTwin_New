@@ -1,0 +1,9 @@
+{
+  "validation_previously_exposed": true,
+  "independent_confirmation": false,
+  "forecast_origins": 288,
+  "open_loop_episodes": 42,
+  "patients": 6,
+  "test_rows_loaded": false,
+  "future_cgm_updates": false
+}

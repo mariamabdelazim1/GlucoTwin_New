@@ -1,0 +1,9 @@
+model,scenario,aggregation,eligible_patients,evaluated_patient_days,events,detected_events,missed_events,false_alerts,alerts,new_events,persistent_events,event_recall,false_alerts_per_patient_day,median_warning_lead_minutes
+P2_fixed,known,pooled,7,24,26,19,7,3,22,9,17,0.7307692307692307,0.2647058823529412,0.0
+P2_fixed,known,patient_macro,7,24,26,19,7,3,22,9,17,0.6571428571428571,0.2647058823529412,0.0
+P2_fixed,deployment,pooled,7,24,26,19,7,4,23,9,17,0.7307692307692307,0.3529411764705882,0.0
+P2_fixed,deployment,patient_macro,7,24,26,19,7,4,23,9,17,0.6571428571428571,0.35294117647058826,0.0
+V2,known,pooled,7,24,26,19,7,3,22,9,17,0.7307692307692307,0.2647058823529412,0.0
+V2,known,patient_macro,7,24,26,19,7,3,22,9,17,0.6571428571428571,0.2647058823529412,0.0
+V2,deployment,pooled,7,24,26,19,7,4,23,9,17,0.7307692307692307,0.3529411764705882,0.0
+V2,deployment,patient_macro,7,24,26,19,7,4,23,9,17,0.6571428571428571,0.35294117647058826,0.0

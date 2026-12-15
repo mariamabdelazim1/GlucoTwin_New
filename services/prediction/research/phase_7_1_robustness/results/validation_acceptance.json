@@ -1,0 +1,15 @@
+{
+  "deployment_120_improvement_at_least_0_5": true,
+  "open_24_improvement_at_least_1": true,
+  "open_48_improvement_at_least_1": false,
+  "short_horizon_deterioration_below_0_5": true,
+  "hypoglycemia_precision_deterioration_below_0_05": true,
+  "hypoglycemia_f1_deterioration_below_0_05": true,
+  "false_alert_increase_below_0_25": true,
+  "improved_patient_fraction_at_least_0_6": true,
+  "single_patient_positive_gain_fraction_at_most_0_5": false,
+  "aligned_wins_all_randomized_controls": true,
+  "zero_numerical_failures": true,
+  "development_robustness_pass": false,
+  "all_phase_7_1_acceptance_pass": false
+}

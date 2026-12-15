@@ -1,0 +1,13 @@
+{
+  "family": "V2",
+  "configuration": {
+    "name": "R2",
+    "unity_lambda": 0.5,
+    "smoothness_lambda": 0.25,
+    "learning_rate": 0.05,
+    "max_updates": 20
+  },
+  "score": "-0.0010168292",
+  "source": "development-only five-fold patient-disjoint CV",
+  "validation_previously_exposed_but_not_used_for_selection": true
+}

@@ -1,0 +1,13 @@
+model,scenario,condition,origins,mae_mg_dl,rmse_mg_dl,bias_mg_dl
+P2_fixed,known,overnight,32,15.10233,17.561094,0.061923623
+P2_fixed,known,fasting,62,15.550731,20.140282,4.9763074
+P2_fixed,known,post_meal,42,15.223909,19.181143,-4.252073
+P2_fixed,deployment,overnight,32,15.10233,17.561094,0.061923623
+P2_fixed,deployment,fasting,62,24.887878,40.68905,-16.218048
+P2_fixed,deployment,post_meal,42,17.563343,23.077244,-8.6593
+V3,known,overnight,32,14.783766,17.862183,0.26458454
+V3,known,fasting,62,15.33272,20.11332,4.6502695
+V3,known,post_meal,42,15.882599,19.453608,-4.7844586
+V3,deployment,overnight,32,14.783766,17.862183,0.26458454
+V3,deployment,fasting,62,24.880999,41.06408,-16.37195
+V3,deployment,post_meal,42,18.154734,23.093412,-9.218412

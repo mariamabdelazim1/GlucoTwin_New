@@ -1,0 +1,14 @@
+{
+  "positive_mean_score": false,
+  "all_loo_scores_positive": false,
+  "improved_patient_fraction_at_least_0_6": false,
+  "single_patient_positive_gain_fraction_at_most_0_5": true,
+  "short_horizon_deterioration_below_0_5": true,
+  "hypoglycemia_precision_deterioration_below_0_05": true,
+  "hypoglycemia_f1_deterioration_below_0_05": true,
+  "false_alert_increase_below_0_25": true,
+  "zero_profile_saturation": true,
+  "aligned_score_exceeds_random_mean": false,
+  "aligned_wins_at_least_3_of_5": false,
+  "development_robustness_pass": false
+}
