@@ -1,0 +1,13 @@
+dataset,patient_id,origin,reason
+PadovaBaseline,adolescent#008,2027-01-02,precalibration
+PadovaBaseline,adolescent#008,2027-01-09,precalibration
+PadovaBaseline,adolescent#009,2027-01-02,precalibration
+PadovaBaseline,adolescent#009,2027-01-09,precalibration
+PadovaBaseline,adult#001,2027-01-02,precalibration
+PadovaBaseline,adult#001,2027-01-09,precalibration
+PadovaBaseline,adult#002,2027-01-02,precalibration
+PadovaBaseline,adult#002,2027-01-09,precalibration
+PadovaBaseline,child#001,2027-01-02,precalibration
+PadovaBaseline,child#001,2027-01-09,precalibration
+PadovaBaseline,child#006,2027-01-02,precalibration
+PadovaBaseline,child#006,2027-01-09,precalibration

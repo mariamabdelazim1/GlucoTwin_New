@@ -1,0 +1,27 @@
+{
+  "patients": 6,
+  "forecast_origins": 12366,
+  "origins_per_patient": {
+    "adolescent#008": 2061,
+    "adolescent#009": 2061,
+    "adult#001": 2061,
+    "adult#002": 2061,
+    "child#001": 2061,
+    "child#006": 2061
+  },
+  "open_loop_episodes": 144,
+  "open_loop_per_patient": {
+    "adolescent#008": 24,
+    "adolescent#009": 24,
+    "adult#001": 24,
+    "adult#002": 24,
+    "child#001": 24,
+    "child#006": 24
+  },
+  "identical_eligible_origins": true,
+  "test_rows_loaded": true,
+  "test_used_for_selection_or_tuning": false,
+  "future_cgm_corrections": false,
+  "calibration_failures": 0,
+  "numerical_failures": 0
+}

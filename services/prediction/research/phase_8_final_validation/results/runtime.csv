@@ -1,0 +1,7 @@
+stage,model,scenario,episodes,runtime_seconds
+forecast_inference,A0,known_future_inputs,12366,6.057809582998743
+forecast_inference,A0,deployment_no_new_events,12366,6.0472692499970435
+forecast_inference,P2_fixed,known_future_inputs,12366,5.985424334001436
+forecast_inference,P2_fixed,deployment_no_new_events,12366,6.02671404099965
+open_loop_inference,A0,recorded_future_inputs,144,1.0013969999999972
+open_loop_inference,P2_fixed,recorded_future_inputs,144,0.9702472080025473

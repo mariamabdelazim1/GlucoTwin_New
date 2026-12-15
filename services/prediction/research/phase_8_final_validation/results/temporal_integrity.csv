@@ -1,0 +1,7 @@
+patient_id,calibration_origin,latest_calibration_target_at_or_before_origin,earliest_forecast_origin,correction_not_applied_retroactively,future_cgm_used,earliest_open_loop_origin,open_loop_not_retroactive
+adolescent#008,2027-01-09 02:00:00,True,2027-01-09 02:00:00,True,False,2027-01-16,True
+adolescent#009,2027-01-09 02:00:00,True,2027-01-09 02:00:00,True,False,2027-01-16,True
+adult#001,2027-01-09 02:00:00,True,2027-01-09 02:00:00,True,False,2027-01-16,True
+adult#002,2027-01-09 02:00:00,True,2027-01-09 02:00:00,True,False,2027-01-16,True
+child#001,2027-01-09 02:00:00,True,2027-01-09 02:00:00,True,False,2027-01-16,True
+child#006,2027-01-09 02:00:00,True,2027-01-09 02:00:00,True,False,2027-01-16,True

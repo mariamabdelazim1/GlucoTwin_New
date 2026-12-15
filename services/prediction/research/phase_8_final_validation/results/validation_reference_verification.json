@@ -1,0 +1,9 @@
+{
+  "source_forecasting_sha256": "7c5ceb4c9d3c0e8792a3cae48e87f482ce9e92c7f2a9d53a70b6614978463a25",
+  "source_open_loop_sha256": "7b21308221b9d177385674c16e22963bc66e8a42c404f0ec7ce8e012b92aca7a",
+  "rows_reproduced": 12,
+  "exact_source_rows_reused": true,
+  "validation_patients": 6,
+  "test_patients": 6,
+  "populations_disjoint": true
+}

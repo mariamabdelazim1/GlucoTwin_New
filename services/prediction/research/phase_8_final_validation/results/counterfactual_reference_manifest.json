@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "independent_reference": "simglucose 0.2.11 UVA/Padova 2008",
+  "patients": 6,
+  "scenarios_per_patient": 11,
+  "horizon_minutes": 240,
+  "all_factual_minutes_exact": true,
+  "source_root": "/Users/mariammohamed/Documents/uni/sem8/grad/attempts/GlucoTwin_Padova",
+  "source_config_sha256": "a8b85a85c343f8a330b79b1d780b09ab625eb264137876eb60f4fce857ea26b5",
+  "source_split_sha256": "dd0f7c483a135c9d975df7e4108346f93e4cca9c9c124448b477427ad6f8e2a5",
+  "reference_file_sha256": "712d5ae25de93f66fb8d6d7d2f0c72251ec332665c91f27bc7d3fb92629bc0fa"
+}

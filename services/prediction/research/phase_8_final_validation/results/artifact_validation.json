@@ -1,0 +1,24 @@
+{
+  "passed": 18,
+  "total": 18,
+  "checks": {
+    "required_results_present": true,
+    "protocol_and_manifests_present": true,
+    "figures_present": true,
+    "source_hashes_verified": true,
+    "test_scope_complete": true,
+    "matched_origins": true,
+    "no_future_cgm": true,
+    "no_numerical_or_calibration_failures": true,
+    "all_forecast_models_and_horizons": true,
+    "all_open_models_and_horizons": true,
+    "all_six_patient_results": true,
+    "temporal_integrity": true,
+    "independent_counterfactual_reference": true,
+    "counterfactual_inventory": true,
+    "optimizer_block_status": true,
+    "validation_reference_preserved": true,
+    "regression_tests_pass": true,
+    "acceptance_decision_recorded": true
+  }
+}

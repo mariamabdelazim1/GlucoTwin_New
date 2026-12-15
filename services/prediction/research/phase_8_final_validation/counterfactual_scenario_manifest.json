@@ -1,0 +1,11 @@
+{
+  "locked_before_test_evaluation": true,
+  "execution_gate": "independent source simulator must reproduce factual trajectories",
+  "reference_truth_must_not_be_prediction_model": true,
+  "basal_percent_changes": [-20, -10, 10, 20],
+  "bolus_percent_changes": [-25, -10, 10, 25],
+  "carbohydrate_percent_changes": [-25, -10, 10, 25],
+  "meal_timing_offsets_minutes": [-60, -30, 30, 60],
+  "combined_scenarios": "matched meal and insulin changes supported by source simulator",
+  "preserve": ["initial_state", "disturbances", "unrelated_inputs", "random_seed"]
+}

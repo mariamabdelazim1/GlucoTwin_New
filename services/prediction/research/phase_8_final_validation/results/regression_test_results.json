@@ -1,0 +1,18 @@
+{
+  "passed": 12,
+  "total": 12,
+  "checks": {
+    "protocol_locked": true,
+    "models_locked": true,
+    "horizons_locked": true,
+    "calibration_locked": true,
+    "matched_test_counts": true,
+    "no_leakage_or_failures": true,
+    "temporal_integrity": true,
+    "loss_reproduction": true,
+    "zero_bound_saturation": true,
+    "independent_factual_reproduction": true,
+    "failed_acceptance_recorded": true,
+    "optimizer_blockers_explicit": true
+  }
+}

@@ -1,0 +1,7 @@
+patient_id,origin,minutes,exact_glucose_minutes,exact_reproduction
+adolescent#008,2027-01-10T06:55,240,240,True
+adolescent#009,2027-01-10T06:35,240,240,True
+adult#001,2027-01-10T05:55,240,240,True
+adult#002,2027-01-10T06:10,240,240,True
+child#001,2027-01-10T06:30,240,240,True
+child#006,2027-01-10T06:45,240,240,True

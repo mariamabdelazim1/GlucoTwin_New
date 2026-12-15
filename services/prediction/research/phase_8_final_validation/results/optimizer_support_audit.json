@@ -1,0 +1,27 @@
+{
+  "phase_8c_status": "blocked",
+  "independent_reference_simulator_available": true,
+  "O0_reference_policy_available": true,
+  "basal": {
+    "status": "blocked",
+    "reason": "The existing basal package has candidate generation, simulation diagnostics and reliability gates but no final scoring/ranking/selection implementation; O1/O2 basal policies cannot be formed without inventing optimizer behavior.",
+    "candidate_generation_sha256": "57a926c9670f7f281aff1bd0edce78a8c1bff731109b89df4247211a585bc160",
+    "preparation_sha256": "f807040370d10b92cecbeb19add707e7cbc0be712aa7d1a99d157f68c8ae5582"
+  },
+  "bolus": {
+    "status": "blocked",
+    "reason": "The existing bolus optimizer evaluates and selects candidates inside the Hovorka prediction simulator. Its DecisionSnapshot requires Hovorka state and parameters, and no unchanged adapter exists that applies those selected actions to matched independent UVA/Padova snapshots for O1/O2. Reusing Hovorka outcomes as truth is explicitly prohibited.",
+    "candidate_search_sha256": "e997a56d821d939c895dc06f084cae35ab4ece15ca7c8bf94d3f4e080f6cc074",
+    "scoring_sha256": "b012cc4376b86eadde5e07446da7cc7eac3261ae694f9a0b4b0c0ecfb6763567",
+    "snapshot_contract_sha256": "2ecbe97f47c7dfced74f20cb1132d169f5efc53ece03832166759283f8fa4eef"
+  },
+  "missing_requirements": [
+    "a frozen basal scoring/ranking/selection policy",
+    "a validated state/time/event adapter from the current optimizer DecisionSnapshot to matched independent UVA/Padova continuation snapshots",
+    "an unchanged O1/O2 execution harness that injects A0 versus P2_fixed while applying selected actions to independent simulator truth",
+    "predeclared failure/fallback semantics for cross-simulator optimizer execution"
+  ],
+  "optimizer_code_modified": false,
+  "real_world_dosing_recommendations_generated": false,
+  "clinical_safety_claim": false
+}

@@ -1,0 +1,34 @@
+{
+  "phase": "8",
+  "protocol_locked_before_test_load": true,
+  "models": ["A0", "P2_fixed"],
+  "context_baselines": ["persistence", "linear_trend"],
+  "linear_trend_history_steps": 12,
+  "linear_trend_clipping": null,
+  "test_patients_authorized": true,
+  "forecast_horizons_minutes": [5, 30, 60, 90, 120, 180, 240],
+  "open_loop_horizons_hours": [2, 4, 6, 12, 24, 48],
+  "forecast_stride_steps": 24,
+  "history_steps": 288,
+  "calibration_days": 7,
+  "calibration": {
+    "parameters": ["tmax_i", "tmax_g", "egp0"],
+    "lambda_c": 1.0,
+    "lambda_p": 0.001,
+    "learning_rate": 0.05,
+    "max_updates": 30,
+    "max_episodes": 28,
+    "correction_bound_log": 0.6931471805599453
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261215,
+  "primary_composite_weights": {
+    "deployment_120": 0.3,
+    "open_24": 0.3,
+    "open_48": 0.3,
+    "known_120": 0.1
+  },
+  "test_previously_exposed_in_phase_0_5": true,
+  "test_used_for_selection_or_tuning": false,
+  "future_cgm_updates": false
+}
