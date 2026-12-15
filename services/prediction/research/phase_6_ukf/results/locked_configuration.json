@@ -1,0 +1,14 @@
+{
+  "selected": {
+    "name": "C3_adaptive",
+    "p0_multiplier": 0.5,
+    "q_multiplier": 0.01,
+    "measurement_sd_mg_dl": 15.0,
+    "alpha": 0.7,
+    "beta": 2.0,
+    "kappa": 0.0
+  },
+  "selection_source": "17 development patients only",
+  "validation_seen": false,
+  "selection_rule": "lowest eligible development patient-macro deployment 120-minute MAE"
+}

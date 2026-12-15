@@ -1,0 +1,35 @@
+{
+  "development_patients": 17,
+  "development_origins": 136,
+  "validation_patients": 6,
+  "forecast_origins": 288,
+  "open_loop_episodes": 42,
+  "test_rows_loaded": false,
+  "future_cgm_updates": false,
+  "compatibility": {
+    "status": "compatible_for_declared_benchmark_under_authorized_hash_override",
+    "strict_production_check_result": "rejected_as_expected",
+    "strict_error": "Final-model dataset SHA-256 mismatch: expected 95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d, found 21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017: /Users/mariammohamed/Documents/uni/sem8/grad/GlucoTwin_New/services/prediction/model_ready_5min.parquet",
+    "override_scope": "dataset file hash only",
+    "loaded_splits": [
+      "development",
+      "validation"
+    ],
+    "test_rows_loaded": false,
+    "loaded_rows": 1144279,
+    "patient_counts": {
+      "development": 17,
+      "validation": 6
+    },
+    "duplicate_patient_timestamps": 0,
+    "non_five_minute_gaps": 0,
+    "partial_source_intervals": 1,
+    "feature_order": [
+      "cgm_mg_dl",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "carbs_g"
+    ]
+  },
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac"
+}

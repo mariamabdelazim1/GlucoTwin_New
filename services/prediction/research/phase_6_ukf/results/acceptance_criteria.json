@@ -1,0 +1,12 @@
+{
+  "u2_deployment_120_improvement_at_least_0_5": false,
+  "u2_open_24h_improvement_at_least_1": false,
+  "u2_open_48h_improvement_at_least_1": false,
+  "u2_short_horizon_deterioration_below_0_5": false,
+  "u2_hypoglycemia_precision_deterioration_below_0_05": false,
+  "u2_hypoglycemia_f1_deterioration_below_0_05": true,
+  "u2_false_alert_increase_below_0_25": false,
+  "zero_filter_failures": true,
+  "zero_cholesky_repairs": true,
+  "all_acceptance_criteria_pass": false
+}

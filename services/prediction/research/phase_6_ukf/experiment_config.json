@@ -1,0 +1,27 @@
+{
+  "phase": 6,
+  "validation_locked_before_evaluation": true,
+  "state_order": ["Q1", "Q2", "S1", "S2", "I", "X1", "X2", "X3", "D1", "D2"],
+  "state_units": ["mmol", "mmol", "mU", "mU", "mU/L", "1/min", "1/min", "dimensionless", "mmol", "mmol"],
+  "state_scales": [12.0, 12.0, 120.0, 120.0, 8.0, 0.004, 0.012, 0.08, 8.0, 8.0],
+  "configurations": [
+    {"name": "C1_conservative", "p0_multiplier": 0.25, "q_multiplier": 0.002, "measurement_sd_mg_dl": 20.0, "alpha": 1.0, "beta": 2.0, "kappa": 0.0},
+    {"name": "C2_balanced", "p0_multiplier": 0.5, "q_multiplier": 0.005, "measurement_sd_mg_dl": 15.0, "alpha": 1.0, "beta": 2.0, "kappa": 0.0},
+    {"name": "C3_adaptive", "p0_multiplier": 0.5, "q_multiplier": 0.01, "measurement_sd_mg_dl": 15.0, "alpha": 0.7, "beta": 2.0, "kappa": 0.0},
+    {"name": "C4_sensor_robust", "p0_multiplier": 0.5, "q_multiplier": 0.005, "measurement_sd_mg_dl": 25.0, "alpha": 1.0, "beta": 2.0, "kappa": 0.0}
+  ],
+  "development_origins_per_patient": 8,
+  "development_patients": 17,
+  "validation_forecast_origins": 288,
+  "validation_open_loop_episodes": 42,
+  "weight_kg": 70.0,
+  "integration_substeps": 5,
+  "measurement": "Q1/(0.16*70)*18.01559 mg/dL",
+  "first_boundary": "CGM[0] sets Q1 in the shared equilibrium state; no UKF update occurs before interval 0",
+  "final_boundary": "CGM[72] performs the final UKF update at the forecast origin",
+  "future_cgm_updates": false,
+  "parameter_estimation_in_filter": false,
+  "test_rows_loaded": false,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261215
+}

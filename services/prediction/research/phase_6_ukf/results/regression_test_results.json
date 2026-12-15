@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": 13,
+  "sigma_points": 21,
+  "state_size": 10,
+  "transition_failures": 0,
+  "psd_min_eigenvalue": 8.09301831670589e-09,
+  "missing_update_skipped": true,
+  "future_cgm_argument_absent": true
+}

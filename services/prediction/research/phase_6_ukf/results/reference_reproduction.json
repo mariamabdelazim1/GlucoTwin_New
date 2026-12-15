@@ -1,0 +1,42 @@
+{
+  "known_120_A0": {
+    "observed": 28.084832668304443,
+    "expected_rounded": 28.085,
+    "absolute_difference": 0.00016733169555749328
+  },
+  "known_120_P2_fixed": {
+    "observed": 23.94543046421475,
+    "expected_rounded": 23.945,
+    "absolute_difference": 0.00043046421474812746
+  },
+  "deployment_120_A0": {
+    "observed": 33.29704531033833,
+    "expected_rounded": 33.297,
+    "absolute_difference": 4.531033833643505e-05
+  },
+  "deployment_120_P2_fixed": {
+    "observed": 31.008880032433407,
+    "expected_rounded": 31.009,
+    "absolute_difference": 0.00011996756659371499
+  },
+  "open_24_A0": {
+    "observed": 44.54961064630032,
+    "expected_rounded": 44.55,
+    "absolute_difference": 0.00038935369967418865
+  },
+  "open_24_P2_fixed": {
+    "observed": 39.95434158479358,
+    "expected_rounded": 39.954,
+    "absolute_difference": 0.00034158479358126215
+  },
+  "open_48_A0": {
+    "observed": 47.77107948705396,
+    "expected_rounded": 47.771,
+    "absolute_difference": 7.94870539593262e-05
+  },
+  "open_48_P2_fixed": {
+    "observed": 43.30927687507235,
+    "expected_rounded": 43.309,
+    "absolute_difference": 0.0002768750723518565
+  }
+}
