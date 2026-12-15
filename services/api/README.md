@@ -49,6 +49,38 @@ npm run test:api
 
 The import performs a complete validation pass before opening its transaction. Ambiguous human-readable amounts or records without reproducible event timestamps are reported and leave the database unchanged. Known synthetic fixture IDs use the fixture's documented 2026-01-01 date. Existing password hashes are preserved.
 
+## LinX CGM pilot through Nightscout
+
+1. With the patient's consent, keep the sensor paired with the official LinX app and configure its Nightscout option to send readings to a private HTTPS Nightscout site dedicated to that patient. The Egyptian iOS store lists this option starting in LinX 2.6.0. Check that the option is available on the pilot account and that fresh readings appear in Nightscout before enabling GlucoTwin import.
+2. In Nightscout, set `AUTH_DEFAULT_ROLES=denied` and create a separate access token with the `readable` role for GlucoTwin. Enter the token string in `NIGHTSCOUT_READ_TOKEN` and the site URL in `NIGHTSCOUT_URL` in the API's environment. Keep the token server-side.
+3. Set `NIGHTSCOUT_PATIENT_ID` to the existing GlucoTwin patient account's exact `id` (available as `account.id` in the signed-in snapshot). Use a patient account dedicated to the pilot and verify that the Nightscout site contains only that patient's readings. Restart the API. Open the patient's Flutter dashboard to see the latest reading and its measurement time.
+
+The API syncs once on startup and about once a minute thereafter. Each poll checks the past 24 hours and 10 minutes for sensor glucose entries and deduplicates by patient and measurement timestamp. This covers the forecast history plus its starting CGM window. The first imported value for a timestamp is retained. Snapshots include the most recent three hours of Nightscout readings, with the latest reading shown up to 24 hours old during a longer gap. Older readings stay in PostgreSQL. The Flutter dashboard indicates when the latest reading is at least 15 minutes old.
+
+Imported readings follow the existing patient and accepted-doctor snapshot permissions. For the pilot, compare values, units, and measurement times against LinX, then check delay and backfill after reconnecting. Keep using LinX for alerts. To stop GlucoTwin imports, remove the three settings and restart the API. Previously imported readings remain in the patient record.
+
+[LinX Egyptian App Store release history](https://apps.apple.com/eg/app/linx-cgm/id6466264731) · [Nightscout token setup](https://nightscout.github.io/nightscout/security/)
+
+## Connect LinX from a patient account
+
+Set `LINX_UPLOAD_BASE_URL` to the HTTPS origin that serves the GlucoTwin Nightscout v1 upload routes, run `npm run db:migrate`, and restart the API. In Flutter, use a separate patient account for the device test. Open **Profile → LinX CGM → Connect LinX**, then enter the generated **URL** and **API Secret** in the official LinX app under **Nightscout**. The secret is shown once. A fresh reading should appear on the GlucoTwin overview with its measurement time. The profile shows the latest upload time. **Replace upload secret** invalidates the previous secret. **Disconnect LinX** stops further uploads and preserves records already imported.
+
+On a Mac development setup, keep the Node API bound to loopback. Run `node services/api/scripts/linx-tunnel-proxy.mjs` from the repository root and point an HTTPS test tunnel at `127.0.0.1:8788`. Use the tunnel's HTTPS origin as `LINX_UPLOAD_BASE_URL`. The local proxy forwards the LinX status, authentication check, and glucose upload routes. GlucoTwin login, connection management, and patient snapshots stay on the original API port. For ngrok, use `ngrok http 8788 --inspect=false`. Stop the tunnel after the device test.
+
+The receiver implements the Nightscout v1 glucose upload path. It assigns records using the patient-specific upload credential. Paste the generated access token in LinX exactly as shown. The API accepts it in the Nightscout `API-SECRET` header, in raw or SHA-1 form. Device compatibility is confirmed when the official LinX app sends a fresh reading to the configured instance. [Nightscout v1 upload contract](https://github.com/nightscout/cgm-remote-monitor/blob/master/lib/server/swagger.yaml)
+
+Each authenticated upload can contain up to 32,768 entries or 16 MiB. The LinX receiver saves valid historical readings dated from January 2000 through the current time, preserving original timestamps and deduplicating retries. The snapshot includes the latest saved LinX reading even when historical. The dashboard displays its measurement time and a stale-reading message. Forecasts require current data and complete recent history.
+
+## Experimental glucose forecasts
+
+Start the [private Python forecast service](../prediction/README.md#private-glucose-forecast-service). Set `PREDICTION_SERVICE_URL` and the matching `PREDICTION_SERVICE_TOKEN` in the Node API environment, then restart the API. The signed-in patient can select **Generate forecast** in Flutter or send `POST /api/prediction/glucose` with their GlucoTwin bearer token. The account is derived from the token.
+
+The API needs a CGM reading no more than five minutes old and a reading in every preceding five-minute window through 24 hours before that reading. It uses the most recent reading in each window, actual insulin administrations, confirmed eaten meals, and `confirmed_delivery` basal entries covering the entire 24 hours. If any required coverage is missing, the API returns HTTP 422. The basal table has no patient-facing entry screen in the active app. The pilot requires confirmed basal data loaded into `basal_schedule_entries` for that patient before generation can succeed.
+
+The model uses announced carbohydrates from confirmed eaten meals for the GRU feature and consumed carbohydrates for physiology. If an eaten meal has no announcement, the GRU uses the confirmed amount. Dose-associated carbohydrate context stays out of the model input, so linked meal carbohydrates are counted once. The baseline projects 120 minutes assuming the last confirmed basal rate continues and no new meals or boluses occur. Insulin and meals already recorded at the origin enter the first interval. If a newer meal or dose is logged, the API waits for the next CGM observation.
+
+The API persists the input snapshot, checkpoint hash, assumptions, and 24 forecast points atomically. The Flutter panel shows the 30-, 60-, and 120-minute estimates and their origin time. These are experimental glucose estimates. The endpoint produces no dosing recommendations.
+
 ## Schema
 
 Identity and care:
@@ -70,14 +102,14 @@ Medical events:
 
 - `glucose_readings` in mg/dL
 - `insulin_doses` in units with nullable `carbs_g`; these are actual administrations, never hypothetical scenarios
-- `insulin_doses.meal_id` is an optional contextual link to a same-patient meal. When it is set, `carbs_g` is null and carbohydrate totals come only from the linked `meals` row. Snapshots expose the link as `mealId`; consumers must never materialize the linked meal's carbohydrates as a second carbohydrate event. The API currently does not assemble prediction-model input from these tables, so any future adapter must preserve this single-source rule.
+- `insulin_doses.meal_id` is an optional contextual link to a same-patient meal. When it is set, `carbs_g` is null and carbohydrate totals come only from the linked `meals` row. Snapshots expose the link as `mealId`. Forecasts use carbohydrates from confirmed meal records.
 - `basal_schedule_entries` in U/hour with prescribed-versus-confirmed kind and overlap prevention
 - `meals`, separating announced carbohydrates from nullable confirmed consumption
 
-Model-history foundation (storage only; no inference endpoints):
+Model history:
 
-- `predictions`, `prediction_points`
-- `recommendations`, `recommendation_responses`
+- `predictions`, `prediction_points` for experimental glucose forecasts
+- `recommendations`, `recommendation_responses` for future recommendation persistence
 
 Traceability:
 

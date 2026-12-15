@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'core/constants/app_colors.dart';
 import 'data/sync_api.dart';
@@ -1182,6 +1183,11 @@ class _PatientPortalState extends State<PatientPortal>
   bool contactsLoading = false;
   bool contactsSaving = false;
   String? contactsError;
+  bool forecastLoading = false;
+  String? forecastError;
+  Map<String, dynamic>? glucoseForecast;
+  bool linxBusy = false;
+  String? linxError;
   @override
   void initState() {
     super.initState();
@@ -1268,6 +1274,13 @@ class _PatientPortalState extends State<PatientPortal>
   @override
   void didUpdateWidget(covariant PatientPortal oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.account['id'] != patientId) {
+      forecastLoading = false;
+      forecastError = null;
+      glucoseForecast = null;
+      linxBusy = false;
+      linxError = null;
+    }
     final changed = _newestMessageKey(oldWidget.snapshot['messages']) !=
         _newestMessageKey(widget.snapshot['messages']);
     if (changed) _scrollToLatest();
@@ -1406,6 +1419,14 @@ class _PatientPortalState extends State<PatientPortal>
       ..sort((a, b) =>
           compareClinicalHistory(a, b, (item) => item['administeredAt']));
     final demo = widget.snapshot['demo'] as Map<String, dynamic>?;
+    final nightscout = widget.snapshot['nightscout'] as Map<String, dynamic>?;
+    final linx = (widget.snapshot['linxUpload'] as Map?)?['connection'] as Map?;
+    final cgm = list('glucose').whereType<Map<String, dynamic>>().where((item) =>
+        item['sourceProvider'] == 'nightscout' &&
+        item['value'] is num &&
+        clinicalTimestamp(item['recordedAt']) != null).toList()
+      ..sort((a, b) => compareClinicalHistory(a, b, (item) => item['recordedAt']));
+    final showCgm = linx != null || nightscout != null || cgm.isNotEmpty;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text('Hello, ${profile['fullName'] ?? 'Patient'}',
           style: const TextStyle(
@@ -1414,7 +1435,12 @@ class _PatientPortalState extends State<PatientPortal>
       const Text('Your readings and care records',
           style: TextStyle(color: muted)),
       const SizedBox(height: 16),
-      if (demo != null) ..._demoDashboard(demo),
+      if (showCgm)
+        _nightscoutPanel(cgm, nightscout?['state'], linx != null)
+      else if (demo != null)
+        ..._demoDashboard(demo),
+      if (widget.snapshot['glucoseForecastEnabled'] == true && demo == null)
+        _glucoseForecastPanel(),
       FilledButton.icon(
           onPressed: () => setState(() => tab = 1),
           icon: const Icon(Icons.add),
@@ -1463,13 +1489,131 @@ class _PatientPortalState extends State<PatientPortal>
                           subtitle: Text(
                               formatClinicalDateTime(item['administeredAt']))))
                       .toList())),
-      if (demo == null) ...[
+      if (!showCgm && demo == null && widget.snapshot['glucoseForecastEnabled'] != true) ...[
         _panel('CGM and digital twin',
             _empty('No connected CGM or validated forecast is available yet.')),
         _notice(
             'No live CGM or validated prediction feed is connected. Predictions will appear when a supported feed is available.'),
       ],
     ]);
+  }
+
+  Future<void> _requestGlucoseForecast() async {
+    final owner = patientId;
+    setState(() {
+      forecastLoading = true;
+      forecastError = null;
+      glucoseForecast = null;
+    });
+    try {
+      final result = await widget.api.request('prediction/glucose', method: 'POST');
+      if (mounted && owner == patientId) {
+        setState(() => glucoseForecast = result['forecast'] as Map<String, dynamic>);
+      }
+    } on ApiException catch (failure) {
+      if (mounted && owner == patientId) setState(() => forecastError = failure.message);
+    } finally {
+      if (mounted && owner == patientId) setState(() => forecastLoading = false);
+    }
+  }
+
+  Widget _glucoseForecastPanel() {
+    final forecast = glucoseForecast;
+    return _panel(
+      'Experimental glucose forecast',
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        OutlinedButton(
+          onPressed: forecastLoading ? null : _requestGlucoseForecast,
+          child: Text(forecastLoading ? 'Generating…' : 'Generate forecast'),
+        ),
+        if (forecastError != null) _empty(forecastError!),
+        if (forecast != null) ...[
+          _empty('Forecast from ${formatClinicalDateTime(forecast['originAt'])}'),
+          for (final point in forecast['points'] as List)
+            if (const {30, 60, 120}.contains(point['minutes']))
+              _detail('After ${point['minutes']} min',
+                  '${(point['glucoseMgDl'] as num).round()} mg/dL'),
+          _empty('Assumes the last confirmed basal rate continues and no new meals or boluses.'),
+        ],
+      ]),
+    );
+  }
+
+  Widget _nightscoutPanel(
+      List<Map<String, dynamic>> readings, String? state, bool linxConnected) {
+    final linx = linxConnected ||
+        (readings.isNotEmpty && readings.first['uploadSource'] == 'linx');
+    final title = linx ? 'CGM readings · LinX' : 'CGM readings · Nightscout';
+    if (readings.isEmpty) {
+      if (linxConnected) return _panel(title, _empty('Waiting for LinX readings.'));
+      return _panel(title, _empty(switch (state) {
+        'error' => 'Nightscout sync is unavailable.',
+        'waiting' => 'Waiting for the first Nightscout sync.',
+        _ => 'No sensor readings in the last 24 hours.',
+      }));
+    }
+    final now = DateTime.now();
+    final latest = readings.first;
+    final recordedAt = clinicalTimestamp(latest['recordedAt'])!;
+    final stale = now.difference(recordedAt) >= const Duration(minutes: 15);
+    return _panel(
+        title,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('${latest['value']} mg/dL',
+              style: const TextStyle(
+                  fontSize: 32, fontWeight: FontWeight.w800, color: darkGreen)),
+          _empty('Measured ${formatClinicalDateTime(latest['recordedAt'])}'),
+          if (state == 'error') _empty('Nightscout sync is unavailable.'),
+          if (stale) _empty('Last reading is at least 15 minutes old.'),
+          if (now.difference(recordedAt) <= const Duration(hours: 3))
+            _nightscoutChart(readings, now),
+        ]));
+  }
+
+  Widget _nightscoutChart(List<Map<String, dynamic>> readings, DateTime now) {
+    final spots = <FlSpot>[];
+    double? previousMinute;
+    double minY = 25;
+    double maxY = 250;
+    for (final item in readings.reversed) {
+      final time = clinicalTimestamp(item['recordedAt'])!;
+      final minute = time.difference(now).inMilliseconds / 60000;
+      if (minute < -180 || minute > 0) continue;
+      final value = (item['value'] as num).toDouble();
+      if (previousMinute != null && minute - previousMinute > 10) {
+        spots.add(FlSpot.nullSpot);
+      }
+      spots.add(FlSpot(minute, value));
+      previousMinute = minute;
+      if (value < minY) minY = value;
+      if (value > maxY) maxY = value;
+    }
+    if (spots.isEmpty) return const SizedBox.shrink();
+    return Padding(
+        padding: const EdgeInsets.only(top: 16, right: 12),
+        child: SizedBox(
+          height: 180,
+          child: LineChart(LineChartData(
+            minX: -180,
+            maxX: 0,
+            minY: minY,
+            maxY: maxY,
+            borderData: FlBorderData(show: false),
+            gridData: const FlGridData(drawVerticalLine: false),
+            titlesData: FlTitlesData(
+              topTitles: const AxisTitles(),
+              rightTitles: const AxisTitles(),
+              bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                      showTitles: true,
+                      interval: 60,
+                      getTitlesWidget: (value, _) => Text(
+                          value == 0 ? 'Now' : '${(-value / 60).round()}h ago',
+                          style: const TextStyle(fontSize: 10, color: muted)))),
+            ),
+            lineBarsData: [LineChartBarData(spots: spots, color: green)],
+          )),
+        ));
   }
 
   List<Widget> _demoDashboard(Map<String, dynamic> demo) {
@@ -2079,8 +2223,84 @@ class _PatientPortalState extends State<PatientPortal>
     if (mounted) setState(() => actionError = null);
   }
 
+  Future<void> _updateLinxConnection({required bool disconnect}) async {
+    final owner = patientId;
+    setState(() {
+      linxBusy = true;
+      linxError = null;
+    });
+    try {
+      final result = await widget.api.request('cgm/linx',
+          method: disconnect ? 'DELETE' : 'POST');
+      if (!mounted || owner != patientId) return;
+      if (!disconnect) {
+        await showDialog<void>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text('Connect the LinX app'),
+            content: SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('In LinX, open Nightscout settings and paste these values. The API secret is displayed once.'),
+                _copyLinxField(dialogContext, 'URL', result['uploadUrl'] as String),
+                _copyLinxField(dialogContext, 'API Secret', result['apiSecret'] as String),
+              ]),
+            ),
+            actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Done'))],
+          ),
+        );
+      }
+      if (mounted && owner == patientId) await widget.onRefresh();
+    } on ApiException catch (failure) {
+      if (mounted && owner == patientId) setState(() => linxError = failure.message);
+    } finally {
+      if (mounted && owner == patientId) setState(() => linxBusy = false);
+    }
+  }
+
+  Widget _copyLinxField(BuildContext dialogContext, String label, String value) {
+    return Row(children: [
+      Expanded(child: SelectableText('$label\n$value')),
+      IconButton(
+        tooltip: 'Copy $label',
+        icon: const Icon(Icons.copy),
+        onPressed: () async {
+          await Clipboard.setData(ClipboardData(text: value));
+          if (dialogContext.mounted) {
+            ScaffoldMessenger.of(dialogContext).showSnackBar(SnackBar(content: Text('$label copied')));
+          }
+        },
+      ),
+    ]);
+  }
+
+  Widget _linxConnectionPanel(Map? connection) {
+    final lastUpload = connection?['lastUploadAt'];
+    return _panel('LinX CGM', Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (connection == null)
+        _empty('Connect LinX to import your sensor readings.')
+      else if (lastUpload == null)
+        _empty('Waiting for the first upload from LinX.')
+      else
+        _empty('Last upload ${formatClinicalDateTime(lastUpload)}'),
+      if (linxError != null) _empty(linxError!),
+      Wrap(spacing: 8, children: [
+        OutlinedButton(
+          onPressed: linxBusy ? null : () => _updateLinxConnection(disconnect: false),
+          child: Text(connection == null ? 'Connect LinX' : 'Replace upload secret'),
+        ),
+        if (connection != null)
+          TextButton(
+            onPressed: linxBusy ? null : () => _updateLinxConnection(disconnect: true),
+            child: const Text('Disconnect LinX'),
+          ),
+      ]),
+    ]));
+  }
+
   Widget _profile() =>
       Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (widget.snapshot['linxUpload']?['enabled'] == true)
+          _linxConnectionPanel(widget.snapshot['linxUpload']['connection'] as Map?),
         _panel(
             'My information',
             Column(children: [

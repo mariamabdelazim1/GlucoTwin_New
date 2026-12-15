@@ -1,5 +1,6 @@
 import { ApiError, contentHash, finiteNonnegative, newId, optionalNumber, strictUnit, timestamp, withoutLocalSyncMetadata } from './lib.mjs';
 import { withTransaction } from './db.mjs';
+import { nightscoutIdPrefix } from './nightscout.mjs';
 
 const text = (value) => value === undefined || value === null ? '' : String(value);
 const legacyPayload = (row) => withoutLocalSyncMetadata(row.legacy_payload);
@@ -184,10 +185,19 @@ export async function snapshot(db, user) {
   const patients = patientIds.length
     ? (await db.query(`${accountSelect} WHERE u.id = ANY($1::text[])`, [patientIds])).rows.map(accountFromRow)
     : [];
-  const queryVisible = async (sql) => visiblePatientIds.length ? (await db.query(sql, [visiblePatientIds])).rows : [];
-  const glucose = (await queryVisible(`SELECT * FROM glucose_readings WHERE patient_id=ANY($1::text[]) ORDER BY measured_at DESC`)).map((row) => {
+  const queryVisible = async (sql, ...params) => visiblePatientIds.length
+    ? (await db.query(sql, [visiblePatientIds, ...params])).rows : [];
+  const glucose = (await queryVisible(`SELECT * FROM glucose_readings WHERE patient_id=ANY($1::text[])
+    AND (measured_at >= now() - interval '3 hours' OR NOT starts_with(id, $2) OR id IN (
+      SELECT DISTINCT ON (patient_id) id FROM glucose_readings
+      WHERE patient_id=ANY($1::text[]) AND starts_with(id, $2)
+        AND (measured_at >= now() - interval '24 hours' OR legacy_payload->>'uploadSource' = 'linx')
+      ORDER BY patient_id, measured_at DESC
+    ))
+    ORDER BY measured_at DESC`, nightscoutIdPrefix)).map((row) => {
     const legacy = legacyPayload(row);
     return { ...legacy, id: row.id, patientSlug: row.patient_id,
+      source: row.source, sourceProvider: row.id.startsWith(nightscoutIdPrefix) ? 'nightscout' : null,
       value: Number(row.glucose_mg_dl), recordedAt: row.measured_at.toISOString(),
       time: legacy.time || row.measured_at.toISOString() };
   });
@@ -258,6 +268,25 @@ export async function audit(db, actor, eventType, entityType, entityId, metadata
     VALUES($1,$2,$3,$4,$5,$6)`, [newId('audit'), actor, eventType, entityType, entityId, JSON.stringify(metadata)]);
 }
 
+export async function importNightscoutReadings(pool, patientId, readings) {
+  if (!readings.length) return;
+  return withTransaction(pool, async (db) => {
+    const patient = await db.query("SELECT 1 FROM users WHERE id=$1 AND role='patient'", [patientId]);
+    if (!patient.rowCount) throw new Error('Nightscout patient account was not found');
+    const count = await insertNightscoutReadings(db, patientId, readings);
+    if (count) await audit(db, null, 'nightscout.glucose_imported', 'patient', patientId, { count });
+  });
+}
+
+export async function insertNightscoutReadings(db, patientId, readings) {
+  const inserted = await db.query(`INSERT INTO glucose_readings
+    (id, patient_id, measured_at, glucose_mg_dl, source, legacy_payload)
+    SELECT reading.id, $1, reading.recorded_at, reading.value, 'cgm', reading.provenance
+    FROM jsonb_to_recordset($2::jsonb) AS reading(id text, recorded_at timestamptz, value numeric, provenance jsonb)
+    ON CONFLICT (id) DO NOTHING`, [patientId, JSON.stringify(readings)]);
+  return inserted.rowCount;
+}
+
 const sameNumber = (left, right) => left === null && right === null || left !== null && right !== null && Number(left) === Number(right);
 const sameInstant = (left, right) => left === null && right === null || left && right && new Date(left).getTime() === new Date(right).getTime();
 
@@ -312,6 +341,9 @@ export async function addPatientRecord(pool, kind, item, user) {
   return withTransaction(pool, async (db) => {
     let created = false;
     if (kind === 'glucose') {
+      if (String(item.id).startsWith(nightscoutIdPrefix)) {
+        throw new ApiError(400, 'Invalid glucose record ID');
+      }
       const value = optionalNumber(item.value ?? item.glucoseMgDl, 'Glucose');
       if (value === null) throw new ApiError(400, 'Glucose must be a finite nonnegative number');
       const measuredAt = timestamp(item.recordedAt ?? item.measuredAt, 'Glucose recordedAt');

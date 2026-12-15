@@ -46,7 +46,17 @@ python -m bolus_optimization.run_paired_episodes model_ready_5min.parquet \
 
 The paired runner performs strict dataset/checkpoint verification. The mismatch override in `run_expanded_exploratory_bolus.py` is scoped only to that archived exploratory experiment and is not a normal optimizer default.
 
-An HTTP application layer will be added here; clients must access it through `services/api`, not directly.
+## Private glucose forecast service
+
+Install `requirements.txt` in the Python environment. From this directory, start the service with `PREDICTION_SERVICE_TOKEN` set to the same secret used by the Node API:
+
+```bash
+python forecast_server.py
+```
+
+The service binds to `127.0.0.1:8790` by default. For a separate host, put it behind private HTTPS and configure `PREDICTION_HOST`, `PREDICTION_PORT`, and the API's `PREDICTION_SERVICE_URL` for that deployment. Only `services/api` should call `POST /internal/forecast`. The request contains normalized arrays and the service token. Patient identifiers remain in the Node API.
+
+The endpoint loads the integrity-checked checkpoint once. It takes 289 five-minute GRU rows, the corresponding confirmed-consumption series, and 24 future basal/bolus/carbohydrate rows. It returns 24 glucose values at five-minute intervals from the existing GRU–Hovorka simulator. The model uses its fixed 70 kg physiology. This endpoint serves experimental glucose forecasts and is independent of the research optimization entry points.
 
 ## Retrospective basal preparation
 

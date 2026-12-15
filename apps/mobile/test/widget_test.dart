@@ -31,6 +31,19 @@ class _ProfileTestApi extends SyncApi {
   }
 }
 
+class _LinxTestApi extends _ProfileTestApi {
+  @override
+  Future<JsonMap> request(String path,
+      {String method = 'GET', JsonMap? data, String? bearerToken}) async {
+    expect(path, 'cgm/linx');
+    expect(method, 'POST');
+    return {
+      'uploadUrl': 'https://linx.example.test',
+      'apiSecret': 'test-only-upload-secret',
+    };
+  }
+}
+
 class _ProfileHarness extends StatefulWidget {
   const _ProfileHarness({required this.api});
   final _ProfileTestApi api;
@@ -142,6 +155,73 @@ void main() {
     );
     expect(find.byType(PatientMobileApp), findsOneWidget);
   });
+
+  testWidgets('Nightscout overview shows sensor time and gaps', (tester) async {
+    final now = DateTime.now().toUtc();
+    String minutesAgo(int minutes) =>
+        now.subtract(Duration(minutes: minutes)).toIso8601String();
+    await tester.pumpWidget(MaterialApp(
+        home: PatientPortal(
+      api: _ProfileTestApi(),
+      account: const {'id': 'p1', 'patientProfile': {'fullName': 'Patient'}},
+      snapshot: {
+        'nightscout': {'state': 'ready'},
+        'glucose': [
+          {'value': 200, 'recordedAt': minutesAgo(1), 'source': 'manual'},
+          {
+            'value': 134,
+            'recordedAt': minutesAgo(20),
+            'sourceProvider': 'nightscout',
+          },
+          {
+            'value': 127,
+            'recordedAt': minutesAgo(40),
+            'sourceProvider': 'nightscout',
+          },
+        ],
+      },
+      error: null,
+      onRefresh: () async {},
+      onLocalChange: () async {},
+      onAccountUpdated: (_) async {},
+      onSignOut: () async {},
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('134 mg/dL'), findsOneWidget);
+    expect(find.text('200 mg/dL'), findsNothing);
+    expect(find.text('Measured ${formatClinicalDateTime(minutesAgo(20))}'),
+        findsOneWidget);
+    expect(find.text('Last reading is at least 15 minutes old.'), findsOneWidget);
+    final chart = tester.widget<LineChart>(find.byType(LineChart));
+    expect(chart.data.lineBarsData.single.spots[1], FlSpot.nullSpot);
+  });
+
+  testWidgets('LinX setup shows the upload secret only in its dialog', (tester) async {
+    var refreshed = false;
+    await tester.pumpWidget(MaterialApp(
+      home: PatientPortal(
+        api: _LinxTestApi(),
+        account: const {'id': 'p1', 'patientProfile': {'fullName': 'Patient'}},
+        snapshot: const {'linxUpload': {'enabled': true}},
+        error: null,
+        onRefresh: () async { refreshed = true; },
+        onLocalChange: () async {},
+        onAccountUpdated: (_) async {},
+        onSignOut: () async {},
+      ),
+    ));
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Connect LinX'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('https://linx.example.test'), findsOneWidget);
+    expect(find.textContaining('test-only-upload-secret'), findsOneWidget);
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('test-only-upload-secret'), findsNothing);
+    expect(refreshed, isTrue);
+  });
+
   testWidgets('Shared demo renders CGM and forecast at phone size',
       (tester) async {
     tester.view.physicalSize = const Size(390, 844);

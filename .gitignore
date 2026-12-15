@@ -20,6 +20,7 @@ npm-debug.log*
 *.tsbuildinfo
 services/api/data.json
 services/api/.secret
+tests/
 
 # Flutter and Dart
 apps/mobile/.dart_tool/

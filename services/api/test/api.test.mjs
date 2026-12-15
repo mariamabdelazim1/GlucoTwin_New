@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -7,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPool } from '../db.mjs';
 import { passwordHash } from '../lib.mjs';
+import { importNightscoutReadings } from '../store.mjs';
 
 const databaseUrl = process.env.TEST_DATABASE_URL;
 if (!databaseUrl || !new URL(databaseUrl).pathname.includes('_test')) {
@@ -22,9 +24,9 @@ const assertNoLocalSyncMetadata = (value) => {
   for (const field of Object.keys(localSyncMetadata)) assert.equal(Object.hasOwn(value, field), false, `${field} leaked from the API`);
 };
 
-const request = async (path, { token, method = 'GET', data } = {}) => {
+const request = async (path, { token, method = 'GET', data, headers = {} } = {}) => {
   const response = await fetch(base + path, {
-    method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...headers },
     body: data === undefined ? undefined : JSON.stringify(data),
   });
   return { status: response.status, body: await response.json() };
@@ -32,7 +34,8 @@ const request = async (path, { token, method = 'GET', data } = {}) => {
 
 async function startServer() {
   const child = spawn(process.execPath, [apiFile], {
-    env: { ...process.env, DATABASE_URL: databaseUrl, SYNC_PORT: String(port), TOKEN_SECRET: 'integration-test-secret' },
+    env: { ...process.env, DATABASE_URL: databaseUrl, SYNC_PORT: String(port), TOKEN_SECRET: 'integration-test-secret',
+      NIGHTSCOUT_PATIENT_ID: '', NIGHTSCOUT_URL: '', NIGHTSCOUT_READ_TOKEN: '', LINX_UPLOAD_BASE_URL: 'https://linx.example.test' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let diagnostics = '';
@@ -76,6 +79,65 @@ test('PostgreSQL API persistence, authorization, traceability, and import behavi
     };
     const first = await register(firstId);
     const second = await register(secondId);
+    const firstLinx = await request('cgm/linx', { token: first, method: 'POST' });
+    const secondLinx = await request('cgm/linx', { token: second, method: 'POST' });
+    assert.equal((await fetch(new URL('/', base), { method: 'HEAD' })).status, 200);
+    assert.equal((await fetch(new URL('/', base))).status, 200);
+    assert.equal(firstLinx.status, 201);
+    assert.equal(secondLinx.status, 201);
+    assert.equal(firstLinx.body.uploadUrl, 'https://linx.example.test');
+    assert.match(firstLinx.body.apiSecret, /^linx[a-f0-9]{6}-[a-f0-9]{16}$/);
+    assert.notEqual(firstLinx.body.apiSecret, secondLinx.body.apiSecret);
+    const firstSecret = createHash('sha1').update(firstLinx.body.apiSecret).digest('hex');
+    const linxTest = (secret) => request('v1/experiments/test', { headers: { 'api-secret': secret } });
+    assert.equal((await linxTest(firstSecret)).status, 200);
+    const at = Date.now() - 90_000;
+    const sendLinx = (secret, value, date = at + 0.5) => request('v1/entries.json', { method: 'POST', headers: { 'api-secret': secret },
+      data: [{ type: 'sgv', date, sgv: value, patientId: secondId }] });
+    assert.equal((await sendLinx('bad-secret', 160)).status, 401);
+    assert.equal((await sendLinx(firstSecret, 0)).status, 200);
+    assert.equal((await sendLinx(firstSecret, 999)).status, 200);
+    assert.equal((await sendLinx(firstSecret, 999, 0)).status, 400);
+    assert.equal((await sendLinx(firstSecret, 15.5)).status, 400);
+    const staleHistory = Array.from({ length: 2000 }, (_, index) => ({
+      type: 'sgv', date: at - (2 * 1440 + index) * 60_000, sgv: index === 0 ? 854 : 110,
+    }));
+    const uploadHistory = (data) => request('v1/entries.json', { method: 'POST', headers: { 'api-secret': firstSecret }, data });
+    assert.deepEqual(await uploadHistory(staleHistory), { status: 200, body: [] });
+    assert.equal((await uploadHistory([...staleHistory, { type: 'sgv', date: 'invalid', sgv: 110 }])).status, 200);
+    const historicalSnapshot = (await request('snapshot', { token: first })).body;
+    assert.ok(historicalSnapshot.linxUpload.connection.lastUploadAt);
+    assert.equal(historicalSnapshot.glucose[0].recordedAt, new Date(staleHistory[1].date).toISOString());
+    assert.equal(historicalSnapshot.glucose[0].value, 110);
+    assert.equal(historicalSnapshot.glucose[0].uploadSource, 'linx');
+    assert.deepEqual((await sendLinx(firstSecret, 135)).body, []);
+    assert.equal((await sendLinx(firstSecret, 135)).status, 200);
+    const backfill = Array.from({ length: 1600 }, (_, index) => ({
+      type: 'sgv', date: at - (index + 1450) * 60_000, sgv: 135, device: 'synthetic'.repeat(40),
+    }));
+    backfill.push({ type: 'sgv', date: at, sgv: 135 });
+    assert.ok(Buffer.byteLength(JSON.stringify(backfill)) > 512 * 1024);
+    const backfillResult = await request('v1/entries.json', { method: 'POST', headers: { 'api-secret': firstSecret }, data: backfill });
+    assert.equal(backfillResult.status, 200);
+    assert.deepEqual(backfillResult.body, []);
+    const oversized = await request('v1/entries.json', { method: 'POST', headers: { 'api-secret': firstSecret }, data: Array(32_769).fill({}) });
+    assert.equal(oversized.status, 413);
+    assert.equal(oversized.body.error, 'Too many glucose entries');
+    assert.equal((await sendLinx(secondLinx.body.apiSecret, 147, at / 1000)).status, 200);
+    const firstSnapshot = (await request('snapshot', { token: first })).body;
+    const secondSnapshot = (await request('snapshot', { token: second })).body;
+    const uploadedValues = (snapshot) => snapshot.glucose.filter((reading) => reading.uploadSource === 'linx').map((reading) => reading.value);
+    assert.deepEqual(uploadedValues(firstSnapshot), [135]);
+    assert.deepEqual(uploadedValues(secondSnapshot), [147]);
+    assert.equal(firstSnapshot.glucose[0].recordedAt, new Date(at).toISOString());
+    assert.equal(secondSnapshot.glucose[0].recordedAt, new Date(at).toISOString());
+    assert.ok(firstSnapshot.linxUpload.connection.lastUploadAt);
+    assert.equal(JSON.stringify(firstSnapshot).includes(firstLinx.body.apiSecret), false);
+    assert.equal((await request('cgm/linx', { token: first, method: 'POST' })).status, 201);
+    assert.equal((await sendLinx(firstSecret, 152)).status, 401);
+    assert.equal((await request('cgm/linx', { token: second, method: 'DELETE' })).status, 200);
+    assert.equal((await sendLinx(secondLinx.body.apiSecret, 152)).status, 401);
+    assert.deepEqual(uploadedValues((await request('snapshot', { token: second })).body), [147]);
     const bridgeProfile = async (account, password = 'test-password') => request('auth/bridge', {
       method: 'POST', data: { account: { ...account, password } },
     });
@@ -233,6 +295,25 @@ test('PostgreSQL API persistence, authorization, traceability, and import behavi
     assert.equal((await request('glucose', { token: second, method: 'POST', data: { ...reading, patientSlug: firstId } })).status, 403);
     await db.query('UPDATE glucose_readings SET legacy_payload=legacy_payload || $2::jsonb WHERE id=$1', [reading.id, JSON.stringify(localSyncMetadata)]);
     assertNoLocalSyncMetadata((await request('snapshot', { token: first })).body.glucose.find((item) => item.id === reading.id));
+
+    const cgm = { id: `nightscout_test-${runId}`, recorded_at: new Date(Date.now() - 60_000).toISOString(),
+      value: 134, provenance: { sourceRecordId: 'example' } };
+    const oldCgm = { ...cgm, id: `nightscout_old-test-${runId}`, recorded_at: new Date(Date.now() - 90_000_000).toISOString() };
+    await importNightscoutReadings(db, firstId, [cgm, oldCgm]);
+    await importNightscoutReadings(db, firstId, [{ ...cgm, value: 200 }]);
+    const cgmFor = async (token) => (await request('snapshot', { token })).body.glucose.filter((item) => item.id === cgm.id);
+    const [patientCgm] = await cgmFor(first);
+    assert.equal(patientCgm.value, 134);
+    assert.equal(patientCgm.recordedAt, cgm.recorded_at);
+    assert.equal(patientCgm.source, 'cgm');
+    assert.equal(patientCgm.sourceProvider, 'nightscout');
+    assert.equal(patientCgm.sourceRecordId, 'example');
+    assert.equal((await cgmFor(first)).length, 1);
+    assert.equal((await cgmFor(doctorOne)).length, 1);
+    assert.equal((await cgmFor(second)).length, 0);
+    assert.equal((await cgmFor(doctorTwo)).length, 0);
+    assert.equal((await request('snapshot', { token: first })).body.glucose.some((item) => item.id === oldCgm.id), false);
+    assert.equal((await request('glucose', { token: first, method: 'POST', data: { ...reading, id: cgm.id } })).status, 400);
 
     const plannedMealId = `meal-planned-${runId}`;
     const linkedPlannedMealId = `meal-linked-${runId}`;

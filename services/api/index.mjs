@@ -3,11 +3,18 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
 import { assertDatabaseReady, createPool, withTransaction } from './db.mjs';
 import { ApiError, passwordHash, validPassword, validateDoctorRegistration } from './lib.mjs';
+import { nightscoutConfig, startNightscoutSync } from './nightscout.mjs';
+import { forecastConfig, runForecast } from './forecast.mjs';
+import {
+  acceptLinxUpload, checkLinxCredential, createLinxConnection, disconnectLinx, linxConnection, linxUploadMaxBytes,
+  linxUploadRoute, linxUploadSample, linxUploadUrl,
+} from './linx_upload.mjs';
 import {
   accountByEmail, accountById, addMessage, addPatientRecord, audit, createEmergencyContact,
-  deleteEmergencyContact, doctorDirectory, emergencyContacts, publicAccount, rateDoctor,
+  deleteEmergencyContact, doctorDirectory, emergencyContacts, importNightscoutReadings, publicAccount, rateDoctor,
   requestDoctor, requestDoctorInTransaction, respondAssignment, snapshot, updateEmergencyContact, updateMeal, updateProfile,
 } from './store.mjs';
 
@@ -20,6 +27,9 @@ if (!process.env.TOKEN_SECRET && !existsSync(secretFile)) writeFileSync(secretFi
 
 const demoPatient = JSON.parse(readFileSync(new URL('../../apps/web/src/data/demoPatient.json', import.meta.url), 'utf8'));
 const pool = createPool();
+let nightscout;
+let forecast;
+let linxUrl;
 
 const makeToken = (account) => {
   const payload = Buffer.from(JSON.stringify({ id: account.id, role: account.role, exp: Date.now() + 7 * 86400000 })).toString('base64url');
@@ -51,13 +61,22 @@ const reply = (res, status, payload) => {
   res.end(JSON.stringify(payload));
 };
 
-const readBody = async (req) => {
-  let raw = '';
-  for await (const chunk of req) {
-    raw += chunk;
-    if (raw.length > 5 * 1024 * 1024) throw new ApiError(413, 'Request too large');
+const readBody = async (req, limit = 5 * 1024 * 1024) => {
+  const rejectSize = (size) => {
+    const error = new ApiError(413, 'Request too large');
+    error.linxDiagnostic = `bytes:${size}, max-bytes:${limit}`;
+    throw error;
+  };
+  const declaredSize = Number(req.headers['content-length']);
+  if (declaredSize > limit) rejectSize(declaredSize);
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    size += chunk.length;
+    if (size > limit) rejectSize(size);
+    chunks.push(chunk);
   }
-  try { return JSON.parse(raw || '{}'); }
+  try { return JSON.parse(size ? Buffer.concat(chunks).toString('utf8') : '{}'); }
   catch { throw new ApiError(400, 'Invalid JSON request body'); }
 };
 
@@ -68,10 +87,40 @@ const contactJson = (row) => ({
 
 const server = createServer(async (req, res) => {
   if (req.method === 'OPTIONS') return reply(res, 204, {});
+  let linxRoute;
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (req.method === 'GET' && path === '/api/health') return reply(res, 200, { status: 'ok', database: 'postgresql' });
     if (req.method === 'GET' && path === '/api/doctors') return reply(res, 200, await doctorDirectory(pool));
+
+    linxRoute = linxUrl && linxUploadRoute(req.method, path);
+    if (linxRoute === 'status') {
+      return reply(res, 200, { status: 'ok', apiEnabled: true, careportalEnabled: false, settings: { units: 'mg/dl' } });
+    }
+    if (linxRoute === 'check') {
+      await checkLinxCredential(pool, req.headers['api-secret']);
+      return reply(res, 200, { status: 200, message: 'OK' });
+    }
+    if (linxRoute === 'upload') {
+      const credential = req.headers['api-secret'];
+      // Check authorization before buffering a full history batch. The write rechecks it under lock.
+      await checkLinxCredential(pool, credential);
+      const payload = await readBody(req, linxUploadMaxBytes);
+      if (process.env.LINX_UPLOAD_SAMPLE_LOG === '1') {
+        console.log(`LinX upload sample ${JSON.stringify(linxUploadSample(payload))}`);
+      }
+      const result = await acceptLinxUpload(pool, credential, payload);
+      if (process.env.LINX_UPLOAD_SAMPLE_LOG === '1') {
+        const diagnostic = { receivedAt: new Date().toISOString(), sample: linxUploadSample(payload), result };
+        try {
+          writeFileSync(join(tmpdir(), 'glucotwin-linx-upload.json'), JSON.stringify(diagnostic, null, 2), { mode: 0o600 });
+        } catch (error) { console.error('Cannot save local LinX diagnostic:', error.code); }
+      }
+      if (process.env.LINX_UPLOAD_DIAGNOSTICS === '1') {
+        res.setHeader('X-LinX-Diagnostic', Object.entries(result).map(([key, count]) => `${key}:${count}`).join(', '));
+      }
+      return reply(res, 200, []);
+    }
 
     if (req.method === 'POST' && path === '/api/auth/bridge') {
       const { account } = await readBody(req);
@@ -140,10 +189,35 @@ const server = createServer(async (req, res) => {
 
     if (req.method === 'GET' && path === '/api/snapshot') {
       const result = await snapshot(pool, user);
+      if (forecast && user.role === 'patient') result.glucoseForecastEnabled = true;
+      if (user.role === 'patient' && user.id === nightscout?.patientId) {
+        result.nightscout = nightscout.sync.status;
+      }
+      if (linxUrl && user.role === 'patient') {
+        result.linxUpload = { enabled: true, connection: await linxConnection(pool, user.id) };
+      }
       result.demo = user.role === 'patient' && user.id === demoPatient.patientId
         ? { synthetic: true, summary: demoPatient.summary, cgm: demoPatient.cgm, forecast: demoPatient.forecast, forecastSnapshots: demoPatient.forecastSnapshots }
         : null;
       return reply(res, 200, result);
+    }
+
+    if (path === '/api/cgm/linx' && linxUrl) {
+      if (user.role !== 'patient') throw new ApiError(403, 'Patient access required');
+      if (req.method === 'POST') {
+        const apiSecret = await createLinxConnection(pool, user.id);
+        res.setHeader('Cache-Control', 'no-store');
+        return reply(res, 201, { uploadUrl: linxUrl, apiSecret });
+      }
+      if (req.method === 'DELETE') {
+        await disconnectLinx(pool, user.id);
+        return reply(res, 200, { ok: true });
+      }
+    }
+
+    if (req.method === 'POST' && path === '/api/prediction/glucose') {
+      if (user.role !== 'patient') throw new ApiError(403, 'Patient access required');
+      return reply(res, 200, { forecast: await runForecast(pool, forecast, user.id) });
     }
 
     if (req.method === 'POST' && path === '/api/assignment') {
@@ -183,6 +257,10 @@ const server = createServer(async (req, res) => {
     return reply(res, 404, { error: 'Not found' });
   } catch (error) {
     const status = error.status || (error.code === '23505' ? 409 : error.code?.startsWith?.('23') ? 400 : 500);
+    if (linxRoute === 'upload' && error instanceof ApiError && process.env.LINX_UPLOAD_DIAGNOSTICS === '1') {
+      res.setHeader('X-LinX-Diagnostic', error.linxDiagnostic ??
+        (error.message === 'Invalid JSON request body' ? 'invalid-json' : 'request-rejected'));
+    }
     if (status === 500) console.error('API request failed:', error.message);
     return reply(res, status, { error: status === 500 ? 'Internal server error' : error.message });
   }
@@ -190,6 +268,15 @@ const server = createServer(async (req, res) => {
 
 try {
   await assertDatabaseReady(pool);
+  linxUrl = linxUploadUrl();
+  forecast = forecastConfig();
+  const config = nightscoutConfig();
+  if (config) {
+    nightscout = {
+      patientId: config.patientId,
+      sync: startNightscoutSync(config, (patientId, readings) => importNightscoutReadings(pool, patientId, readings)),
+    };
+  }
   const port = Number(process.env.SYNC_PORT || 8787);
   const host = process.env.SYNC_HOST || '127.0.0.1';
   server.listen(port, host, () => console.log(`GlucoTwin API listening on ${host}:${port}`));
@@ -199,6 +286,9 @@ try {
   process.exitCode = 1;
 }
 
-const shutdown = () => server.close(async () => { await pool.end(); process.exit(0); });
+const shutdown = () => {
+  const stopSync = nightscout?.sync.stop();
+  server.close(async () => { await stopSync; await pool.end(); process.exit(0); });
+};
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
