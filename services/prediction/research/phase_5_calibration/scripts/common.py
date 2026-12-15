@@ -35,6 +35,8 @@ def historical_episodes(group,cutoff,days,steps=24,max_episodes=28):
         if group.source_minute_count.iloc[i-288:i+steps+1].eq(5).all(): candidates.append(i)
     if len(candidates)>max_episodes:
         positions=np.linspace(0,len(candidates)-1,max_episodes,dtype=int); candidates=[candidates[int(j)] for j in positions]
+    if any(timestamps.iloc[i+steps]>cutoff for i in candidates):
+        raise AssertionError("calibration target extends beyond the simulation origin")
     arrays=[[],[],[],[],[]]
     for i in candidates:
         arrays[0].append(group.loc[i-288:i,list(optimize.FEATURES)].to_numpy(np.float32)); arrays[1].append(group.cgm_mg_dl.iloc[i-72:i+1].to_numpy(np.float32)); arrays[2].append(group.loc[i-72:i-1,["basal_rate_u_per_hour","bolus_u","consumed_carbs_g"]].to_numpy(np.float32)); arrays[3].append(group.loc[i:i+steps-1,["basal_rate_u_per_hour","bolus_u","consumed_carbs_g"]].to_numpy(np.float32)); arrays[4].append(group.cgm_mg_dl.iloc[i+1:i+steps+1].to_numpy(np.float32))
@@ -60,6 +62,15 @@ def calibrated_prediction(theta,gh,replay,future):
         state=optimize.advance(state,theta,future[:,interval],70.,5); predictions.append(state[:,0]/(.16*70)*18.01559)
     return torch.stack(predictions,1)
 
+def calibration_objective(base,kind,delta,gh,replay,future,target,lambda_c,lambda_p,steps):
+    """Evaluate one correction vector without mutating it."""
+    theta=apply_correction(base,kind,delta); prediction=calibrated_prediction(theta,gh,replay,future); endpoint_indexes=[5,11,23] if steps<=24 else [23,47,71]; endpoint=torch.stack([prediction[:,j]-target[:,j] for j in endpoint_indexes],1)/50
+    glucose=.5*endpoint.square().mean()+.5*torch.nn.functional.smooth_l1_loss(endpoint,torch.zeros_like(endpoint),beta=1.); correction=lambda_c*delta.square().mean(); population=lambda_p*torch.log(theta/torch.as_tensor(NOMINAL)).square().mean(); return glucose+correction+population,glucose,population,prediction
+
+def is_strict_finite_improvement(value,best_value):
+    """Return true only for a finite improvement outside numerical tie tolerance."""
+    tolerance=max(1e-10,1e-8*abs(best_value)); return math.isfinite(value) and value<best_value-tolerance
+
 def calibrate(model,group,cutoff,kind,days,lambda_c,lambda_p=.001,steps=24,max_iterations=30,lr=.05,max_episodes=28):
     started=time.perf_counter(); built=historical_episodes(group,cutoff,days,steps,max_episodes)
     dimensions=len(MODEL_PARAMETERS[kind]) if kind!="P5" else 7
@@ -69,20 +80,30 @@ def calibrate(model,group,cutoff,kind,days,lambda_c,lambda_p=.001,steps=24,max_i
         median=torch.median(base,dim=0).values; theta=median.expand_as(base)
         with torch.no_grad(): prediction=calibrated_prediction(theta,gh,replay,future); indexes_eval=[5,11,23] if steps<=24 else [23,47,71]; historical_mae=float(torch.stack([(prediction[:,j]-target[:,j]).abs() for j in indexes_eval],1).mean())
         return {"success":True,"reason":"median","delta":np.zeros(7),"median":median.numpy(),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":0,"initial_loss":np.nan,"final_loss":np.nan,"historical_mae_mg_dl":historical_mae,"population_penalty":float(torch.log(median/torch.as_tensor(NOMINAL)).square().mean()),"bound_saturation":0.0}
-    delta=torch.zeros(dimensions,requires_grad=True); optimizer=torch.optim.Adam([delta],lr=lr); best=None; stable=0; history=[]
-    for iteration in range(1,max_iterations+1):
-        optimizer.zero_grad(set_to_none=True); theta=apply_correction(base,kind,delta); prediction=calibrated_prediction(theta,gh,replay,future); endpoint_indexes=[5,11,23] if steps<=24 else [23,47,71]; endpoint=torch.stack([prediction[:,j]-target[:,j] for j in endpoint_indexes],1)/50; glucose=.5*endpoint.square().mean()+.5*torch.nn.functional.smooth_l1_loss(endpoint,torch.zeros_like(endpoint),beta=1.); correction=lambda_c*delta.square().mean(); population=lambda_p*torch.log(theta/torch.as_tensor(NOMINAL)).square().mean(); loss=glucose+correction+population
-        if not torch.isfinite(loss): return {"success":False,"reason":"nonfinite_loss","delta":np.zeros(dimensions),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":iteration}
-        loss.backward(); grad=float(torch.nn.utils.clip_grad_norm_([delta],5.));
-        if not math.isfinite(grad): return {"success":False,"reason":"nonfinite_gradient","delta":np.zeros(dimensions),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":iteration}
-        optimizer.step(); delta.data.clamp_(-math.log(2),math.log(2)); value=float(loss.detach()); history.append(value)
-        if best is None or value<best[0]: best=(value,delta.detach().clone(),iteration,float(glucose.detach()),float(population.detach()))
-        if len(history)>1 and abs(history[-2]-history[-1])<=1e-5*max(1,abs(history[-2])): stable+=1
+    delta=torch.zeros(dimensions,requires_grad=True); optimizer=torch.optim.Adam([delta],lr=lr); stable=0; evaluated=[]; updates_completed=0; stop_reason="max_iterations"
+    with torch.no_grad(): initial,initial_glucose,initial_population,_=calibration_objective(base,kind,delta.detach(),gh,replay,future,target,lambda_c,lambda_p,steps)
+    if not torch.isfinite(initial): return {"success":False,"reason":"nonfinite_initial_loss","delta":np.zeros(dimensions),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":0}
+    best=(float(initial),delta.detach().clone(),0,float(initial_glucose),float(initial_population)); evaluated.append({"iteration":0,"loss":float(initial),"delta":delta.detach().tolist()})
+    for update in range(1,max_iterations+1):
+        optimizer.zero_grad(set_to_none=True); loss,_,_,_=calibration_objective(base,kind,delta,gh,replay,future,target,lambda_c,lambda_p,steps)
+        if not torch.isfinite(loss): stop_reason="nonfinite_loss_retained_best"; break
+        loss.backward(); grad=float(torch.nn.utils.clip_grad_norm_([delta],5.))
+        if not math.isfinite(grad): stop_reason="nonfinite_gradient_retained_best"; break
+        optimizer.step(); delta.data.clamp_(-math.log(2),math.log(2)); updates_completed=update
+        with torch.no_grad(): evaluated_loss,glucose,population,_=calibration_objective(base,kind,delta.detach(),gh,replay,future,target,lambda_c,lambda_p,steps)
+        if not torch.isfinite(evaluated_loss): stop_reason="nonfinite_post_update_retained_best"; break
+        value=float(evaluated_loss); evaluated.append({"iteration":update,"loss":value,"delta":delta.detach().tolist()})
+        # Numerical ties retain the earlier candidate, including the initial zero.
+        if is_strict_finite_improvement(value,best[0]): best=(value,delta.detach().clone(),update,float(glucose),float(population))
+        if abs(evaluated[-2]["loss"]-value)<=1e-5*max(1,abs(evaluated[-2]["loss"])): stable+=1
         else: stable=0
-        if stable>=5: break
-    best_loss,best_delta,best_iteration,glucose_loss,population_penalty=best; theta=apply_correction(base,kind,best_delta); fraction=(torch.log(theta)-torch.log(torch.as_tensor(LOWER)))/(torch.log(torch.as_tensor(UPPER))-torch.log(torch.as_tensor(LOWER))); saturation=float(((fraction<=.01)|(fraction>=.99)).float().mean())
-    with torch.no_grad(): final_prediction=calibrated_prediction(theta,gh,replay,future); indexes_eval=[5,11,23] if steps<=24 else [23,47,71]; historical_mae=float(torch.stack([(final_prediction[:,j]-target[:,j]).abs() for j in indexes_eval],1).mean())
-    return {"success":True,"reason":"converged" if stable>=5 else "max_iterations","delta":best_delta.numpy(),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":best_iteration,"initial_loss":history[0],"final_loss":best_loss,"glucose_loss":glucose_loss,"historical_mae_mg_dl":historical_mae,"population_penalty":population_penalty,"bound_saturation":saturation,"history":history}
+        if stable>=5: stop_reason="converged"; break
+    best_loss,best_delta,best_iteration,glucose_loss,population_penalty=best
+    with torch.no_grad(): recomputed,recomputed_glucose,recomputed_population,final_prediction=calibration_objective(base,kind,best_delta,gh,replay,future,target,lambda_c,lambda_p,steps)
+    recomputed_loss=float(recomputed); reproduction_error=abs(recomputed_loss-best_loss); tolerance=max(1e-7,1e-6*abs(best_loss))
+    if not math.isfinite(recomputed_loss) or reproduction_error>tolerance: return {"success":False,"reason":"best_loss_reproduction_failed","delta":np.zeros(dimensions),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":best_iteration,"reproduction_error":reproduction_error}
+    theta=apply_correction(base,kind,best_delta); fraction=(torch.log(theta)-torch.log(torch.as_tensor(LOWER)))/(torch.log(torch.as_tensor(UPPER))-torch.log(torch.as_tensor(LOWER))); saturation=float(((fraction<=.01)|(fraction>=.99)).float().mean()); indexes_eval=[5,11,23] if steps<=24 else [23,47,71]; historical_mae=float(torch.stack([(final_prediction[:,j]-target[:,j]).abs() for j in indexes_eval],1).mean())
+    return {"success":True,"reason":stop_reason,"delta":best_delta.numpy(),"runtime_seconds":time.perf_counter()-started,"episodes":len(histories),"iterations":best_iteration,"updates_completed":updates_completed,"initial_loss":float(initial),"final_loss":best_loss,"recomputed_best_loss":recomputed_loss,"best_loss_reproduction_error":reproduction_error,"zero_retained":best_iteration==0,"glucose_loss":float(recomputed_glucose),"historical_mae_mg_dl":historical_mae,"population_penalty":float(recomputed_population),"bound_saturation":saturation,"history":[row["loss"] for row in evaluated],"evaluated_candidates":evaluated}
 
 def corrected_theta(base,kind,result):
     if not result.get("success",False): return base

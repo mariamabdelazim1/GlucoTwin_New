@@ -1,0 +1,20 @@
+{
+  "phase": "5.1",
+  "model": "P2_fixed",
+  "corrected_parameters": ["tmax_i", "tmax_g", "egp0"],
+  "history_days": 7,
+  "frequency": "initial_then_frozen",
+  "lambda_c": 1.0,
+  "lambda_p": 0.001,
+  "optimizer": "Adam",
+  "learning_rate": 0.05,
+  "maximum_optimizer_updates": 30,
+  "maximum_historical_episodes": 28,
+  "correction_bounds": [-0.6931471805599453, 0.6931471805599453],
+  "calibration_horizons_minutes": [30, 60, 120],
+  "forecast_horizons_minutes": [5, 30, 60, 120, 240],
+  "open_loop_horizons_hours": [2, 4, 6, 12, 24, 48],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261215,
+  "test_rows_loaded": false
+}

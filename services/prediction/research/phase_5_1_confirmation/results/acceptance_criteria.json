@@ -1,0 +1,13 @@
+{
+  "deployment_120_improvement_at_least_0_5": true,
+  "open_24h_improvement_at_least_1_0": true,
+  "open_48h_improvement_at_least_1_0": true,
+  "deployment_30m_deterioration_below_0_5": true,
+  "deployment_60m_deterioration_below_0_5": true,
+  "hypoglycemia_precision_deterioration_below_0_05": true,
+  "hypoglycemia_f1_deterioration_below_0_05": true,
+  "false_alert_increase_below_0_25_per_patient_day": true,
+  "calibration_failure_rate_below_0_05": true,
+  "no_material_bound_saturation": true,
+  "all_predeclared_criteria_pass": true
+}

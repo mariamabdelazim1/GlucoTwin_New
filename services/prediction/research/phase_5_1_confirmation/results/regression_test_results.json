@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": 15,
+  "patient": "adult#003",
+  "initial_loss": 0.1701345443725586,
+  "selected_loss": 0.1701345443725586,
+  "recomputed_loss": 0.1701345443725586,
+  "best_iteration": 0,
+  "updates_completed": 30,
+  "selected_delta": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "forecast_origins": 288,
+  "origins_per_patient": {
+    "adolescent#003": 48,
+    "adolescent#006": 48,
+    "adult#003": 48,
+    "adult#010": 48,
+    "child#003": 48,
+    "child#010": 48
+  },
+  "open_loop_episodes": 42,
+  "patients": 6,
+  "test_rows_loaded": false,
+  "identical_eligible_origins": true,
+  "future_cgm_corrections": false,
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac"
+}
