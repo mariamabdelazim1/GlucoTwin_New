@@ -61,12 +61,16 @@ void main() {
     await tester.enterText(field('Height cm'), '170');
     await tester.enterText(field('Email'), email);
     await tester.enterText(field('Password'), password);
-    await waitFor(tester, find.textContaining('Dr. Sarah'));
-    await tapVisible(tester, find.textContaining('Dr. Sarah'));
+    expect(find.text('Choose your doctor'), findsNothing);
     await tapVisible(tester, find.text('Create account'));
 
     await waitFor(tester, find.text('Hello, $patientName'));
     await tapVisible(tester, find.text('Care'));
+    await waitFor(tester, find.text('No doctor selected'));
+    await tapVisible(tester, find.text('Find a doctor'));
+    await waitFor(tester, find.textContaining('Dr. Sarah'));
+    await tapVisible(tester, find.textContaining('Dr. Sarah'));
+    await tapVisible(tester, find.text('Send request'));
     await waitFor(tester, find.text('Request: pending'));
     expect(find.text('Messaging opens after your doctor accepts your request.'),
         findsOneWidget);

@@ -78,7 +78,7 @@ export function PatientDashboard({
   focusFood?: boolean;
   patient: Patient;
   doctorName: string;
-  assignmentStatus: 'pending' | 'accepted' | 'declined';
+  assignmentStatus?: 'pending' | 'accepted' | 'declined';
   foodEntries: FoodEntry[];
   setFoodEntries: Dispatch<SetStateAction<FoodEntry[]>>;
   bolusEntries: BolusEntry[];
@@ -170,7 +170,7 @@ export function PatientDashboard({
       {!focusFood ? <>
         <PageHeader title={`Welcome, ${patient.name}`} subtitle={patient.usesCgm ? 'Your glucose, forecast, food, and insulin records in one place.' : 'Your food and insulin records in one place.'} />
         {patient.slug === 'omar-hassan' ? <div role="status" className="mb-5 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Demo patient: sample CGM readings, forecasts, and historical logs. This is not a live sensor feed.</div> : null}
-        {assignmentStatus !== 'accepted' ? <div className="surface mb-6 p-4 text-sm"><strong>Doctor request {assignmentStatus}</strong><p className="mt-1 text-clinical-muted">{doctorName} will appear here after accepting your request. You can still record food and insulin.</p></div> : null}
+        {assignmentStatus && assignmentStatus !== 'accepted' ? <div className="surface mb-6 p-4 text-sm"><strong>Doctor request {assignmentStatus}</strong><p className="mt-1 text-clinical-muted">{doctorName} will appear here after accepting your request. You can still record food and insulin.</p></div> : null}
         {patient.usesCgm ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard blue label="Current Glucose" value={`${patient.currentGlucose} mg/dL`} sub={patient.status} />
@@ -185,7 +185,7 @@ export function PatientDashboard({
         <aside className={`patient-log-food surface min-w-0 p-5 ${focusFood ? 'ring-2 ring-clinical-primary' : ''}`}>
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Apple size={20} /> Food</h2>
-            <span className="rounded-md bg-clinical-secondary px-2 py-1 text-xs font-semibold text-clinical-primaryDark">Shared with assigned doctor</span>
+            {assignmentStatus === 'accepted' && <span className="rounded-md bg-clinical-secondary px-2 py-1 text-xs font-semibold text-clinical-primaryDark">Shared with assigned doctor</span>}
           </div>
           <div className="mt-4 rounded-lg border border-clinical-border bg-clinical-bg p-3">
             <div className="grid gap-2">

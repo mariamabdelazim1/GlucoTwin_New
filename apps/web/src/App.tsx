@@ -92,8 +92,8 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
       <TopHeader title={title} role={role} account={account} />
       <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-6">{syncError && role !== 'admin' ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{syncError}</div> : null}{directoryError ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{directoryError}</div> : null}<Routes>
         <Route path="/dashboard" element={<RoleOnly role={role} allowed={['doctor']}><Dashboard doctorId={session.id} doctorName={account?.doctorProfile?.fullName || 'Doctor'} patientRecords={allPatients} foodEntries={foodEntries} bolusEntries={bolusEntries} messages={messages} acceptedPatientSlugs={acceptedPatientSlugs} patientRequests={patientRequests} assignmentActions={assignmentActions} onAcceptPatient={(id) => onAssignmentDecision(id, 'accepted')} onDeclinePatient={(id) => onAssignmentDecision(id, 'declined')} /></RoleOnly>} />
-        <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
-        <Route path="/patient/food" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard focusFood patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
+        <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
+        <Route path="/patient/food" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard focusFood patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
         <Route path="/patient/doctors" element={<RoleOnly role={role} allowed={['patient']}><Doctors accounts={accounts} ratings={ratings} patientAccount={account} assignmentStatus={currentAssignment?.status} onChoose={onRequestDoctor} onRate={(score) => {
           if (!account?.patientProfile) return;
           const patientId = account.id;
@@ -118,6 +118,7 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
 }
 
 export default function App() {
+  const onLoginPage = useLocation().pathname.startsWith('/login');
   const [accounts, setAccounts] = useStoredState('ddt.accounts.v1', seedAccounts, (value) => sanitizeStoredAccounts(value, seedAccounts));
   const [ratings, setRatings] = useStoredState('ddt.doctorRatings.v1', seedDoctorRatings);
   const [assignments, setAssignments] = useStoredState('ddt.assignments.v1', seedAssignments);
@@ -238,6 +239,7 @@ export default function App() {
     });
   }, [setAccounts]);
   useEffect(() => {
+    if (onLoginPage) return;
     const refreshDoctors = async () => {
       try {
         const response = await fetch('/api/doctors');
@@ -249,7 +251,7 @@ export default function App() {
       } catch { setDirectoryError('The live doctor directory is unavailable. Showing saved profile information.'); }
     };
     void refreshDoctors();
-  }, [setAccounts, setRatings]);
+  }, [onLoginPage, setAccounts, setRatings]);
   useEffect(() => {
     if (messages.some((message) => !message.doctorId)) {
       setMessages((current) => current.map((message) => message.doctorId ? message : { ...message, doctorId: accounts.find((item) => item.id === message.patientSlug)?.patientProfile?.selectedDoctorId || 'DR-001' }));
@@ -336,7 +338,7 @@ export default function App() {
     } catch (error) { return authenticationErrorMessage(error); }
     return null;
   };
-  const loginProps = { accounts, ratings, onSignIn: signIn, onRegister: register };
+  const loginProps = { onSignIn: signIn, onRegister: register };
   return <Routes>
     <Route path="/" element={session ? <Navigate to={home} replace /> : <Landing />} />
     <Route path="/doctors" element={session?.role === 'patient' ? <Navigate to="/patient/doctors" replace /> : <Doctors publicView accounts={accounts} ratings={ratings} error={directoryError} />} />

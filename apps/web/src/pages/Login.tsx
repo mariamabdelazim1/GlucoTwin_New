@@ -3,8 +3,7 @@ import type { FormEvent } from 'react';
 import { Activity, HeartPulse, Stethoscope } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import authIllustration from '../assets/auth/cgm-virtual-patient.png';
-import { DoctorDirectory } from '../components/doctors/DoctorDirectory';
-import type { Account, DoctorProfileData, DoctorRating, PatientProfile, RegistrationRequest } from '../types';
+import type { Account, DoctorProfileData, PatientProfile, RegistrationRequest } from '../types';
 import './Login.css';
 
 const emptyPatient: PatientProfile = {
@@ -16,17 +15,16 @@ const emptyDoctor: DoctorProfileData = {
 };
 const field = 'focus-ring mt-1 w-full rounded-md border border-clinical-border bg-white px-3 py-2 text-sm font-normal';
 
-export function Login({ mode = 'doctor', accounts, ratings, onSignIn, onRegister }: { mode?: 'doctor' | 'patient'; accounts: Account[]; ratings: DoctorRating[]; onSignIn: (identifier: string, password: string, mode: 'doctor' | 'patient') => Promise<string | null>; onRegister: (request: RegistrationRequest) => Promise<string | null> }) {
+export function Login({ mode = 'doctor', onSignIn, onRegister }: { mode?: 'doctor' | 'patient'; onSignIn: (identifier: string, password: string, mode: 'doctor' | 'patient') => Promise<string | null>; onRegister: (request: RegistrationRequest) => Promise<string | null> }) {
   const [searchParams] = useSearchParams();
   const [role, setRole] = useState<'doctor' | 'patient'>(mode);
   const [action, setAction] = useState<'signin' | 'register'>(searchParams.get('action') === 'register' ? 'register' : 'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [patient, setPatient] = useState<PatientProfile>({ ...emptyPatient, selectedDoctorId: searchParams.get('doctor') || '' });
+  const [patient, setPatient] = useState<PatientProfile>(emptyPatient);
   const [doctor, setDoctor] = useState<DoctorProfileData>(emptyDoctor);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const doctors = accounts.filter((account) => account.role === 'doctor' && account.doctorProfile);
   const useSavedAccount = (savedRole: 'doctor' | 'patient') => {
     if (busy) return;
     setRole(savedRole);
@@ -45,14 +43,11 @@ export function Login({ mode = 'doctor', accounts, ratings, onSignIn, onRegister
       finally { setBusy(false); }
       return;
     }
-    if (role === 'patient' && !doctors.some((item) => item.id === patient.selectedDoctorId)) {
-      setError('Choose a doctor before creating your account.');
-      return;
-    }
     const id = crypto.randomUUID();
     let account: Account;
     if (role === 'patient') {
       const patientPayload: Partial<PatientProfile> = { ...patient };
+      delete patientPayload.selectedDoctorId;
       if (!patientPayload.diagnosisYear?.trim()) delete patientPayload.diagnosisYear;
       account = { id, role: 'patient', email: email.trim().toLowerCase(), patientProfile: patientPayload as PatientProfile };
     } else {
@@ -76,7 +71,7 @@ export function Login({ mode = 'doctor', accounts, ratings, onSignIn, onRegister
       <div className="flex gap-1 border-b border-clinical-border" role="tablist" aria-label="Account type">
         {(['patient', 'doctor'] as const).map((item) => <button key={item} role="tab" aria-selected={role === item} onClick={() => switchRole(item)} className={`focus-ring flex flex-1 items-center justify-center gap-2 border-b-2 px-4 py-3 font-semibold capitalize ${role === item ? 'border-clinical-primary text-clinical-primaryDark' : 'border-transparent text-clinical-muted'}`}>{item === 'patient' ? <HeartPulse size={18} /> : <Stethoscope size={18} />}{item}</button>)}
       </div>
-      <div className="mt-7"><h2 className="text-2xl font-bold">{action === 'signin' ? 'Welcome back' : role === 'patient' ? 'Join as a patient' : 'Create a doctor account'}</h2><p className="mt-1 text-sm text-clinical-muted">{action === 'signin' ? 'Sign in to continue to your dashboard.' : role === 'patient' ? 'Complete your health information and choose a doctor.' : 'Create your professional profile to access the doctor portal.'}</p></div>
+      <div className="mt-7"><h2 className="text-2xl font-bold">{action === 'signin' ? 'Welcome back' : role === 'patient' ? 'Join as a patient' : 'Create a doctor account'}</h2><p className="mt-1 text-sm text-clinical-muted">{action === 'signin' ? 'Sign in to continue to your dashboard.' : role === 'patient' ? 'Enter your health information and account details.' : 'Create your professional profile to access the doctor portal.'}</p></div>
       <div className="mt-6 flex rounded-md bg-clinical-secondary p-1" role="tablist" aria-label="Account action">
         <button role="tab" aria-selected={action === 'signin'} onClick={() => switchAction('signin')} className={`focus-ring flex-1 rounded px-4 py-2 text-sm font-semibold ${action === 'signin' ? 'bg-white text-clinical-primaryDark shadow-sm' : 'text-clinical-muted'}`}>Sign in</button>
         <button role="tab" aria-selected={action === 'register'} onClick={() => switchAction('register')} className={`focus-ring flex-1 rounded px-4 py-2 text-sm font-semibold ${action === 'register' ? 'bg-white text-clinical-primaryDark shadow-sm' : 'text-clinical-muted'}`}>Create account</button>
@@ -91,7 +86,6 @@ export function Login({ mode = 'doctor', accounts, ratings, onSignIn, onRegister
             <label className="text-sm font-semibold">Diagnosis year<input type="number" min="1900" max={new Date().getFullYear()} value={patient.diagnosisYear} onChange={(event) => setPatient({ ...patient, diagnosisYear: event.target.value })} className={field} /></label>
             <label className="text-sm font-semibold">Emergency contact<input value={patient.emergencyContact} onChange={(event) => setPatient({ ...patient, emergencyContact: event.target.value })} className={field} /></label>
           </div>
-          <div className="border-t border-clinical-border pt-5"><h3 className="font-semibold">Choose your doctor</h3><p className="mb-4 text-sm text-clinical-muted">Compare profiles, ratings, and experience before choosing.</p><DoctorDirectory doctors={doctors} ratings={ratings} selectedId={patient.selectedDoctorId} onSelect={(id) => setPatient({ ...patient, selectedDoctorId: id })} /></div>
         </> : null}
         {action === 'register' && role === 'doctor' ? <div className="grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-semibold sm:col-span-2">Full name<input required value={doctor.fullName} onChange={(event) => setDoctor({ ...doctor, fullName: event.target.value })} className={field} /></label>

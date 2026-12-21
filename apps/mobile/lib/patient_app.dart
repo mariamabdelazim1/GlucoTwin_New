@@ -679,34 +679,14 @@ class _PatientSignInState extends State<PatientSignIn> {
   bool creating = false;
   bool busy = false;
   String? error;
-  String? doctorId;
-  List<dynamic> doctors = [];
-
   @override
   void initState() {
     super.initState();
     creating = widget.initialCreating;
-    _loadDoctors();
-  }
-
-  Future<void> _loadDoctors() async {
-    try {
-      final value = await widget.api.doctors();
-      value.sort((a, b) => doctorRank(b as Map<String, dynamic>)
-          .compareTo(doctorRank(a as Map<String, dynamic>)));
-      if (mounted) setState(() => doctors = value);
-    } catch (_) {
-      if (mounted)
-        setState(() => error = 'Connect to the sync service to see doctors.');
-    }
   }
 
   Future<void> _submit() async {
     if (!key.currentState!.validate()) return;
-    if (creating && doctorId == null) {
-      setState(() => error = 'Choose a doctor.');
-      return;
-    }
     setState(() {
       busy = true;
       error = null;
@@ -728,7 +708,6 @@ class _PatientSignInState extends State<PatientSignIn> {
                 'medications': '',
                 'allergies': '',
                 'emergencyContact': '',
-                'selectedDoctorId': doctorId
               },
             })
           : await widget.api.login(email.text.trim(), password.text);
@@ -825,7 +804,7 @@ class _PatientSignInState extends State<PatientSignIn> {
                               const SizedBox(height: 6),
                               Text(
                                 creating
-                                    ? 'Complete your health information and choose a doctor.'
+                                    ? 'Enter your health information and account details.'
                                     : 'Sign in to continue to your dashboard.',
                                 style: const TextStyle(
                                     color: Color(0xFF667085), height: 1.45),
@@ -928,150 +907,7 @@ class _PatientSignInState extends State<PatientSignIn> {
                                         (double.tryParse(v ?? '') ?? 0) <= 0
                                             ? 'Enter height'
                                             : null),
-                                const SizedBox(height: 28),
-                                const Text('Choose your doctor',
-                                    style: TextStyle(
-                                        color: Color(0xFF172033),
-                                        fontWeight: FontWeight.w700)),
-                                const SizedBox(height: 8),
-                                ...doctors.asMap().entries.map((entry) {
-                                  final doctor =
-                                      entry.value as Map<String, dynamic>;
-                                  final profile = doctor['doctorProfile']
-                                          as Map<String, dynamic>? ??
-                                      {};
-                                  final rating = doctor['rating']
-                                          as Map<String, dynamic>? ??
-                                      {};
-                                  final selected = doctorId == doctor['id'];
-                                  return Card(
-                                      child: InkWell(
-                                          onTap: () => setState(() => doctorId =
-                                              doctor['id'] as String),
-                                          child: Padding(
-                                              padding: const EdgeInsets.all(12),
-                                              child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Row(children: [
-                                                      Icon(
-                                                          selected
-                                                              ? Icons
-                                                                  .radio_button_checked
-                                                              : Icons
-                                                                  .radio_button_off,
-                                                          color: authBlue),
-                                                      const SizedBox(width: 10),
-                                                      Expanded(
-                                                          child: Text(
-                                                              '#${entry.key + 1}  ${profile['fullName'] ?? 'Doctor'}',
-                                                              style: const TextStyle(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w700)))
-                                                    ]),
-                                                    Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(
-                                                                left: 34,
-                                                                top: 4),
-                                                        child: Text(
-                                                            '${profile['specialty'] ?? ''} · ${profile['yearsExperience'] ?? '0'} years experience',
-                                                            style:
-                                                                const TextStyle(
-                                                                    color:
-                                                                        muted))),
-                                                    Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(
-                                                                left: 34,
-                                                                top: 4),
-                                                        child: Text(
-                                                            rating['average'] ==
-                                                                    null
-                                                                ? 'No ratings yet'
-                                                                : '${(rating['average'] as num).toStringAsFixed(1)} / 5 · ${rating['count']} ratings${rating['sample'] == true ? ' (sample)' : ''}',
-                                                            style: const TextStyle(
-                                                                color:
-                                                                    authBlueDark,
-                                                                fontSize: 13))),
-                                                    if (profile['medicalSchool'] !=
-                                                        null)
-                                                      Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .fromLTRB(
-                                                                  16, 0, 16, 8),
-                                                          child: Text(
-                                                              '${profile['medicalSchool']}',
-                                                              style:
-                                                                  const TextStyle(
-                                                                      color:
-                                                                          muted,
-                                                                      fontSize:
-                                                                          13))),
-                                                    if ('${profile['qualifications'] ?? ''}'
-                                                        .isNotEmpty)
-                                                      Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .fromLTRB(
-                                                                  16, 0, 16, 8),
-                                                          child: Text(
-                                                              'Qualifications: ${profile['qualifications']}',
-                                                              style:
-                                                                  const TextStyle(
-                                                                      fontSize:
-                                                                          13))),
-                                                    if (profile['certificates']
-                                                            is List &&
-                                                        (profile['certificates']
-                                                                as List)
-                                                            .isNotEmpty)
-                                                      Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .fromLTRB(
-                                                                  16, 0, 16, 8),
-                                                          child: Text(
-                                                              'Certificates: ${(profile['certificates'] as List).join(', ')}',
-                                                              style:
-                                                                  const TextStyle(
-                                                                      fontSize:
-                                                                          13))),
-                                                    if (profile['papers']
-                                                            is List &&
-                                                        (profile['papers']
-                                                                as List)
-                                                            .isNotEmpty)
-                                                      Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .fromLTRB(
-                                                                  16, 0, 16, 8),
-                                                          child: Text(
-                                                              'Papers: ${(profile['papers'] as List).join(', ')}',
-                                                              style:
-                                                                  const TextStyle(
-                                                                      fontSize:
-                                                                          13))),
-                                                    if (profile['bio'] != null)
-                                                      Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .fromLTRB(16,
-                                                                  0, 16, 12),
-                                                          child: Text(
-                                                              '${profile['bio']}',
-                                                              style:
-                                                                  const TextStyle(
-                                                                      fontSize:
-                                                                          13))),
-                                                  ]))));
-                                }),
+                                const SizedBox(height: 12),
                               ],
                               TextFormField(
                                   controller: email,
@@ -1456,9 +1292,11 @@ class _PatientPortalState extends State<PatientPortal>
           ])),
       _panel(
           'Care status',
-          Text(assignment?['status'] == 'accepted'
-              ? 'Connected to ${doctor?['doctorProfile']?['fullName'] ?? 'your doctor'}'
-              : 'Doctor request ${assignment?['status'] ?? 'pending'}')),
+          Text(assignment == null
+              ? 'No doctor selected'
+              : assignment?['status'] == 'accepted'
+                  ? 'Connected to ${doctor?['doctorProfile']?['fullName'] ?? 'your doctor'}'
+                  : 'Doctor request ${assignment?['status']}')),
       _panel(
           'Recent food',
           food.isEmpty
@@ -1900,6 +1738,11 @@ class _PatientPortalState extends State<PatientPortal>
   Future<void> _requestDoctor() async {
     final doctors = list('doctors').cast<Map<String, dynamic>>()
       ..sort((a, b) => doctorRank(b).compareTo(doctorRank(a)));
+    if (doctors.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No doctors are available yet.')));
+      return;
+    }
     final selected = await showModalBottomSheet<String>(
         context: context,
         isScrollControlled: true,
@@ -1991,8 +1834,9 @@ class _PatientPortalState extends State<PatientPortal>
         context: context,
         builder: (context) => AlertDialog(
               title: const Text('Send doctor request?'),
-              content: const Text(
-                  'Your current care-team chat will close. The new doctor can see your records and messages only after accepting.'),
+              content: Text(assignment?['status'] == 'accepted'
+                  ? 'Your current care-team chat will close. The new doctor can see your records and messages only after accepting.'
+                  : 'The doctor can see your records only after accepting your request.'),
               actions: [
                 TextButton(
                     onPressed: () => Navigator.pop(context, false),
@@ -2160,18 +2004,22 @@ class _PatientPortalState extends State<PatientPortal>
       _panel(
           'Your doctor',
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${doctorProfile['fullName'] ?? 'Doctor request pending'}',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            Text(
-                '${doctorProfile['specialty'] ?? ''} · ${doctorProfile['yearsExperience'] ?? '0'} years experience',
-                style: const TextStyle(color: muted)),
-            const SizedBox(height: 8),
-            Text('Request: ${assignment?['status'] ?? 'pending'}'),
+            if (assignment == null)
+              const Text('No doctor selected')
+            else ...[
+              Text('${doctorProfile['fullName'] ?? 'Doctor'}',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(
+                  '${doctorProfile['specialty'] ?? ''} · ${doctorProfile['yearsExperience'] ?? '0'} years experience',
+                  style: const TextStyle(color: muted)),
+              const SizedBox(height: 8),
+              Text('Request: ${assignment?['status']}'),
+            ],
             const SizedBox(height: 10),
             OutlinedButton.icon(
                 onPressed: _requestDoctor,
                 icon: const Icon(Icons.person_search_outlined),
-                label: const Text('Find another doctor')),
+                label: Text(assignment == null ? 'Find a doctor' : 'Find another doctor')),
           ])),
       _panel(
           'Messages',

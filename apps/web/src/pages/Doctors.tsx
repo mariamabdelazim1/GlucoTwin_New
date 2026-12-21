@@ -23,7 +23,7 @@ export function Doctors({ accounts, ratings, patientAccount, assignmentStatus, o
   const selectedId = patientAccount?.patientProfile?.selectedDoctorId;
   const existingRating = ratings.find((rating) => rating.patientId === patientAccount?.id && rating.doctorId === selectedId && rating.source === 'patient');
   const choose = async (id: string) => {
-    if (publicView) { navigate(`/login/patient?action=register&doctor=${encodeURIComponent(id)}`); return; }
+    if (publicView) { navigate('/login/patient?action=register'); return; }
     if (!onChoose || requesting) return;
     setRequesting(id); setRequestFeedback(null);
     const failure = await onChoose(id);
@@ -41,7 +41,7 @@ export function Doctors({ accounts, ratings, patientAccount, assignmentStatus, o
     </section> : null}
     {patientAccount ? <p className="mb-4 text-sm text-clinical-muted">Choosing a different doctor sends a new care request. Your current doctor remains selected until you choose another.</p> : null}
     {requestFeedback ? <p role={requestFeedback.kind === 'error' ? 'alert' : 'status'} className={`mb-4 rounded-md border p-3 text-sm ${requestFeedback.kind === 'error' ? 'border-red-200 bg-red-50 text-red-700' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}>{requestFeedback.text}</p> : null}
-    <DoctorDirectory portalTheme={!publicView} doctors={doctors} ratings={ratings} selectedId={selectedId} onSelect={(id) => void choose(id)} selectLabel={requesting ? 'Sending request…' : patientAccount ? 'Request this doctor' : 'Choose this doctor'} selectedLabel={assignmentStatus === 'declined' ? 'Retry request to this doctor' : assignmentStatus === 'pending' ? 'Request pending' : 'Selected doctor'} disabled={Boolean(requesting)} />
+    <DoctorDirectory portalTheme={!publicView} doctors={doctors} ratings={ratings} selectedId={selectedId} onSelect={(id) => void choose(id)} selectLabel={requesting ? 'Sending request…' : patientAccount ? 'Request this doctor' : 'Create patient account'} selectedLabel={assignmentStatus === 'declined' ? 'Retry request to this doctor' : assignmentStatus === 'pending' ? 'Request pending' : 'Selected doctor'} disabled={Boolean(requesting)} />
   </div>;
   if (!publicView) return content;
   return <main className="min-h-screen bg-clinical-bg text-clinical-text"><header className="border-b border-clinical-border bg-white"><div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4"><Link to="/" className="focus-ring inline-flex items-center gap-2 font-bold"><Activity size={21} className="text-clinical-primary" /> Diabetes Digital Twin</Link><Link to="/login/patient" className="focus-ring rounded-md bg-clinical-primary px-4 py-2 text-sm font-semibold text-white">Sign in</Link></div></header><div className="px-5 py-8 md:py-12">{content}</div></main>;

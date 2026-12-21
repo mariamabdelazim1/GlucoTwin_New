@@ -40,7 +40,7 @@ const features = [
 const faqs = [
   ['What is a digital twin?', 'A model-based representation that uses your glucose and treatment history to simulate glucose responses and explore what-if scenarios.'],
   ['What can I track with GlucoTwin?', 'Keep your glucose readings, meal details, and insulin records together so you and your doctor can review your daily history.'],
-  ['How do I connect with a doctor?', 'Select a doctor when creating your patient account. You can share your history and exchange messages after the doctor accepts your request.'],
+  ['How do I connect with a doctor?', 'After signing in, open Doctors to send a request. You can share your history and exchange messages after the doctor accepts your request.'],
   ['What are what-if scenarios?', 'They let you explore how different meal or insulin inputs may affect simulated glucose, using your digital twin. These are model simulations, not guaranteed outcomes.'],
 ];
 

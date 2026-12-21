@@ -81,12 +81,13 @@ test('patient registration separates the password from the public account', asyn
   fireEvent.change(screen.getByLabelText('Age'), { target: { value: '30' } });
   fireEvent.change(screen.getByLabelText('Weight (kg)'), { target: { value: '70' } });
   fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '170' } });
-  fireEvent.click(screen.getAllByRole('button', { name: 'Choose this doctor' })[0]);
+  expect(screen.queryByText('Choose your doctor')).toBeNull();
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'synthetic@example.test' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'temporary-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
   await waitFor(() => expect(onRegister).toHaveBeenCalledTimes(1));
   const request = onRegister.mock.calls[0][0];
+  expect(request.account.patientProfile).not.toHaveProperty('selectedDoctorId');
   expect(request.password).toBe('temporary-password');
   expect(request.account).not.toHaveProperty('password');
 });
@@ -112,11 +113,12 @@ test('successful patient registration persists only the public account', async (
   fireEvent.change(screen.getByLabelText('Age'), { target: { value: '30' } });
   fireEvent.change(screen.getByLabelText('Weight (kg)'), { target: { value: '70' } });
   fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '170' } });
-  fireEvent.click(screen.getAllByRole('button', { name: 'Choose this doctor' })[0]);
+  expect(screen.queryByText('Choose your doctor')).toBeNull();
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'registered@example.test' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'temporary-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
   await waitFor(() => expect(registrationBody.account.password).toBe('temporary-password'));
+  expect(registrationBody.account.patientProfile).not.toHaveProperty('selectedDoctorId');
   await waitFor(() => {
     const stored = JSON.parse(localStorage.getItem('ddt.accounts.v1')).find((item) => item.email === 'registered@example.test');
     expect(stored).toBeTruthy();

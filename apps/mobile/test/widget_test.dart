@@ -84,7 +84,63 @@ class _ProfileHarnessState extends State<_ProfileHarness> {
       );
 }
 
+class _RegistrationApi extends SyncApi {
+  int doctorCalls = 0;
+  JsonMap? registration;
+
+  @override
+  Future<List<dynamic>> doctors() async {
+    doctorCalls++;
+    return [];
+  }
+
+  @override
+  Future<JsonMap> register(JsonMap account) async {
+    registration = account;
+    return {'id': account['id']};
+  }
+}
+
 void main() {
+  testWidgets('patient signup never loads or selects a doctor', (tester) async {
+    final api = _RegistrationApi();
+    var signedIn = false;
+    await tester.pumpWidget(MaterialApp(
+      home: PatientSignIn(
+        api: api,
+        initialCreating: true,
+        onBack: () {},
+        onSignedIn: (_) async {
+          signedIn = true;
+        },
+      ),
+    ));
+    expect(find.text('Choose your doctor'), findsNothing);
+    const values = [
+      'Test Patient',
+      '23',
+      '62',
+      '165',
+      'patient@example.test',
+      'test-only-password',
+    ];
+    final fields = find.byType(TextFormField);
+    expect(fields, findsNWidgets(values.length));
+    for (var i = 0; i < values.length; i++) {
+      await tester.ensureVisible(fields.at(i));
+      await tester.enterText(fields.at(i), values[i]);
+    }
+    final submit = find.text('Create account');
+    await tester.ensureVisible(submit);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    expect(signedIn, isTrue);
+    expect(api.doctorCalls, 0);
+    expect(api.registration!['patientProfile'] as Map,
+        isNot(contains('selectedDoctorId')));
+  });
+
   test('mobile clinical payloads match the units-only and eaten-food contracts',
       () {
     final submittedAt = DateTime.parse('2026-11-19T11:12:00+02:00');
