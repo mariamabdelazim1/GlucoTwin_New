@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { withTransaction } from './db.mjs';
 import { ApiError } from './lib.mjs';
 import { normalizeNightscoutEntries } from './nightscout.mjs';
+import { linxDiagnosticEnabled } from './runtime_config.mjs';
 import { audit, insertNightscoutReadings } from './store.mjs';
 
 const sha1 = (secret) => createHash('sha1').update(secret).digest('hex');
@@ -124,7 +125,7 @@ export async function acceptLinxUpload(pool, header, payload, now = Date.now()) 
       invalidDate === 0 && invalidGlucose === 1 && glucoseRejections.aboveRange === 1;
     if ((invalidGlucose || invalidDate) && !readings.length && !aboveRangePacket && !expiredBatchWithOutlier) {
       const error = new ApiError(400, 'No usable glucose entries');
-      if (process.env.LINX_UPLOAD_DIAGNOSTICS === '1') {
+      if (linxDiagnosticEnabled('LINX_UPLOAD_DIAGNOSTICS')) {
         const fieldTypes = ['type', 'sgv', 'date', 'dateString'].map((field) =>
           `${field}:${[...new Set(entries.map((entry) => typeof entry?.[field]))].join('/')}`);
         error.linxDiagnostic = [

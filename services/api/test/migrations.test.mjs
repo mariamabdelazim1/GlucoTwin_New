@@ -83,6 +83,8 @@ test('fresh database applies all migrations and trigger invariants permit real w
     await db.query(await migration('003_rating_patient_role.sql'));
     await db.query(await migration('004_insulin_optional_carbs.sql'));
     await db.query(await migration('005_insulin_meal_link.sql'));
+    await db.query(await migration('006_linx_upload_connections.sql'));
+    await db.query(await migration('007_supabase_private_schema_security.sql'));
     await exerciseTriggers(db);
     await db.query("INSERT INTO insulin_doses(id,patient_id,administered_units,carbs_g,administered_at,decision_source) VALUES('zero-carbs','p1',1,0,now(),'user_decided')");
     await assert.rejects(db.query("INSERT INTO insulin_doses(id,patient_id,administered_units,carbs_g,administered_at,decision_source) VALUES('negative-carbs','p1',1,-1,now(),'user_decided')"));
@@ -98,6 +100,8 @@ test('database with 001 through 003 upgrades and preserves historical insulin co
     await db.query("INSERT INTO insulin_doses(id,patient_id,administered_units,administered_at,decision_source,legacy_payload) VALUES('legacy-dose','legacy-p',2,now(),'user_decided',$1)", [{ carbs: '42g', preMeal: '131 mg/dL' }]);
     await db.query(await migration('004_insulin_optional_carbs.sql'));
     await db.query(await migration('005_insulin_meal_link.sql'));
+    await db.query(await migration('006_linx_upload_connections.sql'));
+    await db.query(await migration('007_supabase_private_schema_security.sql'));
     const legacy = (await db.query("SELECT carbs_g,legacy_payload FROM insulin_doses WHERE id='legacy-dose'")).rows[0];
     assert.equal(Number(legacy.carbs_g), 42);
     assert.equal(legacy.legacy_payload.preMeal, '131 mg/dL');
@@ -113,6 +117,8 @@ test('complete development seed succeeds twice without duplicate records', async
     await db.query(await migration('003_rating_patient_role.sql'));
     await db.query(await migration('004_insulin_optional_carbs.sql'));
     await db.query(await migration('005_insulin_meal_link.sql'));
+    await db.query(await migration('006_linx_upload_connections.sql'));
+    await db.query(await migration('007_supabase_private_schema_security.sql'));
     const url = new URL(connectionString);
     url.searchParams.set('options', `-csearch_path=${schema},public`);
     const env = { ...process.env, TEST_DATABASE_URL: url.toString() };
@@ -121,5 +127,69 @@ test('complete development seed succeeds twice without duplicate records', async
     assert.equal(Number((await db.query('SELECT count(*) FROM doctor_ratings')).rows[0].count), 11);
     assert.equal(Number((await db.query("SELECT count(*) FROM users WHERE id IN ('omar-hassan','DR-001','DR-002','DR-003','DR-004')")).rows[0].count), 5);
     assert.equal(Number((await db.query("SELECT count(*) FROM meals WHERE id IN ('f1','f2','f3','f4')")).rows[0].count), 4);
+  });
+});
+
+test('Supabase hardening secures all 20 tables while the runtime role preserves application behavior', async () => {
+  await inSchema('supabase', async (db, schema) => {
+    for (const role of ['anon', 'authenticated', 'service_role']) {
+      await db.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='${role}') THEN CREATE ROLE ${role} NOLOGIN; END IF; END $$`);
+    }
+    for (const name of [
+      '001_initial.sql', '002_repair_triggers_and_meals.sql', '003_rating_patient_role.sql',
+      '004_insulin_optional_carbs.sql', '005_insulin_meal_link.sql', '006_linx_upload_connections.sql',
+    ]) await db.query(await migration(name));
+    await db.query("SELECT set_config('glucotwin.supabase_mode', 'on', false)");
+    await db.query(await migration('007_supabase_private_schema_security.sql'));
+    await db.query("SELECT set_config('glucotwin.supabase_mode', 'off', false)");
+
+    const expectedTables = [
+      'audit_events', 'basal_schedule_entries', 'care_assignments', 'conversations', 'doctor_profiles',
+      'doctor_ratings', 'glucose_readings', 'insulin_doses', 'linx_upload_connections', 'meal_revisions',
+      'meals', 'messages', 'patient_emergency_contacts', 'patient_profiles', 'prediction_points',
+      'predictions', 'recommendation_responses', 'recommendations', 'schema_migrations', 'users',
+    ];
+    const tables = (await db.query(`SELECT tablename FROM pg_tables WHERE schemaname=$1 ORDER BY tablename`, [schema])).rows.map((row) => row.tablename);
+    assert.deepEqual(tables, expectedTables);
+    const unvalidated = await db.query(`SELECT conname FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace
+      WHERE n.nspname=$1 AND NOT c.convalidated`, [schema]);
+    assert.equal(unvalidated.rowCount, 0);
+    const indexes = await db.query('SELECT indexname FROM pg_indexes WHERE schemaname=$1', [schema]);
+    assert.ok(indexes.rowCount >= expectedTables.length);
+    const disabledTriggers = await db.query(`SELECT t.tgname FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid
+      JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname=$1 AND NOT t.tgisinternal AND t.tgenabled <> 'O'`, [schema]);
+    assert.equal(disabledTriggers.rowCount, 0);
+    const triggers = await db.query(`SELECT t.tgname FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid
+      JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname=$1 AND NOT t.tgisinternal`, [schema]);
+    assert.ok(triggers.rowCount > 20);
+    const unsecured = await db.query(`SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+      WHERE n.nspname=$1 AND c.relkind='r' AND NOT c.relrowsecurity`, [schema]);
+    assert.equal(unsecured.rowCount, 0);
+    const policies = await db.query(`SELECT tablename FROM pg_policies WHERE schemaname=$1 AND policyname='glucotwin_app_server_access'`, [schema]);
+    assert.equal(policies.rowCount, 19);
+    const functions = await db.query(`SELECT p.proname, p.proconfig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+      WHERE n.nspname=$1`, [schema]);
+    assert.ok(functions.rowCount > 0);
+    assert.ok(functions.rows.every((row) => row.proconfig?.some((entry) => entry === `search_path=${schema}, pg_temp`)));
+
+    for (const role of ['anon', 'authenticated', 'service_role']) {
+      assert.equal((await db.query('SELECT has_schema_privilege($1,$2,$3) allowed', [role, schema, 'USAGE'])).rows[0].allowed, false);
+      assert.equal((await db.query(`SELECT has_table_privilege($1,$2,$3) allowed`, [role, `${schema}.users`, 'SELECT'])).rows[0].allowed, false);
+    }
+    assert.equal((await db.query(`SELECT has_schema_privilege('glucotwin_app',$1,'USAGE') allowed`, [schema])).rows[0].allowed, true);
+    assert.equal((await db.query(`SELECT has_schema_privilege('glucotwin_app',$1,'CREATE') allowed`, [schema])).rows[0].allowed, false);
+    assert.equal((await db.query(`SELECT has_table_privilege('glucotwin_app',$1,'SELECT') allowed`, [`${schema}.users`])).rows[0].allowed, true);
+    assert.equal((await db.query(`SELECT has_table_privilege('glucotwin_app',$1,'SELECT') allowed`, [`${schema}.schema_migrations`])).rows[0].allowed, false);
+    assert.equal((await db.query(`SELECT has_table_privilege('glucotwin_app',$1,'TRUNCATE') allowed`, [`${schema}.users`])).rows[0].allowed, false);
+
+    await db.query('SET ROLE glucotwin_app');
+    try {
+      await exerciseTriggers(db);
+      await db.query("INSERT INTO linx_upload_connections(patient_id,credential_digest) VALUES('p1','test-digest')");
+      await assert.rejects(db.query('SELECT * FROM schema_migrations'));
+      await assert.rejects(db.query(`CREATE TABLE ${schema}.forbidden(id integer)`));
+    } finally {
+      await db.query('RESET ROLE');
+    }
   });
 });

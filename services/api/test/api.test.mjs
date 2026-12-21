@@ -65,6 +65,9 @@ test('PostgreSQL API persistence, authorization, traceability, and import behavi
   const db = createPool({ connectionString: databaseUrl });
   let server = await startServer();
   try {
+    const readiness = await request('ready');
+    assert.equal(readiness.status, 200);
+    assert.deepEqual(readiness.body, { status: 'ready', database: 'postgresql' });
     const firstId = `patient-a-${runId}`;
     const secondId = `patient-b-${runId}`;
     const register = async (id, doctorId = 'DR-001') => {

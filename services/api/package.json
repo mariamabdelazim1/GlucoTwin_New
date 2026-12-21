@@ -6,6 +6,7 @@
     "dev": "node --watch index.mjs",
     "start": "node index.mjs",
     "db:migrate": "node scripts/migrate.mjs",
+    "db:verify:supabase": "node scripts/verify-supabase.mjs",
     "db:migrate:test": "node scripts/migrate.mjs --test",
     "db:seed": "node scripts/seed.mjs",
     "db:seed:test": "node scripts/seed.mjs --test",

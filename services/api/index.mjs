@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { assertDatabaseReady, createPool, withTransaction } from './db.mjs';
 import { ApiError, passwordHash, validPassword, validateDoctorRegistration } from './lib.mjs';
+import {
+  configuredCorsOrigin, configuredTokenSecret, linxDiagnosticEnabled, serverBinding,
+} from './runtime_config.mjs';
 import { nightscoutConfig, startNightscoutSync } from './nightscout.mjs';
 import { forecastConfig, runForecast } from './forecast.mjs';
 import {
@@ -20,10 +23,14 @@ import {
 
 const serviceDirectory = dirname(fileURLToPath(import.meta.url));
 const secretFile = join(serviceDirectory, '.secret');
-const secret = process.env.TOKEN_SECRET
-  ? Buffer.from(process.env.TOKEN_SECRET)
+const configuredSecret = configuredTokenSecret();
+const secret = configuredSecret
+  ? configuredSecret
   : existsSync(secretFile) ? readFileSync(secretFile) : randomBytes(32);
-if (!process.env.TOKEN_SECRET && !existsSync(secretFile)) writeFileSync(secretFile, secret, { mode: 0o600 });
+if (!configuredSecret && !existsSync(secretFile)) writeFileSync(secretFile, secret, { mode: 0o600 });
+const corsOrigin = configuredCorsOrigin();
+const linxSampleLogging = linxDiagnosticEnabled('LINX_UPLOAD_SAMPLE_LOG');
+const linxDiagnostics = linxDiagnosticEnabled('LINX_UPLOAD_DIAGNOSTICS');
 
 const demoPatient = JSON.parse(readFileSync(new URL('../../apps/web/src/data/demoPatient.json', import.meta.url), 'utf8'));
 const pool = createPool();
@@ -54,7 +61,7 @@ async function authenticate(req) {
 const reply = (res, status, payload) => {
   res.writeHead(status, {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': process.env.CORS_ORIGIN || '*',
+    'Access-Control-Allow-Origin': corsOrigin,
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
   });
@@ -91,6 +98,14 @@ const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (req.method === 'GET' && path === '/api/health') return reply(res, 200, { status: 'ok', database: 'postgresql' });
+    if (req.method === 'GET' && path === '/api/ready') {
+      try {
+        await assertDatabaseReady(pool);
+        return reply(res, 200, { status: 'ready', database: 'postgresql' });
+      } catch {
+        return reply(res, 503, { status: 'not ready', database: 'unavailable' });
+      }
+    }
     if (req.method === 'GET' && path === '/api/doctors') return reply(res, 200, await doctorDirectory(pool));
 
     linxRoute = linxUrl && linxUploadRoute(req.method, path);
@@ -106,17 +121,17 @@ const server = createServer(async (req, res) => {
       // Check authorization before buffering a full history batch. The write rechecks it under lock.
       await checkLinxCredential(pool, credential);
       const payload = await readBody(req, linxUploadMaxBytes);
-      if (process.env.LINX_UPLOAD_SAMPLE_LOG === '1') {
+      if (linxSampleLogging) {
         console.log(`LinX upload sample ${JSON.stringify(linxUploadSample(payload))}`);
       }
       const result = await acceptLinxUpload(pool, credential, payload);
-      if (process.env.LINX_UPLOAD_SAMPLE_LOG === '1') {
+      if (linxSampleLogging) {
         const diagnostic = { receivedAt: new Date().toISOString(), sample: linxUploadSample(payload), result };
         try {
           writeFileSync(join(tmpdir(), 'glucotwin-linx-upload.json'), JSON.stringify(diagnostic, null, 2), { mode: 0o600 });
         } catch (error) { console.error('Cannot save local LinX diagnostic:', error.code); }
       }
-      if (process.env.LINX_UPLOAD_DIAGNOSTICS === '1') {
+      if (linxDiagnostics) {
         res.setHeader('X-LinX-Diagnostic', Object.entries(result).map(([key, count]) => `${key}:${count}`).join(', '));
       }
       return reply(res, 200, []);
@@ -257,7 +272,7 @@ const server = createServer(async (req, res) => {
     return reply(res, 404, { error: 'Not found' });
   } catch (error) {
     const status = error.status || (error.code === '23505' ? 409 : error.code?.startsWith?.('23') ? 400 : 500);
-    if (linxRoute === 'upload' && error instanceof ApiError && process.env.LINX_UPLOAD_DIAGNOSTICS === '1') {
+    if (linxRoute === 'upload' && error instanceof ApiError && linxDiagnostics) {
       res.setHeader('X-LinX-Diagnostic', error.linxDiagnostic ??
         (error.message === 'Invalid JSON request body' ? 'invalid-json' : 'request-rejected'));
     }
@@ -277,8 +292,7 @@ try {
       sync: startNightscoutSync(config, (patientId, readings) => importNightscoutReadings(pool, patientId, readings)),
     };
   }
-  const port = Number(process.env.SYNC_PORT || 8787);
-  const host = process.env.SYNC_HOST || '127.0.0.1';
+  const { port, host } = serverBinding();
   server.listen(port, host, () => console.log(`GlucoTwin API listening on ${host}:${port}`));
 } catch (error) {
   console.error(`Cannot start GlucoTwin API: ${error.message}`);

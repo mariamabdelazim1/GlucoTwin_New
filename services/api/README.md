@@ -16,8 +16,8 @@ npm run dev:api
 ```
 
 `db:migrate` is also the upgrade command for an existing database. It records and skips
-previously applied migrations, then applies `004_insulin_optional_carbs.sql`; do not reset or
-recreate the database. For migration regression setup only, the runner supports
+previously applied migrations, then applies the remaining numbered migrations in order; do not
+reset or recreate the database. For migration regression setup only, the runner supports
 `node scripts/migrate.mjs --test --through=002_repair_triggers_and_meals.sql` against the dedicated
 `TEST_DATABASE_URL`.
 
@@ -48,6 +48,48 @@ npm run test:api
 ```
 
 The import performs a complete validation pass before opening its transaction. Ambiguous human-readable amounts or records without reproducible event timestamps are reported and leave the database unchanged. Known synthetic fixture IDs use the fixture's documented 2026-01-01 date. Existing password hashes are preserved.
+
+## Supabase Session Pooler
+
+Supabase hosting is opt-in through `DATABASE_MODE=supabase`; local Docker remains the default.
+Copy `.env.supabase.example` to the ignored `.env.supabase`, restrict it to the current user with
+`chmod 600 .env.supabase`, and fill it locally. Use the two **Session pooler** URLs copied from the
+Supabase Connect dialog, both on port 5432:
+
+- `MIGRATION_DATABASE_URL` uses `postgres.[PROJECT_REF]` and is used only by the migration runner.
+- `DATABASE_URL` uses `glucotwin_app.[PROJECT_REF]` and is used by the API at runtime.
+
+Download the database CA certificate from Supabase Database Settings and set its absolute path in
+`SUPABASE_CA_CERT_PATH`. Supabase mode refuses transaction-pooler port 6543, URL-level TLS
+overrides, missing CA material, or unverifiable TLS. Hosted mode defaults to three connections.
+
+Run migrations without sourcing credentials into the interactive shell:
+
+```bash
+node --env-file=.env.supabase services/api/scripts/migrate.mjs
+```
+
+Migration 007 creates the private `glucotwin` schema security boundary and the restricted
+`glucotwin_app` login without setting a password. Set that role's password interactively through
+`psql` after the first migration, then place the URL-encoded value only in the ignored
+`DATABASE_URL`. Keep the Supabase Data API disabled in **Project Settings → Data API**. The
+application does not use Supabase Auth, `anon`, `authenticated`, `service_role`, REST, or GraphQL.
+
+After setting the runtime-role password, run the read-only hosted verification:
+
+```bash
+node --env-file=.env.supabase services/api/scripts/verify-supabase.mjs
+```
+
+The private schema has RLS enabled. Its only policies grant the server-side `glucotwin_app` role
+the row access already governed by the Node API's custom authentication and authorization. The
+role cannot read migration history, create schema objects, truncate tables, or bypass RLS.
+
+For Render, keep the repository root as the service root so the API can read the existing web demo
+fixture. Use `npm ci` as the build command and `npm run start:api` as the start command. Hosted mode
+binds `PORT` on `0.0.0.0`, requires a persistent 32-byte-or-longer `TOKEN_SECRET`, requires an
+explicit `CORS_ORIGIN`, exposes database readiness at `GET /api/ready`, and ignores LinX sample and
+diagnostic logging flags. Do not run the seed command in a hosted environment.
 
 ## LinX CGM pilot through Nightscout
 

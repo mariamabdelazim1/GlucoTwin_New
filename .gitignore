@@ -8,6 +8,8 @@
 .env
 .env.*
 !.env.example
+!.env.supabase.example
+.env.supabase
 *.pem
 *.key
 
