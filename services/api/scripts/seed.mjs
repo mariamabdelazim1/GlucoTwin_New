@@ -1,8 +1,11 @@
 import { readFile } from 'node:fs/promises';
-import { createPool, databaseUrl, withTransaction } from '../db.mjs';
+import { createPool, databaseMode, databaseUrl, withTransaction } from '../db.mjs';
 import { passwordHash, withoutLocalSyncMetadata } from '../lib.mjs';
 
 const useTest = process.argv.includes('--test');
+if (databaseMode() === 'supabase') {
+  throw new Error('Refusing to seed when DATABASE_MODE=supabase; hosted databases must never receive development fixtures');
+}
 const pool = createPool({ connectionString: databaseUrl({ test: useTest }) });
 const demo = JSON.parse(await readFile(new URL('../../../apps/web/src/data/demoPatient.json', import.meta.url), 'utf8'));
 const doctors = [

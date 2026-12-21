@@ -2,15 +2,26 @@ import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPool, databaseMode, databaseSchema, databaseUrl } from '../db.mjs';
+import { hardenSchemaObjects } from '../migration_security.mjs';
 
 const directory = join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations');
 const useTest = process.argv.includes('--test');
+const supabaseRehearsal = process.argv.includes('--supabase-rehearsal');
 const through = process.argv.find((argument) => argument.startsWith('--through='))?.slice('--through='.length);
 const mode = databaseMode();
 const schema = databaseSchema();
 const quotedSchema = `"${schema}"`;
+const connectionString = databaseUrl({ test: useTest, migration: !useTest });
+if (supabaseRehearsal) {
+  const url = new URL(connectionString);
+  if (mode !== 'local' || schema !== 'glucotwin' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ||
+      !url.pathname.includes('_test')) {
+    throw new Error('--supabase-rehearsal requires local mode, the glucotwin schema, a loopback host, and a `_test` database');
+  }
+}
+const supabaseSecurity = mode === 'supabase' || supabaseRehearsal;
 const pool = createPool({
-  connectionString: databaseUrl({ test: useTest, migration: !useTest }),
+  connectionString,
   migration: !useTest,
 });
 
@@ -34,8 +45,9 @@ try {
     try {
       await client.query('BEGIN');
       await client.query(`SET LOCAL search_path TO ${quotedSchema}, public`);
-      await client.query("SELECT set_config('glucotwin.supabase_mode', $1, true)", [mode === 'supabase' ? 'on' : 'off']);
+      await client.query("SELECT set_config('glucotwin.supabase_mode', $1, true)", [supabaseSecurity ? 'on' : 'off']);
       await client.query(sql);
+      if (supabaseSecurity) await hardenSchemaObjects(client, schema);
       await client.query(`INSERT INTO ${quotedSchema}.schema_migrations(version) VALUES ($1) ON CONFLICT DO NOTHING`, [file]);
       await client.query('COMMIT');
       console.log(`Applied migration ${file}`);

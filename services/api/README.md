@@ -70,12 +70,20 @@ node --env-file=.env.supabase services/api/scripts/migrate.mjs
 ```
 
 Migration 007 creates the private `glucotwin` schema security boundary and the restricted
-`glucotwin_app` login without setting a password. Set that role's password interactively through
+`glucotwin_app` login without setting a password. Migration 008 repairs function ACLs for a
+database that had already recorded 007. The migration owner must be a non-superuser with
+`CREATEROLE`; every migration transaction re-applies schema-local table, sequence, RLS, policy,
+and function hardening before it commits. This is necessary because PostgreSQL's global default
+grants `EXECUTE` on new functions to `PUBLIC`, and a schema-specific default-privilege revoke
+cannot subtract that grant. No global default privilege or unrelated Supabase schema is changed.
+Set the runtime role's password interactively through
 `psql` after the first migration, then place the URL-encoded value only in the ignored
 `DATABASE_URL`. Keep the Supabase Data API disabled in **Project Settings → Data API**. The
 application does not use Supabase Auth, `anon`, `authenticated`, `service_role`, REST, or GraphQL.
 
-After setting the runtime-role password, run the read-only hosted verification:
+After setting the runtime-role password, run hosted verification. It creates a table, sequence,
+and function inside one transaction, checks effective default and post-migration privileges, and
+rolls the transaction back without leaving those objects behind:
 
 ```bash
 node --env-file=.env.supabase services/api/scripts/verify-supabase.mjs
@@ -90,6 +98,7 @@ fixture. Use `npm ci` as the build command and `npm run start:api` as the start 
 binds `PORT` on `0.0.0.0`, requires a persistent 32-byte-or-longer `TOKEN_SECRET`, requires an
 explicit `CORS_ORIGIN`, exposes database readiness at `GET /api/ready`, and ignores LinX sample and
 diagnostic logging flags. Do not run the seed command in a hosted environment.
+The seed script also refuses to start whenever `DATABASE_MODE=supabase`.
 
 ## LinX CGM pilot through Nightscout
 

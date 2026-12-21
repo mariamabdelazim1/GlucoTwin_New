@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { databaseSchema, databaseUrl, poolConfiguration } from '../db.mjs';
 import {
   configuredCorsOrigin, configuredTokenSecret, linxDiagnosticEnabled, serverBinding,
@@ -8,6 +10,7 @@ import {
 const certificate = '-----BEGIN CERTIFICATE-----\nTEST-ONLY-CERTIFICATE\n-----END CERTIFICATE-----';
 const runtimeUrl = 'postgresql://glucotwin_app.project:runtime@aws-0-region.pooler.supabase.com:5432/postgres';
 const migrationUrl = 'postgresql://postgres.project:migration@aws-0-region.pooler.supabase.com:5432/postgres';
+const seedFile = fileURLToPath(new URL('../scripts/seed.mjs', import.meta.url));
 
 test('local database configuration preserves Docker defaults', () => {
   const env = { DATABASE_MODE: 'local', DATABASE_URL: 'postgresql://glucotwin:local@127.0.0.1:5432/glucotwin' };
@@ -63,4 +66,14 @@ test('hosted runtime requires persistent secrets and explicit CORS and binds Ren
   assert.throws(() => configuredTokenSecret({ ...env, TOKEN_SECRET: 'replace-with-at-least-32-random-bytes' }), /generated value/);
   assert.throws(() => configuredCorsOrigin({ ...env, CORS_ORIGIN: '' }), /CORS_ORIGIN is required/);
   assert.throws(() => configuredCorsOrigin({ ...env, CORS_ORIGIN: '*' }), /must be explicit/);
+});
+
+test('development seeding is refused before any hosted database connection is attempted', () => {
+  const result = spawnSync(process.execPath, [seedFile], {
+    env: { ...process.env, DATABASE_MODE: 'supabase', DATABASE_URL: '', MIGRATION_DATABASE_URL: '' },
+    encoding: 'utf8',
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Refusing to seed when DATABASE_MODE=supabase/);
+  assert.doesNotMatch(result.stderr, /DATABASE_URL is required|MIGRATION_DATABASE_URL is required/);
 });

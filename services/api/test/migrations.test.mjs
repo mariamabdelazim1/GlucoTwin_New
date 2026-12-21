@@ -85,6 +85,7 @@ test('fresh database applies all migrations and trigger invariants permit real w
     await db.query(await migration('005_insulin_meal_link.sql'));
     await db.query(await migration('006_linx_upload_connections.sql'));
     await db.query(await migration('007_supabase_private_schema_security.sql'));
+    await db.query(await migration('008_reinforce_supabase_function_privileges.sql'));
     await exerciseTriggers(db);
     await db.query("INSERT INTO insulin_doses(id,patient_id,administered_units,carbs_g,administered_at,decision_source) VALUES('zero-carbs','p1',1,0,now(),'user_decided')");
     await assert.rejects(db.query("INSERT INTO insulin_doses(id,patient_id,administered_units,carbs_g,administered_at,decision_source) VALUES('negative-carbs','p1',1,-1,now(),'user_decided')"));
@@ -102,6 +103,7 @@ test('database with 001 through 003 upgrades and preserves historical insulin co
     await db.query(await migration('005_insulin_meal_link.sql'));
     await db.query(await migration('006_linx_upload_connections.sql'));
     await db.query(await migration('007_supabase_private_schema_security.sql'));
+    await db.query(await migration('008_reinforce_supabase_function_privileges.sql'));
     const legacy = (await db.query("SELECT carbs_g,legacy_payload FROM insulin_doses WHERE id='legacy-dose'")).rows[0];
     assert.equal(Number(legacy.carbs_g), 42);
     assert.equal(legacy.legacy_payload.preMeal, '131 mg/dL');
@@ -119,6 +121,7 @@ test('complete development seed succeeds twice without duplicate records', async
     await db.query(await migration('005_insulin_meal_link.sql'));
     await db.query(await migration('006_linx_upload_connections.sql'));
     await db.query(await migration('007_supabase_private_schema_security.sql'));
+    await db.query(await migration('008_reinforce_supabase_function_privileges.sql'));
     const url = new URL(connectionString);
     url.searchParams.set('options', `-csearch_path=${schema},public`);
     const env = { ...process.env, TEST_DATABASE_URL: url.toString() };
@@ -141,6 +144,17 @@ test('Supabase hardening secures all 20 tables while the runtime role preserves 
     ]) await db.query(await migration(name));
     await db.query("SELECT set_config('glucotwin.supabase_mode', 'on', false)");
     await db.query(await migration('007_supabase_private_schema_security.sql'));
+    await db.query(`CREATE FUNCTION "${schema}".created_after_007() RETURNS integer LANGUAGE sql AS 'SELECT 1'`);
+    assert.equal((await db.query(`SELECT has_function_privilege('anon',$1::text,'EXECUTE') allowed`, [
+      `${schema}.created_after_007()`,
+    ])).rows[0].allowed, true);
+    await db.query(await migration('008_reinforce_supabase_function_privileges.sql'));
+    assert.equal((await db.query(`SELECT has_function_privilege('anon',$1::text,'EXECUTE') allowed`, [
+      `${schema}.created_after_007()`,
+    ])).rows[0].allowed, false);
+    assert.equal((await db.query(`SELECT has_function_privilege('glucotwin_app',$1::text,'EXECUTE') allowed`, [
+      `${schema}.created_after_007()`,
+    ])).rows[0].allowed, false);
     await db.query("SELECT set_config('glucotwin.supabase_mode', 'off', false)");
 
     const expectedTables = [
@@ -182,6 +196,8 @@ test('Supabase hardening secures all 20 tables while the runtime role preserves 
     assert.equal((await db.query(`SELECT has_table_privilege('glucotwin_app',$1,'SELECT') allowed`, [`${schema}.schema_migrations`])).rows[0].allowed, false);
     assert.equal((await db.query(`SELECT has_table_privilege('glucotwin_app',$1,'TRUNCATE') allowed`, [`${schema}.users`])).rows[0].allowed, false);
 
+    const migrationOwner = (await db.query('SELECT current_user')).rows[0].current_user;
+    await db.query(`GRANT glucotwin_app TO "${migrationOwner}"`);
     await db.query('SET ROLE glucotwin_app');
     try {
       await exerciseTriggers(db);
