@@ -1,0 +1,301 @@
+{
+  "result_label": "exploratory because the exact checkpoint dataset is unavailable",
+  "selected_checkpoint": "services/prediction/baseline/model.pt",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "dataset_path": "services/prediction/model_ready_5min.parquet",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "checkpoint_expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "dataset_compatibility": {
+    "result_label": "exploratory_dataset_hash_override",
+    "strict_production_verification": "rejected_as_expected",
+    "strict_error": "Final-model dataset SHA-256 mismatch: expected 95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d, found 21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017: /Users/mariammohamed/Documents/uni/sem8/grad/GlucoTwin_New/services/prediction/model_ready_5min.parquet",
+    "override_scope": "only expected 95b201... to actual 21e9fd... dataset SHA-256 pair",
+    "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+    "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "loaded_splits": [
+      "development",
+      "validation"
+    ],
+    "testing_rows_loaded": false,
+    "rows": 1144279,
+    "patient_counts": {
+      "development": 17,
+      "validation": 6
+    },
+    "partial_source_intervals": 1,
+    "feature_order": [
+      "cgm_mg_dl",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "carbs_g"
+    ],
+    "timestamp_spacing_minutes": 5,
+    "split_map_matches_checkpoint": true
+  },
+  "available_dataset_integrity": {
+    "shape": [
+      1455319,
+      18
+    ],
+    "columns": [
+      "dataset",
+      "id",
+      "patient_id",
+      "split",
+      "timestamp",
+      "CGM",
+      "cgm_mg_dl",
+      "cgm_measurement_timestamp",
+      "CarbSize",
+      "carbs_g",
+      "consumed_carbs_g",
+      "Basal",
+      "basal_u",
+      "TotalBolusInsulinDelivered",
+      "bolus_u",
+      "basal_rate_u_per_hour",
+      "source_minute_count",
+      "source_run_id"
+    ],
+    "split_rows": {
+      "development": 881280,
+      "testing": 311040,
+      "validation": 262999
+    },
+    "split_patient_counts": {
+      "development": 17,
+      "testing": 6,
+      "validation": 6
+    },
+    "patient_ids": {
+      "development": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#007",
+        "adolescent#010",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "child#002",
+        "child#004",
+        "child#005",
+        "child#007",
+        "child#009"
+      ],
+      "testing": [
+        "adolescent#008",
+        "adolescent#009",
+        "adult#001",
+        "adult#002",
+        "child#001",
+        "child#006"
+      ],
+      "validation": [
+        "adolescent#003",
+        "adolescent#006",
+        "adult#003",
+        "adult#010",
+        "child#003",
+        "child#010"
+      ]
+    },
+    "timestamp_min": "2027-01-01 00:00:00",
+    "timestamp_max": "2027-06-29 23:55:00",
+    "sampling_interval_minutes": 5,
+    "duplicate_patient_timestamps": 0,
+    "non_five_minute_gaps": 0,
+    "partial_source_intervals": 1,
+    "missing_required_development_validation_values": 0,
+    "feature_units": {
+      "cgm_mg_dl": "mg/dL",
+      "basal_rate_u_per_hour": "U/hour",
+      "bolus_u": "U per interval-start impulse",
+      "carbs_g": "announced grams per interval-start impulse",
+      "consumed_carbs_g": "consumed grams per interval"
+    },
+    "archived_11_column_file": {
+      "sha256": "a3b7e40019abbbef0ca0004d8a4c04bf62da7fc15804e05f7a5d9a487e75e072",
+      "common_columns_exactly_equal": true,
+      "interpretation": "schema additions or parquet serialization explain some local hash variants, but do not establish identity with the unavailable checkpoint dataset"
+    },
+    "exact_expected_hash_local_search": "not found under Documents, Downloads, or Desktop",
+    "testing_use": "only split/patient/timestamp/source-interval metadata inventoried; no testing glucose or therapy values entered training, tuning, selection, or candidate evaluation"
+  },
+  "checkpoint_config": {
+    "data": "model_ready_5min_cleaned.parquet",
+    "out": "results/weighted_2x",
+    "epochs": 15,
+    "min_epochs": 5,
+    "patience": 5,
+    "batch_size": 2048,
+    "lr": 0.00025,
+    "weight_kg": 70.0,
+    "substeps": 5,
+    "seed": 42,
+    "threads": 1,
+    "compile": true,
+    "resume": false,
+    "high_weight": 2.0,
+    "recent_raw": false,
+    "finetune_lr": 0.00025,
+    "finetune_max_epochs": 15,
+    "training_mode": "fine_tune"
+  },
+  "checkpoint_selection": "first-hour range-balanced MAE with guardrails",
+  "checkpoint_validation_metric_scope": "5_to_60_min",
+  "architecture": {
+    "history_completed_intervals": 288,
+    "boundary_rows": 1,
+    "history_hours": 24,
+    "history_aggregation_minutes": 15,
+    "features": [
+      "cgm_mg_dl",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "carbs_g"
+    ],
+    "gru_layers": 2,
+    "gru_hidden_units_per_layer": 64,
+    "parameter_names": [
+      "si1",
+      "si2",
+      "si3",
+      "tmax_i",
+      "tmax_g",
+      "egp0",
+      "f01"
+    ],
+    "lower_bounds": [
+      0.0002,
+      5e-05,
+      0.001,
+      15.0,
+      10.0,
+      0.002,
+      0.001
+    ],
+    "upper_bounds": [
+      0.02,
+      0.005,
+      0.1,
+      180.0,
+      180.0,
+      0.05,
+      0.03
+    ],
+    "simulator_states": 10,
+    "initialization_hours": 6,
+    "q1_alignment": "observed CGM at every historical five-minute boundary; never after forecast origin",
+    "integrator": "RK4",
+    "rk4_substeps_per_5min": 5,
+    "fixed_weight_kg": 70.0,
+    "trajectory_minutes": 120,
+    "forecast_values": 24
+  },
+  "original_training_reconstruction": {
+    "available_parent_source": "sibling attempts/GlucoTwin_GRU_Hovorka/optimize.py",
+    "pointwise_loss": "0.5*((prediction-target)/50)^2 + 0.5*SmoothL1(prediction/50,target/50,beta=1)",
+    "parameter_prior": "1e-4*mean(log(theta/nominal)^2)",
+    "current_checkpoint_existing_range_weights": {
+      "low": 1.0,
+      "normal": 1.0,
+      "high": 2.0
+    },
+    "prediction_horizon_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "exact_current_finetune_source_available": false,
+    "assumption": "The checkpoint high_weight=2.0 is applied per high target and normalized by total combined weight; low and normal base weights are one.",
+    "optimizer": "AdamW",
+    "learning_rate": 0.00025,
+    "weight_decay": 1e-05,
+    "batch_size": 2048,
+    "maximum_epochs": 15,
+    "minimum_epochs": 5,
+    "early_stopping_patience": 5,
+    "gradient_clip_norm": 2.0
+  },
+  "patient_splits": {
+    "('PadovaBaseline', 'adolescent#001')": "development",
+    "('PadovaBaseline', 'adolescent#002')": "development",
+    "('PadovaBaseline', 'adolescent#003')": "validation",
+    "('PadovaBaseline', 'adolescent#004')": "development",
+    "('PadovaBaseline', 'adolescent#005')": "development",
+    "('PadovaBaseline', 'adolescent#006')": "validation",
+    "('PadovaBaseline', 'adolescent#007')": "development",
+    "('PadovaBaseline', 'adolescent#008')": "testing",
+    "('PadovaBaseline', 'adolescent#009')": "testing",
+    "('PadovaBaseline', 'adolescent#010')": "development",
+    "('PadovaBaseline', 'adult#001')": "testing",
+    "('PadovaBaseline', 'adult#002')": "testing",
+    "('PadovaBaseline', 'adult#003')": "validation",
+    "('PadovaBaseline', 'adult#004')": "development",
+    "('PadovaBaseline', 'adult#005')": "development",
+    "('PadovaBaseline', 'adult#006')": "development",
+    "('PadovaBaseline', 'adult#007')": "development",
+    "('PadovaBaseline', 'adult#008')": "development",
+    "('PadovaBaseline', 'adult#009')": "development",
+    "('PadovaBaseline', 'adult#010')": "validation",
+    "('PadovaBaseline', 'child#001')": "testing",
+    "('PadovaBaseline', 'child#002')": "development",
+    "('PadovaBaseline', 'child#003')": "validation",
+    "('PadovaBaseline', 'child#004')": "development",
+    "('PadovaBaseline', 'child#005')": "development",
+    "('PadovaBaseline', 'child#006')": "testing",
+    "('PadovaBaseline', 'child#007')": "development",
+    "('PadovaBaseline', 'child#009')": "development",
+    "('PadovaBaseline', 'child#010')": "validation"
+  },
+  "windows": {
+    "development": 36499,
+    "validation": 10881,
+    "stride_steps": 24,
+    "testing_windows": 0,
+    "development_exclusions": [],
+    "validation_exclusions": []
+  },
+  "carbohydrate_conventions": {
+    "gru_feature_and_short_forecast": "carbs_g, announced grams as interval-start impulses",
+    "stateful_long_replay_elsewhere": "consumed_carbs_g",
+    "conversion": "grams * 0.8 * (1000/180.1559) into Hovorka D1"
+  },
+  "future_inputs": {
+    "known_inputs": "retrospective recorded basal, bolus, carbs_g",
+    "deployment_no_new_events": "recorded basal; origin-row bolus/carbs retained; subsequent bolus/carbs zero",
+    "future_glucose_provided": false
+  },
+  "residual_corrections": "none; saved gated residual diagnostic is disabled and not called",
+  "previous_weighted_loss_results": {
+    "current_checkpoint": "2x high-target fine-tune improved 60-minute MAE by about 0.24 mg/dL and high recall versus its parent, while 120-minute MAE was about 0.09 mg/dL worse in the archived matched benchmark.",
+    "phase_4_loss": "Archived Phase 4 tested smooth low/severe-low weighting, horizon changes and asymmetry. L2 improved deployment 120-minute low recall by about two percentage points versus its control, below the five-point goal, and increased false alerts. A0 was retained."
+  }
+}

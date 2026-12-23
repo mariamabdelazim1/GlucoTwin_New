@@ -1,0 +1,24 @@
+split,patient_id,low_episodes,high_episodes,definition
+development,adolescent#001,21,29,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adolescent#002,251,789,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adolescent#004,261,372,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adolescent#005,114,556,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adolescent#007,271,654,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adolescent#010,44,39,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adult#004,11,445,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adult#005,25,94,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adult#006,51,247,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adult#007,23,59,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adult#008,126,23,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,adult#009,361,209,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,child#002,464,58,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,child#004,1048,4,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,child#005,1366,0,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,child#007,770,3,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+development,child#009,687,307,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+validation,adolescent#003,98,394,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+validation,adolescent#006,7,248,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+validation,adult#003,5,180,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+validation,adult#010,77,400,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+validation,child#003,18,33,contiguous runs across the non-overlapping 24-step evaluated target trajectory
+validation,child#010,453,547,contiguous runs across the non-overlapping 24-step evaluated target trajectory

@@ -1,0 +1,28 @@
+{
+  "result_label": "exploratory_dataset_hash_override",
+  "strict_production_verification": "rejected_as_expected",
+  "strict_error": "Final-model dataset SHA-256 mismatch: expected 95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d, found 21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017: /Users/mariammohamed/Documents/uni/sem8/grad/GlucoTwin_New/services/prediction/model_ready_5min.parquet",
+  "override_scope": "only expected 95b201... to actual 21e9fd... dataset SHA-256 pair",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "loaded_splits": [
+    "development",
+    "validation"
+  ],
+  "testing_rows_loaded": false,
+  "rows": 1144279,
+  "patient_counts": {
+    "development": 17,
+    "validation": 6
+  },
+  "partial_source_intervals": 1,
+  "feature_order": [
+    "cgm_mg_dl",
+    "basal_rate_u_per_hour",
+    "bolus_u",
+    "carbs_g"
+  ],
+  "timestamp_spacing_minutes": 5,
+  "split_map_matches_checkpoint": true
+}

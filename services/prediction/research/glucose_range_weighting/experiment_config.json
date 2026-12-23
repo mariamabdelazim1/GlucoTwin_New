@@ -1,0 +1,59 @@
+{
+  "protocol_version": 1,
+  "frozen_before_candidate_results": true,
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "checkpoint_expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "authorized_exploratory_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "selection_split": "validation",
+  "training_split": "development",
+  "testing_split_loaded": false,
+  "history_steps": 288,
+  "boundary_rows": 1,
+  "horizon_steps": 24,
+  "window_stride_steps": 24,
+  "batch_size": 2048,
+  "max_epochs": 15,
+  "min_epochs": 5,
+  "early_stopping_patience": 5,
+  "early_stopping_min_delta_mg_dl": 0.01,
+  "learning_rate": 0.00025,
+  "optimizer": "AdamW",
+  "weight_decay": 0.00001,
+  "gradient_clip_norm": 2.0,
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "factor": 0.5,
+    "patience": 3,
+    "minimum_learning_rate": 0.00001
+  },
+  "threads": 1,
+  "device": "cpu",
+  "compile_rk4": true,
+  "substeps": 5,
+  "weight_kg": 70.0,
+  "initial_seed": 42,
+  "robustness_seeds": [123, 2026],
+  "robustness_weighted_candidates": 2,
+  "existing_base_range_weights": {
+    "low": 1.0,
+    "normal": 1.0,
+    "high": 2.0
+  },
+  "horizon_weights": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+  "experiments": {
+    "A1": {"low": 1.0, "normal": 1.0, "high": 1.0},
+    "W1": {"low": 1.25, "normal": 1.0, "high": 1.5},
+    "W2": {"low": 1.5, "normal": 1.0, "high": 2.0},
+    "W3": {"low": 2.0, "normal": 1.0, "high": 3.0},
+    "W4": {"low": 1.5, "normal": 1.0, "high": 3.0},
+    "W5": {"low": 1.0, "normal": 1.0, "high": 2.0},
+    "W6": {"low": 2.0, "normal": 1.0, "high": 1.0},
+    "W7": {"low": 2.0, "normal": 1.0, "high": 4.0}
+  },
+  "primary_ranking_metric": "known-input validation 60-minute balanced MAE",
+  "secondary_metrics": [
+    "known-input validation 60-minute balanced threshold accuracy",
+    "known-input validation 60-minute low recall",
+    "known-input validation 60-minute high recall"
+  ]
+}

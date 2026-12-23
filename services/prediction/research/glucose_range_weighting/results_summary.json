@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "result_label": "exploratory_dataset_hash_override",
+  "elapsed_seconds": 2514.147583961487,
+  "checkpoint_sha256_before": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "checkpoint_sha256_after": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "testing_rows_loaded": false,
+  "top_weighted_seed42": [
+    "W3",
+    "W2"
+  ],
+  "accepted_candidates": [
+    "W1"
+  ],
+  "production_files_modified": false
+}

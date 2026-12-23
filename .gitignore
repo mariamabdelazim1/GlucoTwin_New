@@ -44,3 +44,13 @@ venv/
 *.parquet
 services/prediction/results/
 services/prediction/logs/
+
+# Narrow exception for the glucose-range-weighting research source and reports.
+!services/prediction/research/
+services/prediction/research/*
+!services/prediction/research/glucose_range_weighting/
+!services/prediction/research/glucose_range_weighting/**
+services/prediction/research/glucose_range_weighting/outputs/checkpoints/
+services/prediction/research/glucose_range_weighting/outputs/predictions/
+services/prediction/research/glucose_range_weighting/outputs/*.npz
+services/prediction/research/glucose_range_weighting/outputs/*.pt

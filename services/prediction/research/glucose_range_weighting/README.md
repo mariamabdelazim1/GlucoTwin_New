@@ -1,0 +1,20 @@
+# Glucose-range weighted loss experiment
+
+This isolated package evaluates whether additional target-range weighting improves the frozen GRU–Hovorka model. It does not modify production inference, the bolus optimizer, the basal optimizer, or `baseline/model.pt`.
+
+Results are exploratory because the only available model-ready parquet has SHA-256 `21e9fd…4017`, while the checkpoint records `95b201…3d1d`. The research loader permits only this exact mismatch pair after the production verifier rejects it and after schema, split, timestamp, feature, unit, and temporal checks pass.
+
+Run from the repository root with the Anaconda scientific environment:
+
+```bash
+python services/prediction/research/glucose_range_weighting/run_experiment.py --all
+python -m pytest services/prediction/research/glucose_range_weighting/tests -q
+```
+
+Use `--baseline-only` to rerun A0 and write its report before training. The runner uses PyTorch, NumPy, pandas, PyArrow, matplotlib, scikit-learn, joblib, threadpoolctl and tabulate. Tests also require pytest. The archived Phase 4 benchmark timed ten simulator repetitions at 2.29 seconds on CPU and 5.03 seconds on MPS at batch size 256. This run used CPU with one thread and compiled RK4.
+
+Resume is enabled by default. Large checkpoints and raw prediction arrays stay under ignored `outputs/checkpoints/` and `outputs/predictions/`. Aggregate JSON/CSV, reports, and plots are committed.
+
+The frozen configuration is in `experiment_config.json`; selection rules and reconstruction assumptions are in `model_selection_protocol.md`.
+
+The starting checkout was `hosting_backend` at `447d90ea1ade3641ca91e9b21ee98d5e44d51e02`. Local `mariam` started at `ac43ec0a503897428125bd1ff6ec5afacc527c69` after fetching remote `mariam` at `bb17fa6e20bc17bcfbf9de6783a70879cb2986b8`. Pulling `mariam` required no update. Integrating `origin/main` fast-forwarded the branch 22 commits to `9391d36d728ee70bd91b0e8b67a8d395f9d27d4c`, the research run's base.

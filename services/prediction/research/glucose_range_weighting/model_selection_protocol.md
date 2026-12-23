@@ -1,0 +1,11 @@
+# Frozen model-selection protocol
+
+This protocol was written before candidate results were generated. Validation patients are the only patients used for selection. Testing rows are not loaded.
+
+The primary ranking metric is pooled 60-minute balanced MAE under known future inputs. The implemented tie-breakers are balanced threshold accuracy, high recall, then low recall. The initial ranking had no primary-metric ties. A1 and W1–W7 all start independently from A0. Seed 42 is used for the initial comparison. A1 and the two best weighted candidates are repeated with seeds 123 and 2026. Within each training run, mean MAE across the three ranges pooled over the first 12 forecast steps drives epoch selection, the learning-rate scheduler and early stopping. Candidate ranking uses the 60-minute endpoint alone.
+
+The preserved parent implementation defines the original pointwise forecast loss as equal parts normalized squared error and normalized Huber loss, plus a separate `1e-4` log-parameter prior. The current checkpoint records a 2× high-target fine-tune, but its exact fine-tuning source is unavailable. A1 therefore reconstructs the current objective as the preserved pointwise loss with effective base weights low=1, normal=1, high=2, normalized by the sum of weights. W1–W7 are additional multipliers. The preserved source has no nonuniform prediction-horizon weights, so all 24 horizon weights are fixed at one. The parameter prior is never range weighted.
+
+Acceptance requires every criterion specified in the project brief: improvement in 60-minute balanced MAE versus A0 and A1; improvement in 60-minute high MAE and high threshold accuracy versus A0; low MAE deterioration no greater than 0.5 mg/dL; low accuracy deterioration no greater than one percentage point; normal MAE deterioration no greater than 0.5 mg/dL; overall 60-minute MAE deterioration no greater than 0.25 mg/dL; low recall and high/low false-positive-rate deterioration no greater than one percentage point; 30- and 120-minute overall MAE and trajectory MAE deterioration no greater than 2%; and no numerical or physiological-bound failure.
+
+These are research-selection criteria, not clinical-safety guarantees. Even a passing model remains a research candidate and is not installed in production.

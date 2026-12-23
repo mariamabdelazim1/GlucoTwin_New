@@ -1,0 +1,15 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "python_executable": "/opt/anaconda3/bin/python",
+  "torch": "2.14.1",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "mps_built": true,
+  "mps_available": true,
+  "selected_device": "cpu",
+  "device_reason": "Prior project benchmarks found CPU faster and stable for this scalar-loop RK4 simulator; the frozen checkpoint used CPU compilation and one thread.",
+  "git_branch": "mariam",
+  "git_commit": "9391d36d728ee70bd91b0e8b67a8d395f9d27d4c"
+}

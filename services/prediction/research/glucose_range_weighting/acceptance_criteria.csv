@@ -1,0 +1,8 @@
+experiment,accepted,balanced_mae_vs_a0,balanced_mae_vs_a1,high_mae,high_accuracy,low_mae_guard,low_accuracy_guard,normal_mae_guard,overall_mae_guard,low_recall_guard,low_fpr_guard,high_fpr_guard,mae_30_guard,mae_120_guard,trajectory_guard,numerical_stability
+W1,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+W2,False,True,True,True,True,True,True,True,True,True,True,False,True,True,True,True
+W3,False,True,True,True,True,True,True,False,False,True,True,False,False,False,False,True
+W4,False,True,True,True,True,True,True,False,False,True,True,False,False,False,False,True
+W5,False,True,True,True,True,True,True,True,True,True,True,False,True,True,True,True
+W6,False,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+W7,False,True,True,True,True,True,True,False,False,True,True,False,False,False,False,True
