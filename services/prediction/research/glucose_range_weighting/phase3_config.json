@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "seed_budgets": "match actual A1 optimizer updates by seed",
+  "ranking": "mean pooled known-input 60-minute balanced MAE",
+  "calibration": {
+    "split": "development",
+    "deterministic_evenly_spaced_windows": 2048,
+    "target_fraction_of_a1_forecast_loss_at_a0": 0.20
+  },
+  "experiments": {
+    "T1": {"multiplier": 2.0},
+    "T2": {"step_scale_mg_dl": 10.0},
+    "T3": {"step_scale_mg_dl": 10.0, "noise_floor_mg_dl": 3.0},
+    "T4": {"interval_scales_mg_dl": {"15": 25.0, "30": 35.0, "60": 50.0}}
+  },
+  "evaluation": {
+    "rapid_slope_mg_dl_min": 1.0,
+    "recent_event_minutes": 30,
+    "direction_noise_floor_mg_dl_per_step": 3.0
+  }
+}

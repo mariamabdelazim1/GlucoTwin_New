@@ -196,7 +196,7 @@ def save_checkpoint(payload: dict, destination: Path) -> None:
 
 def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle, *,
               resume: bool = True, checkpoint_dir: Path = CHECKPOINTS, batch_sampler=None,
-              fixed_epochs: int | None = None):
+              fixed_epochs: int | None = None, objective=None):
     run_id = f"{name}_seed{seed}"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     complete_path = checkpoint_dir / f"{run_id}_best.pt"
@@ -207,10 +207,12 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     patience = config["early_stopping_patience"]
     if fixed_epochs is not None and not 1 <= fixed_epochs <= max_epochs:
         raise ValueError("Fixed budget must fit the Phase 1 epoch limit")
-    protocol = (
-        {"config_sha256": sha256(CONFIG_PATH), "fixed_epochs": fixed_epochs, "batch_sampler": batch_sampler.signature}
-        if batch_sampler is not None else None
-    )
+    protocol = None
+    if batch_sampler is not None or fixed_epochs is not None or objective is not None:
+        protocol = {"config_sha256": sha256(CONFIG_PATH), "fixed_epochs": fixed_epochs,
+                    "batch_sampler": batch_sampler.signature if batch_sampler is not None else None}
+        if objective is not None:
+            protocol["objective"] = objective.signature
 
     def load_checkpoint(path):
         payload = torch.load(path, map_location="cpu", weights_only=True)
@@ -253,7 +255,10 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
         for history_tensor, future, target in loader:
             optimizer.zero_grad(set_to_none=True)
             theta = model(history_tensor); prediction = optimize.simulate(history_tensor, future, theta, 70.0, 5)
-            loss, forecast_loss, prior = research_loss(prediction, target, theta, multipliers)
+            if objective is None:
+                loss, forecast_loss, prior = research_loss(prediction, target, theta, multipliers)
+            else:
+                loss, forecast_loss, prior = objective(prediction, target, theta, history_tensor[:, -1, 0])
             if not torch.isfinite(loss):
                 numerical_failures += 1; raise RuntimeError(f"Nonfinite loss in {run_id}")
             loss.backward(); norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
@@ -301,10 +306,13 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     return model, history, summary
 
 
-def evaluate_model(name: str, seed: int, model, validation: WindowBundle, *, prediction_dir: Path | None = PREDICTIONS):
+def evaluate_model(name: str, seed: int, model, validation: WindowBundle, *,
+                   prediction_dir: Path | None = PREDICTIONS, observe=None):
     metric_rows = []; detection_rows = []; patient_rows = []; patient_detection_rows = []
     for scenario in ("known_inputs", "deployment_no_new_events"):
         prediction, target, parameters = predict_dataset(model, validation.dataset, scenario=scenario)
+        if observe is not None:
+            observe(scenario, prediction, target)
         if prediction_dir is not None:
             np.savez_compressed(prediction_dir / f"{name}_seed{seed}_{scenario}.npz", prediction=prediction, target=target, parameters=parameters)
         for scope, horizon, pred_values, target_values in [

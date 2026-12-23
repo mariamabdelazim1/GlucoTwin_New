@@ -1,0 +1,23 @@
+{
+  "phase3_config_sha256": "f570b075b847b78efc9d0c9770ed62290305de5590fd507246a27829d333cd0f",
+  "phase1_base_commit": "9e2cb645c12ff343008007e6ca6b6b1e97faa49c",
+  "config_sha256": "fe546445e4b4b88987efd2589a55fc3876c79c3be28722f771725783d068a969",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "testing_rows_loaded": false,
+  "development_calibration_windows": 2048,
+  "a1_forecast_loss_at_a0": 0.08208563178777695,
+  "transition_target_fraction": 0.0714925155043602,
+  "unscaled_auxiliary_losses_at_a0": {
+    "T2": 0.07603354007005692,
+    "T3": 0.003219115547835827,
+    "T4": 0.07611721754074097
+  },
+  "coefficients": {
+    "T2": 0.21591953159656557,
+    "T3": 5.099887255862073,
+    "T4": 0.21568216611134386
+  }
+}

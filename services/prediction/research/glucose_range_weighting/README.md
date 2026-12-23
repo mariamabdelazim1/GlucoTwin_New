@@ -28,4 +28,17 @@ python services/prediction/research/glucose_range_weighting/run_phase2.py --repo
 
 Phase 2 reuses the committed A0, A1 and seed-42 W1 evaluations. Each seed can run independently and resume from its last completed epoch. The local Phase 2 checkpoint and evaluation caches live under ignored `outputs/phase2/`. See [the Phase 2 protocol](phase2_protocol.md) for update matching and [the report](PHASE_2_REPORT.md) for the results.
 
+## Phase 3
+
+```bash
+python services/prediction/research/glucose_range_weighting/run_phase3.py --calibrate
+python services/prediction/research/glucose_range_weighting/run_phase3.py --train-seed 42
+python services/prediction/research/glucose_range_weighting/run_phase3.py --train-seed 123
+python services/prediction/research/glucose_range_weighting/run_phase3.py --train-seed 2026
+python services/prediction/research/glucose_range_weighting/run_phase3.py --evaluate-references
+python services/prediction/research/glucose_range_weighting/run_phase3.py --report
+```
+
+Training resumes from ignored `outputs/phase3/` checkpoints. Reference diagnostics use archived Phase 1 trajectories when available and replay the saved Phase 1/2 checkpoints otherwise. The resulting historical MAE is checked against the committed evaluations. See the [protocol](phase3_protocol.md) and [report](PHASE_3_REPORT.md).
+
 The starting checkout was `hosting_backend` at `447d90ea1ade3641ca91e9b21ee98d5e44d51e02`. Local `mariam` started at `ac43ec0a503897428125bd1ff6ec5afacc527c69` after fetching remote `mariam` at `bb17fa6e20bc17bcfbf9de6783a70879cb2986b8`. Pulling `mariam` required no update. Integrating `origin/main` fast-forwarded the branch 22 commits to `9391d36d728ee70bd91b0e8b67a8d395f9d27d4c`, the research run's base.

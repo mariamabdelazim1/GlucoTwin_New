@@ -87,8 +87,8 @@ def draw_rows(experiment, seed, counts, epochs, reference_counts, percentages):
     return rows
 
 
-def endpoint_results(metrics, detection, runs):
-    expected_runs = {("A0", 42), *((name, seed) for name in EXPERIMENTS[1:] for seed in SEEDS)}
+def endpoint_results(metrics, detection, runs, *, experiments=EXPERIMENTS, candidates=tuple(REFERENCES)):
+    expected_runs = {("A0", 42), *((name, seed) for name in experiments if name != "A0" for seed in SEEDS)}
     if set(zip(runs.experiment, runs.seed)) != expected_runs or len(runs) != len(expected_runs):
         raise AssertionError("Missing or duplicated experiment runs")
     compares, acceptances = [], []
@@ -98,13 +98,13 @@ def endpoint_results(metrics, detection, runs):
         seed_detection = with_frozen_baseline(detection, seed)
         for scenario in SCENARIOS:
             comparison = build_comparison(seed_metric, seed_detection, seed=seed, scenario=scenario)
-            if len(comparison) != len(EXPERIMENTS) * 3 or comparison.duplicated(["experiment", "horizon_min"]).any():
+            if len(comparison) != len(experiments) * 3 or comparison.duplicated(["experiment", "horizon_min"]).any():
                 raise AssertionError(f"Incomplete {scenario} validation metrics for seed {seed}")
             for _, group in comparison.groupby("horizon_min"):
                 if (group[["n", "low_n", "normal_n", "high_n"]].nunique() != 1).any():
                     raise AssertionError("Validation distributions differ between experiments")
             checks = acceptance_table(comparison, seed_metric, runs[runs.seed.eq(seed)],
-                                      candidates=list(REFERENCES), seed=seed, scenario=scenario)
+                                      candidates=list(candidates), seed=seed, scenario=scenario)
             acceptances.append(checks.assign(seed=seed, scenario=scenario))
             compares.append(comparison if seed == 42 else comparison[comparison.experiment.ne("A0")])
     return pd.concat(compares, ignore_index=True), pd.concat(acceptances, ignore_index=True)
@@ -125,12 +125,21 @@ def aggregate_across_seeds(frame, group_by, measures):
 
 
 def paired_comparison(endpoints):
-    match = ["seed", "scenario", "horizon_min"]
+    return paired_changes(endpoints, REFERENCES.items(), ENDPOINT_MEASURES, ["scenario", "horizon_min"])
+
+
+def paired_changes(frame, comparisons, measures, keys):
+    match = ["seed", *keys]
     parts = []
-    for name, reference in REFERENCES.items():
-        base = endpoints[endpoints.experiment.eq(reference)].set_index(match)
-        candidate = endpoints[endpoints.experiment.eq(name)].set_index(match)
-        deltas = candidate[list(ENDPOINT_MEASURES)] - base[list(ENDPOINT_MEASURES)]
+    for name, reference in comparisons:
+        base = frame[frame.experiment.eq(reference)]
+        if reference == "A0":
+            base = pd.concat([base.assign(seed=seed) for seed in SEEDS], ignore_index=True)
+        base = base.set_index(match)
+        candidate = frame[frame.experiment.eq(name)].set_index(match)
+        if base.index.has_duplicates or candidate.index.has_duplicates or set(base.index) != set(candidate.index):
+            raise ValueError(f"Unmatched paired rows for {name} and {reference}")
+        deltas = candidate[list(measures)] - base[list(measures)]
         parts.append(deltas.reset_index().assign(experiment=name, reference=reference))
     return pd.concat(parts, ignore_index=True)
 

@@ -1,6 +1,7 @@
 outputs/checkpoints/
 outputs/predictions/
 outputs/phase2/
+outputs/phase3/
 *.npz
 *.pt
 *.parquet
