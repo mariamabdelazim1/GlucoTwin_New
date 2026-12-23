@@ -194,38 +194,61 @@ def save_checkpoint(payload: dict, destination: Path) -> None:
     temporary.replace(destination)
 
 
-def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle, *, resume: bool = True):
+def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle, *,
+              resume: bool = True, checkpoint_dir: Path = CHECKPOINTS, batch_sampler=None,
+              fixed_epochs: int | None = None):
     run_id = f"{name}_seed{seed}"
-    complete_path = CHECKPOINTS / f"{run_id}_best.pt"
-    last_path = CHECKPOINTS / f"{run_id}_last.pt"
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    complete_path = checkpoint_dir / f"{run_id}_best.pt"
+    last_path = checkpoint_dir / f"{run_id}_last.pt"
+    config = read_json(CONFIG_PATH)
+    max_epochs = config["max_epochs"]
+    min_epochs = config["min_epochs"]
+    patience = config["early_stopping_patience"]
+    if fixed_epochs is not None and not 1 <= fixed_epochs <= max_epochs:
+        raise ValueError("Fixed budget must fit the Phase 1 epoch limit")
+    protocol = (
+        {"config_sha256": sha256(CONFIG_PATH), "fixed_epochs": fixed_epochs, "batch_sampler": batch_sampler.signature}
+        if batch_sampler is not None else None
+    )
+
+    def load_checkpoint(path):
+        payload = torch.load(path, map_location="cpu", weights_only=True)
+        if (payload["source_checkpoint_sha256"] != EXPECTED_CHECKPOINT_SHA
+                or payload["multipliers"] != multipliers or payload.get("training_protocol") != protocol):
+            raise ValueError(f"Resume identity mismatch for {run_id}")
+        return payload
+
     if not resume and (complete_path.exists() or last_path.exists()):
         raise FileExistsError(f"{run_id} already has checkpoints. Resume the run or archive the existing research checkpoints.")
     if complete_path.exists() and resume:
-        payload = torch.load(complete_path, map_location="cpu", weights_only=False)
-        if payload["source_checkpoint_sha256"] != EXPECTED_CHECKPOINT_SHA or payload["multipliers"] != multipliers:
-            raise ValueError(f"Resume identity mismatch for {run_id}")
+        payload = load_checkpoint(complete_path)
         model = build_model(data.final); model.load_state_dict(payload["state_dict"])
         return model, payload["history"], payload["summary"]
 
-    seed_all(seed); torch.set_num_threads(int(read_json(CONFIG_PATH)["threads"]))
+    seed_all(seed); torch.set_num_threads(config["threads"])
     model = build_model(data.final)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.00025, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="min", factor=0.5, patience=3, min_lr=1e-5)
     generator = torch.Generator().manual_seed(seed)
-    loader = DataLoader(development.dataset, batch_size=2048, shuffle=True, generator=generator)
+    if batch_sampler is None:
+        loader = DataLoader(development.dataset, batch_size=config["batch_size"], shuffle=True, generator=generator)
+    else:
+        loader = DataLoader(development.dataset, batch_sampler=batch_sampler, generator=generator)
     history = []; best_score = float("inf"); best_epoch = 0; best_state = copy.deepcopy(model.state_dict()); stale = 0; first_epoch = 1
     if last_path.exists() and resume:
-        payload = torch.load(last_path, map_location="cpu", weights_only=False)
-        if payload["source_checkpoint_sha256"] != EXPECTED_CHECKPOINT_SHA or payload["multipliers"] != multipliers:
-            raise ValueError(f"Resume identity mismatch for {run_id}")
+        payload = load_checkpoint(last_path)
         model.load_state_dict(payload["state_dict"]); optimizer.load_state_dict(payload["optimizer"])
         scheduler.load_state_dict(payload["scheduler"]); generator.set_state(payload["shuffle_rng"])
         torch.set_rng_state(payload["torch_rng"]); history = payload["history"]
         best_score = payload["best_score"]; best_epoch = payload["best_epoch"]
         best_state = payload["best_state"]; stale = payload["stale"]; first_epoch = payload["epoch"] + 1
     started = time.time(); numerical_failures = 0; last_epoch = first_epoch - 1
-    epoch_budget = range(first_epoch, 16) if last_epoch < 5 or stale < 5 else ()
+    can_continue = fixed_epochs is not None or last_epoch < min_epochs or stale < patience
+    epoch_budget = range(first_epoch, (fixed_epochs or max_epochs) + 1) if can_continue else ()
     for epoch in epoch_budget:
+        if batch_sampler is not None:
+            batch_sampler.set_epoch(epoch)
         model.train(); total_sum = forecast_sum = prior_sum = 0.0; count = 0; norms = []
         for history_tensor, future, target in loader:
             optimizer.zero_grad(set_to_none=True)
@@ -239,7 +262,7 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
             optimizer.step(); n = len(history_tensor); count += n
             total_sum += n * loss.item(); forecast_sum += n * forecast_loss.item(); prior_sum += n * prior.item(); norms.append(float(norm))
         score = validation_selection_score(model, validation); scheduler.step(score); last_epoch = epoch
-        if score < best_score - 0.01:
+        if score < best_score - config["early_stopping_min_delta_mg_dl"]:
             best_score = score; best_epoch = epoch; best_state = copy.deepcopy(model.state_dict()); stale = 0
         else:
             stale += 1
@@ -256,10 +279,10 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
             "shuffle_rng": generator.get_state(), "torch_rng": torch.get_rng_state(), "history": history,
             "best_score": best_score, "best_epoch": best_epoch, "best_state": best_state,
             "stale": stale, "epoch": epoch, "multipliers": multipliers,
-            "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA,
+            "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA, "training_protocol": protocol,
         }, last_path)
         print(f"{run_id} epoch {epoch:02d}: loss={total_sum/count:.6f} selection={score:.3f} best={best_score:.3f}", flush=True)
-        if epoch >= 5 and stale >= 5:
+        if fixed_epochs is None and epoch >= min_epochs and stale >= patience:
             break
     model.load_state_dict(best_state)
     summary = {
@@ -269,17 +292,21 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
         "best_epoch": best_epoch, "best_first_hour_balanced_mae": best_score,
         "runtime_seconds": time.time() - started, "numerical_failures": numerical_failures,
         "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA,
+        "optimizer_updates": last_epoch * len(loader),
+        "selected_checkpoint_updates": best_epoch * len(loader),
     }
     save_checkpoint({"state_dict": best_state, "history": history, "summary": summary,
-                     "multipliers": multipliers, "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA}, complete_path)
+                     "multipliers": multipliers, "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA,
+                     "training_protocol": protocol}, complete_path)
     return model, history, summary
 
 
-def evaluate_model(name: str, seed: int, model, validation: WindowBundle):
+def evaluate_model(name: str, seed: int, model, validation: WindowBundle, *, prediction_dir: Path | None = PREDICTIONS):
     metric_rows = []; detection_rows = []; patient_rows = []; patient_detection_rows = []
     for scenario in ("known_inputs", "deployment_no_new_events"):
         prediction, target, parameters = predict_dataset(model, validation.dataset, scenario=scenario)
-        np.savez_compressed(PREDICTIONS / f"{name}_seed{seed}_{scenario}.npz", prediction=prediction, target=target, parameters=parameters)
+        if prediction_dir is not None:
+            np.savez_compressed(prediction_dir / f"{name}_seed{seed}_{scenario}.npz", prediction=prediction, target=target, parameters=parameters)
         for scope, horizon, pred_values, target_values in [
             *[("endpoint", m, *endpoint_arrays(prediction, target, m)) for m in HORIZON_INDEX],
             ("trajectory", 120, prediction.reshape(-1), target.reshape(-1)),
@@ -346,10 +373,16 @@ def write_comparisons(metrics: pd.DataFrame, detection: pd.DataFrame) -> pd.Data
     return known
 
 
-def acceptance_table(comparison: pd.DataFrame, metrics: pd.DataFrame, summaries: pd.DataFrame) -> pd.DataFrame:
-    by = comparison.set_index(["experiment", "horizon_min"]); trajectory = metrics[(metrics.seed == 42) & (metrics.scenario == "known_inputs") & (metrics.aggregation == "pooled") & (metrics.scope == "trajectory")].set_index("experiment")
+def acceptance_table(comparison: pd.DataFrame, metrics: pd.DataFrame, summaries: pd.DataFrame, *,
+                     candidates: list[str] | None = None, seed: int = 42,
+                     scenario: str = "known_inputs") -> pd.DataFrame:
+    by = comparison.set_index(["experiment", "horizon_min"])
+    trajectory = metrics[
+        (metrics.seed == seed) & (metrics.scenario == scenario)
+        & (metrics.aggregation == "pooled") & (metrics.scope == "trajectory")
+    ].set_index("experiment")
     a0 = by.loc[("A0", 60)]; a1 = by.loc[("A1", 60)]; rows = []
-    for name in [f"W{i}" for i in range(1, 8)]:
+    for name in candidates if candidates is not None else [f"W{i}" for i in range(1, 8)]:
         row = by.loc[(name, 60)]
         checks = {
             "balanced_mae_vs_a0": row.balanced_mae < a0.balanced_mae,
