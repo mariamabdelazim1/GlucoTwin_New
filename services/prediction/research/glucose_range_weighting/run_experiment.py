@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, TensorDataset
 
 from common import (
     AUTHORIZED_DATASET_SHA, BASELINE, BASE_RANGE_WEIGHTS, CHECKPOINTS, CONFIG_PATH,
@@ -196,7 +196,7 @@ def save_checkpoint(payload: dict, destination: Path) -> None:
 
 def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle, *,
               resume: bool = True, checkpoint_dir: Path = CHECKPOINTS, batch_sampler=None,
-              fixed_epochs: int | None = None, objective=None):
+              fixed_epochs: int | None = None, objective=None, mining=None):
     run_id = f"{name}_seed{seed}"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     complete_path = checkpoint_dir / f"{run_id}_best.pt"
@@ -208,11 +208,15 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     if fixed_epochs is not None and not 1 <= fixed_epochs <= max_epochs:
         raise ValueError("Fixed budget must fit the Phase 1 epoch limit")
     protocol = None
-    if batch_sampler is not None or fixed_epochs is not None or objective is not None:
+    if mining is not None and (batch_sampler is not None or objective is not None):
+        raise ValueError("The mining objective uses the original natural training loader")
+    if batch_sampler is not None or fixed_epochs is not None or objective is not None or mining is not None:
         protocol = {"config_sha256": sha256(CONFIG_PATH), "fixed_epochs": fixed_epochs,
                     "batch_sampler": batch_sampler.signature if batch_sampler is not None else None}
         if objective is not None:
             protocol["objective"] = objective.signature
+        if mining is not None:
+            protocol["mining"] = mining.signature
 
     def load_checkpoint(path):
         payload = torch.load(path, map_location="cpu", weights_only=True)
@@ -226,6 +230,8 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     if complete_path.exists() and resume:
         payload = load_checkpoint(complete_path)
         model = build_model(data.final); model.load_state_dict(payload["state_dict"])
+        if mining is not None:
+            mining.load_state_dict(payload["mining_state"])
         return model, payload["history"], payload["summary"]
 
     seed_all(seed); torch.set_num_threads(config["threads"])
@@ -233,8 +239,11 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.00025, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="min", factor=0.5, patience=3, min_lr=1e-5)
     generator = torch.Generator().manual_seed(seed)
+    training_dataset = development.dataset
+    if mining is not None:
+        training_dataset = TensorDataset(*development.dataset.tensors, torch.arange(len(development.dataset)))
     if batch_sampler is None:
-        loader = DataLoader(development.dataset, batch_size=config["batch_size"], shuffle=True, generator=generator)
+        loader = DataLoader(training_dataset, batch_size=config["batch_size"], shuffle=True, generator=generator)
     else:
         loader = DataLoader(development.dataset, batch_sampler=batch_sampler, generator=generator)
     history = []; best_score = float("inf"); best_epoch = 0; best_state = copy.deepcopy(model.state_dict()); stale = 0; first_epoch = 1
@@ -245,17 +254,24 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
         torch.set_rng_state(payload["torch_rng"]); history = payload["history"]
         best_score = payload["best_score"]; best_epoch = payload["best_epoch"]
         best_state = payload["best_state"]; stale = payload["stale"]; first_epoch = payload["epoch"] + 1
+        if mining is not None:
+            mining.load_state_dict(payload["mining_state"])
     started = time.time(); numerical_failures = 0; last_epoch = first_epoch - 1
     can_continue = fixed_epochs is not None or last_epoch < min_epochs or stale < patience
     epoch_budget = range(first_epoch, (fixed_epochs or max_epochs) + 1) if can_continue else ()
     for epoch in epoch_budget:
         if batch_sampler is not None:
             batch_sampler.set_epoch(epoch)
+        if mining is not None:
+            mining.start_epoch(model, epoch)
         model.train(); total_sum = forecast_sum = prior_sum = 0.0; count = 0; norms = []
-        for history_tensor, future, target in loader:
+        for batch in loader:
+            history_tensor, future, target = batch[:3]
             optimizer.zero_grad(set_to_none=True)
             theta = model(history_tensor); prediction = optimize.simulate(history_tensor, future, theta, 70.0, 5)
-            if objective is None:
+            if mining is not None:
+                loss, forecast_loss, prior = mining(prediction, target, theta, history_tensor[:, -1, 0], batch[3])
+            elif objective is None:
                 loss, forecast_loss, prior = research_loss(prediction, target, theta, multipliers)
             else:
                 loss, forecast_loss, prior = objective(prediction, target, theta, history_tensor[:, -1, 0])
@@ -278,6 +294,10 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
             "best_validation_score": best_score, "learning_rate": optimizer.param_groups[0]["lr"],
             "gradient_norm_mean": float(np.mean(norms)), "elapsed_seconds": time.time() - started,
         }
+        mining_snapshot = {}
+        if mining is not None:
+            row["mining_audit"] = mining.finish_epoch()
+            mining_snapshot["mining_state"] = mining.state_dict()
         history.append(row)
         save_checkpoint({
             "state_dict": model.state_dict(), "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
@@ -285,6 +305,7 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
             "best_score": best_score, "best_epoch": best_epoch, "best_state": best_state,
             "stale": stale, "epoch": epoch, "multipliers": multipliers,
             "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA, "training_protocol": protocol,
+            **mining_snapshot,
         }, last_path)
         print(f"{run_id} epoch {epoch:02d}: loss={total_sum/count:.6f} selection={score:.3f} best={best_score:.3f}", flush=True)
         if fixed_epochs is None and epoch >= min_epochs and stale >= patience:
@@ -302,7 +323,8 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     }
     save_checkpoint({"state_dict": best_state, "history": history, "summary": summary,
                      "multipliers": multipliers, "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA,
-                     "training_protocol": protocol}, complete_path)
+                     "training_protocol": protocol,
+                     **({"mining_state": mining.state_dict()} if mining is not None else {})}, complete_path)
     return model, history, summary
 
 

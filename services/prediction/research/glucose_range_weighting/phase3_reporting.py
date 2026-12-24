@@ -121,14 +121,14 @@ def load_results(original, provenance):
             pd.DataFrame(runs), pd.DataFrame(diagnostics), saved_references["counts"])
 
 
-def cohort_summary(diagnostics):
+def cohort_summary(diagnostics, *, comparisons=REFERENCES):
     keys = ["scenario", "horizon_min", "cohort"]
     if diagnostics.duplicated(["experiment", "seed", *keys]).any():
         raise AssertionError("Duplicate diagnostic cohort")
     counts = diagnostics.groupby(keys)[["n", "direction_n"]]
     if not counts.nunique().eq(1).all().all():
         raise AssertionError("Diagnostic cohorts differ between evaluations")
-    paired = paired_changes(diagnostics, REFERENCES, DIAGNOSTIC_MEASURES, keys)
+    paired = paired_changes(diagnostics, comparisons, DIAGNOSTIC_MEASURES, keys)
     means = aggregate_across_seeds(diagnostics, [*KEYS, "cohort"], DIAGNOSTIC_MEASURES)
     means = means.merge(counts.first().reset_index(), on=keys, validate="many_to_one")
     return means, paired, aggregate_across_seeds(paired, [*KEYS, "cohort", "reference"], DIAGNOSTIC_MEASURES)
