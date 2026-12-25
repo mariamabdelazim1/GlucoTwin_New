@@ -24,7 +24,7 @@ def frame():
 
 def test_insulin_response_excludes_later_meals_and_large_prior_dose_residual():
     data = frame()
-    data.loc[[350, 500, 600, 800], "bolus_u"] = [2., 10., 1., 4.]
+    data.loc[[350, 500, 590, 800], "bolus_u"] = [2., 10., 1., 4.]
     data.loc[[350, 810], "carbs_g"] = 30.
     settings = {"minimum_bolus_u": 1., "prior_meal_minutes": 120, "prior_bolus_minutes": 180,
                 "residual_time_constant_minutes": 90, "max_residual_fraction": .35}

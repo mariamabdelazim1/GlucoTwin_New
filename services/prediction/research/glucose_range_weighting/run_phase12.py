@@ -20,7 +20,7 @@ import run_phase11 as phase11
 from carb_calibration import PATIENT_KEY, meal_episodes
 from common import (
     AUTHORIZED_DATASET_SHA, DATASET, EXPECTED_DATASET_SHA, HORIZON_INDEX, INDEPENDENT_SPLIT, PREDICTIONS, REPO, ROOT,
-    ResearchData, build_windows, load_research_data, optimize, read_json, sha256, write_json,
+    ResearchData, build_windows, load_research_data, optimize, read_json, sha256, verify_research_assets, write_json,
 )
 from insulin_calibration import TI, correct_insulin_time, insulin_episodes, insulin_profiles, insulin_strength
 from phase6_reporting import curve_metric_rows, metric_row
