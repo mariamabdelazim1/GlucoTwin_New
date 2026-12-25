@@ -1,0 +1,158 @@
+{
+  "protocol_sha256": "5fa98d1123bb7e0e82b396cfc1df4d67a4c83ec761460b24cc909795f68e6cef",
+  "started_utc": "2026-12-25T22:54:23.595563+00:00",
+  "validation": {
+    "patients": [
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#006",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#003",
+        "windows": 146,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      }
+    ],
+    "window_count": 10881,
+    "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+    "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+    "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+    "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+    "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+    "eligible_meals": 3226,
+    "scored_meals_by_seed": {
+      "42": 2747,
+      "123": 2760,
+      "2026": 2718
+    },
+    "rk4_parity_max_mg_dl": {
+      "A0_42_known_inputs": 0.00019746112789675863,
+      "A0_42_deployment_no_new_events": 0.00019746112789675863,
+      "R3_42_known_inputs": 0.00022941621543282054,
+      "G0_42_known_inputs": 0.00018727083727299032,
+      "G2_42_known_inputs": 0.0001912698442652072,
+      "R3_42_deployment_no_new_events": 0.00022941621543282054,
+      "G0_42_deployment_no_new_events": 0.00018727083727299032,
+      "G2_42_deployment_no_new_events": 0.0001912698442652072,
+      "R3_123_known_inputs": 0.00018257548936162493,
+      "G0_123_known_inputs": 0.00018229278714443353,
+      "G2_123_known_inputs": 0.00017064600453409184,
+      "R3_123_deployment_no_new_events": 0.00018257548936162493,
+      "G0_123_deployment_no_new_events": 0.00018017306355488927,
+      "G2_123_deployment_no_new_events": 0.00017064600453409184,
+      "R3_2026_known_inputs": 0.00019517748515340827,
+      "G0_2026_known_inputs": 0.000200818581717499,
+      "G2_2026_known_inputs": 0.0002057500185230765,
+      "R3_2026_deployment_no_new_events": 0.00018706364957665755,
+      "G0_2026_deployment_no_new_events": 0.000200818581717499,
+      "G2_2026_deployment_no_new_events": 0.0002057500185230765
+    }
+  },
+  "independent": {
+    "window_count": 3983,
+    "origins_sha256": "d2964d8e468d9452c0348a5e8216545df02460f8b66580513464a9be0ab73d21",
+    "history_sha256": "211163c88ab4478f9d9d83fce270cd8dc10c5da509fe01b45d51684fcdcff821",
+    "known_inputs_sha256": "8e89b65d0776a8dfede3604258450b83bb439f2b5c15d35d6bdc70b3330b8a29",
+    "targets_sha256": "244ed5770809485cc64e3aa2cf96d1d6746f135d727dafb741286d5cd0e66435",
+    "eligible_meals": 608,
+    "scored_meals_by_seed": {
+      "42": 476,
+      "123": 478,
+      "2026": 472
+    },
+    "rk4_parity_max_mg_dl": {
+      "A0_42_known_inputs": 0.00025261955374844547,
+      "A0_42_deployment_no_new_events": 0.0003007876322840275,
+      "R3_42_known_inputs": 0.00021456187934631998,
+      "G0_42_known_inputs": 0.00020066193800971632,
+      "G2_42_known_inputs": 0.00021456187934631998,
+      "R3_42_deployment_no_new_events": 0.00021456187934631998,
+      "G0_42_deployment_no_new_events": 0.00020066193800971632,
+      "G2_42_deployment_no_new_events": 0.00021456187934631998,
+      "R3_123_known_inputs": 0.0002559137782327525,
+      "G0_123_known_inputs": 0.0002559137782327525,
+      "G2_123_known_inputs": 0.0002559137782327525,
+      "R3_123_deployment_no_new_events": 0.0001992038289699849,
+      "G0_123_deployment_no_new_events": 0.0001992038289699849,
+      "G2_123_deployment_no_new_events": 0.0001992038289699849,
+      "R3_2026_known_inputs": 0.00017463002973272523,
+      "G0_2026_known_inputs": 0.00018050006667635898,
+      "G2_2026_known_inputs": 0.00017463002973272523,
+      "R3_2026_deployment_no_new_events": 0.00017463002973272523,
+      "G0_2026_deployment_no_new_events": 0.00017463002973272523,
+      "G2_2026_deployment_no_new_events": 0.00017463002973272523
+    }
+  },
+  "frozen_g2": {
+    "variant": "G2",
+    "rule_id": "G2_14d_scale0.25_cap0.5",
+    "days": 14,
+    "minimum_responses": 4,
+    "gain_scale": 0.25,
+    "strength_cap": 0.5,
+    "confidence_prior_responses": 8
+  },
+  "frozen_g0": {
+    "days": 14,
+    "strength": 0.25
+  },
+  "original_production_verifier": "Final-model dataset SHA-256 mismatch: expected 95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d, found 21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017: services/prediction/model_ready_5min.parquet",
+  "canonical_data_mismatch": {
+    "result_label": "exploratory_dataset_hash_override",
+    "strict_production_verification": "rejected_as_expected",
+    "strict_error": "Final-model dataset SHA-256 mismatch: expected 95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d, found 21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017: services/prediction/model_ready_5min.parquet",
+    "override_scope": "only expected 95b201... to actual 21e9fd... dataset SHA-256 pair",
+    "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+    "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "loaded_splits": [
+      "development",
+      "validation"
+    ],
+    "testing_rows_loaded": false,
+    "rows": 1144279,
+    "patient_counts": {
+      "development": 17,
+      "validation": 6
+    },
+    "partial_source_intervals": 1,
+    "feature_order": [
+      "cgm_mg_dl",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "carbs_g"
+    ],
+    "timestamp_spacing_minutes": 5,
+    "split_map_matches_checkpoint": true
+  },
+  "reserved_testing_rows_loaded": false,
+  "external_archive_sha256": "07b7cbd25967b61c283aedeffbf7585612464a5d0e76aad5e4030f5a55892224",
+  "pre_outcome_protocol_commit": "06c8ef409eba8dcd609387884b99c302061e4e28"
+}
