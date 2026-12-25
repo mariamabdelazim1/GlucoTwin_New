@@ -1,0 +1,19 @@
+{
+  "protocol_version": 1,
+  "lookback_days": [3, 7, 14],
+  "strengths": [0.25, 0.5, 1.0],
+  "minimum_meals": 3,
+  "minimum_meal_grams": 15,
+  "meal_washout_minutes": 90,
+  "response_minutes": 120,
+  "minimum_factor": 0.65,
+  "grid_points": 13,
+  "log_correction_penalty_mg_dl": 8.0,
+  "screen": {
+    "normal_accuracy_margin": 0.005,
+    "low_recall_margin": 0.01,
+    "false_positive_rate_margin": 0.01,
+    "overall_mae_margin_mg_dl": 0.25,
+    "other_horizon_mae_ratio": 1.02
+  }
+}

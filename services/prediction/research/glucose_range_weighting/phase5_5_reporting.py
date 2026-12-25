@@ -79,7 +79,7 @@ def mean_sd(row, metric, factor):
     return f"{mean:.2f}" if pd.isna(sd) else f"{mean:.2f} ± {sd:.2f}"
 
 
-def comparison_table(frame, names):
+def comparison_table(frame, names, references=("A0", "P3")):
     rows = []
     for name in names:
         record = frame.loc[name]
@@ -90,7 +90,7 @@ def comparison_table(frame, names):
             row[f"{label.title()} MAE"] = mean_sd(record, key, 1)
         for event in ("low", "high"):
             row[f"{event.title()} recall"] = mean_sd(record, f"{event}_recall", 100)
-        for reference in ("A0", "P3"):
+        for reference in references:
             row[f"Δ rates vs {reference} (pp)"] = " / ".join(
                 f"{100 * (record[f'{key}_mean'] - frame.loc[reference, f'{key}_mean']):+.2f}"
                 for key in (*ACCURACY, "low_recall", "high_recall")

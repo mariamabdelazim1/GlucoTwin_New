@@ -85,4 +85,8 @@ The [protocol](phase5_5_protocol.md) describes the baseline audit, frozen loss s
 
 Run `python run_phase6.py` here with the Phase 5.5 reference checkpoints and SciPy, Numba and threadpoolctl available. The optional `--weight-export` points to the matching Padova weighted Parquet beside its audit JSON. Use `--report-only` to render the committed aggregates. See the [protocol](phase6_protocol.md) and [report](PHASE_6_REPORT.md).
 
+## Phase 7 — personalized carbohydrate absorption timing
+
+Run `python run_phase7.py` here with the existing R3 checkpoints. The `--screen` and `--validate` flags run selection and locked validation separately. Use `--report-only` to render the saved results. See the [protocol](phase7_protocol.md) and [report](PHASE_7_REPORT.md).
+
 The starting checkout was `hosting_backend` at `447d90ea1ade3641ca91e9b21ee98d5e44d51e02`. Local `mariam` started at `ac43ec0a503897428125bd1ff6ec5afacc527c69` after fetching remote `mariam` at `bb17fa6e20bc17bcfbf9de6783a70879cb2986b8`. Pulling `mariam` required no update. Integrating `origin/main` fast-forwarded the branch 22 commits to `9391d36d728ee70bd91b0e8b67a8d395f9d27d4c`, the research run's base.

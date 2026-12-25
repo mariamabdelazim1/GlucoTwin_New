@@ -1,0 +1,25 @@
+{
+  "data_split": "development",
+  "patients": 17,
+  "windows_per_seed_mode": 36499,
+  "calibration_meals": 10710,
+  "lookback_days": 14,
+  "strength": 0.25,
+  "matched_screen_passes": 6,
+  "matched_screen_pairs": 6,
+  "screen_sha256": "d7a05b44f2652603574fe8db3e467994773f3dc38df2bc32d460812ed39cf907",
+  "ranking_sha256": "1a5bb9674fdc895d6cb8242eb6949154c613c854948fe85b16b0ee7a0588cf09",
+  "provenance": {
+    "config_sha256": "8e207993fdd19e97d07e128a0eaec7fadbcaf56c918e7ff066f47e9b74216d94",
+    "phase6_commit": "274f16bf2d692fef8f1a471da5870e2e56743f71",
+    "phase6_provenance_sha256": "1c86ea3df75739f5eed9a22f09fd158f110cae733a1d3f58d5fb9c6e40ba9991",
+    "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "a0_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "r3_checkpoints": {
+      "R3_42": "6aecc99559dfe64404d7a43ca4b976e616ce961ffdc287268c706e7118ddcbe4",
+      "R3_123": "19afaaca9b360cb0884ea4087fce32ef8cea8ee7045b05fd519dd56ac42cb6d5",
+      "R3_2026": "e4ac352abcaebca5f1228461c021f2aa25b861edb00ed2bd27c19a5908d8cd1c"
+    },
+    "testing_rows_loaded": false
+  }
+}
