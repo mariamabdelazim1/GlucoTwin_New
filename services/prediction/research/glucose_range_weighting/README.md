@@ -53,4 +53,17 @@ python services/prediction/research/glucose_range_weighting/run_phase4.py --repo
 
 Training can run independently by seed or by seed and `--family A1` / `--family T4`. Each run resumes from its last completed epoch under ignored `outputs/phase4/`. See the [mining protocol](phase4_protocol.md) and [report](PHASE_4_REPORT.md).
 
+## Phase 5
+
+```bash
+python services/prediction/research/glucose_range_weighting/run_phase5.py --prepare
+python services/prediction/research/glucose_range_weighting/run_phase5.py --train-seed 42
+python services/prediction/research/glucose_range_weighting/run_phase5.py --train-seed 123
+python services/prediction/research/glucose_range_weighting/run_phase5.py --train-seed 2026
+python services/prediction/research/glucose_range_weighting/run_phase5.py --benchmark
+python services/prediction/research/glucose_range_weighting/run_phase5.py --report
+```
+
+Pass `--variant P3` or repeated variant flags to split the grid. Run the inference benchmark after the training workers exit. Checkpoints and temporary benchmark data are under ignored `outputs/phase5/`. See the [preprocessing audit and protocol](phase5_protocol.md) and [report](PHASE_5_REPORT.md).
+
 The starting checkout was `hosting_backend` at `447d90ea1ade3641ca91e9b21ee98d5e44d51e02`. Local `mariam` started at `ac43ec0a503897428125bd1ff6ec5afacc527c69` after fetching remote `mariam` at `bb17fa6e20bc17bcfbf9de6783a70879cb2986b8`. Pulling `mariam` required no update. Integrating `origin/main` fast-forwarded the branch 22 commits to `9391d36d728ee70bd91b0e8b67a8d395f9d27d4c`, the research run's base.

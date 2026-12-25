@@ -196,7 +196,7 @@ def save_checkpoint(payload: dict, destination: Path) -> None:
 
 def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle, *,
               resume: bool = True, checkpoint_dir: Path = CHECKPOINTS, batch_sampler=None,
-              fixed_epochs: int | None = None, objective=None, mining=None):
+              fixed_epochs: int | None = None, objective=None, mining=None, model_factory=None):
     run_id = f"{name}_seed{seed}"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     complete_path = checkpoint_dir / f"{run_id}_best.pt"
@@ -210,13 +210,16 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     protocol = None
     if mining is not None and (batch_sampler is not None or objective is not None):
         raise ValueError("The mining objective uses the original natural training loader")
-    if batch_sampler is not None or fixed_epochs is not None or objective is not None or mining is not None:
+    if any(value is not None for value in (batch_sampler, fixed_epochs, objective, mining, model_factory)):
         protocol = {"config_sha256": sha256(CONFIG_PATH), "fixed_epochs": fixed_epochs,
                     "batch_sampler": batch_sampler.signature if batch_sampler is not None else None}
         if objective is not None:
             protocol["objective"] = objective.signature
         if mining is not None:
             protocol["mining"] = mining.signature
+        if model_factory is not None:
+            protocol["model_factory"] = model_factory.signature
+    make_model = build_model if model_factory is None else model_factory
 
     def load_checkpoint(path):
         payload = torch.load(path, map_location="cpu", weights_only=True)
@@ -229,13 +232,13 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
         raise FileExistsError(f"{run_id} already has checkpoints. Resume the run or archive the existing research checkpoints.")
     if complete_path.exists() and resume:
         payload = load_checkpoint(complete_path)
-        model = build_model(data.final); model.load_state_dict(payload["state_dict"])
+        model = make_model(data.final); model.load_state_dict(payload["state_dict"])
         if mining is not None:
             mining.load_state_dict(payload["mining_state"])
         return model, payload["history"], payload["summary"]
 
     seed_all(seed); torch.set_num_threads(config["threads"])
-    model = build_model(data.final)
+    model = make_model(data.final)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.00025, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="min", factor=0.5, patience=3, min_lr=1e-5)
     generator = torch.Generator().manual_seed(seed)
@@ -260,6 +263,7 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     can_continue = fixed_epochs is not None or last_epoch < min_epochs or stale < patience
     epoch_budget = range(first_epoch, (fixed_epochs or max_epochs) + 1) if can_continue else ()
     for epoch in epoch_budget:
+        epoch_started = time.perf_counter()
         if batch_sampler is not None:
             batch_sampler.set_epoch(epoch)
         if mining is not None:
@@ -293,6 +297,7 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
             "train_parameter_prior": prior_sum / count, "validation_first_hour_balanced_mae": score,
             "best_validation_score": best_score, "learning_rate": optimizer.param_groups[0]["lr"],
             "gradient_norm_mean": float(np.mean(norms)), "elapsed_seconds": time.time() - started,
+            "epoch_seconds": time.perf_counter() - epoch_started,
         }
         mining_snapshot = {}
         if mining is not None:

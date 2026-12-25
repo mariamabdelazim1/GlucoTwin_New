@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "experiments": {
+    "P1": {"raw_completed_steps": 12, "extra": null},
+    "P2": {"raw_completed_steps": 36, "extra": null},
+    "P3": {"raw_completed_steps": 288, "extra": null},
+    "P4": {"raw_completed_steps": 0, "extra": "slopes"},
+    "P5": {"raw_completed_steps": 0, "extra": "bin_statistics"}
+  },
+  "history_readout": "duration-weight completed tokens for P1-P3, retain one original boundary-token weight",
+  "raw_step_minutes": 5,
+  "bin_minutes": 15,
+  "slopes_minutes": [5, 15, 30],
+  "parity_development_windows": 32,
+  "benchmark_batch_sizes": [1, 128],
+  "benchmark_measured_repetitions": 7
+}
