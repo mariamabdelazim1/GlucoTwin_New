@@ -1,0 +1,19 @@
+# Phase 11 — locked A0 personalization protocol
+
+## Models and causal scoring
+
+Use only `model_ready_5min.parquet` with the same checkpoint registry and exact research-only hash exception. A0 uses its original checkpoint, 15-minute encoder and physiological replay. Reuse Phase 7 G0 at 14 days and strength 0.25 and the locked Phase 9 G2 rule at 14 days, four completed responses, gain scale 0.25 mg/dL, strength cap 0.5 and confidence prior eight. The original G0 estimator and G2 historical gain procedure are applied to A0's parameters for both meal and forecast origins. G2 falls back to A0. Alter only bounded `tmax_g` after parameter estimation. Keep the other six parameters and repeated Q1 alignment exactly unchanged.
+
+Use same-patient strictly historical meal responses once the complete 120-minute response is available. If the last CGM measurement is available at the current origin, that completed response may be released then. The historical gain forecast uses only its meal-origin therapy and origin-held basal, following Phase 9. Current known-input forecasts include recorded future therapy for comparison. The deployment proxy retains scheduled basal and removes new post-origin meals and boluses. No future glucose or treatment enters the current personalization decision.
+
+Each variant has one deterministic A0 checkpoint. Compare against frozen A1 at the three archived seeds only to retain the original acceptance checks. Reuse the native simulator, checked independently by the existing diagnostic kernel. Score overall and range MAE and strict threshold accuracy at 30, 60 and 120 minutes, detection, balanced metrics, physiology, and pooled and equal-weight patient results. Ranges are low below 70, normal between 70 and 180 inclusive and high above 180 mg/dL. The strict errors are below 22 mg/dL for low and normal and below 30 mg/dL for high.
+
+## Order and selection
+
+1. Evaluate the original transfers on the 17 development patients and 36,499 matched windows per mode.
+2. Qualifying 60-minute development outcomes require strict improvements in low and high accuracy in both modes, normal accuracy no lower than A0, overall MAE no higher, low and high recall no lower, and low and high false-positive rates no higher. Also require the full original A0/A1 accuracy, MAE, detection, horizon and stability guardrails plus the low-detection recovery gate for all A1 seed/mode pairs.
+3. If neither original qualifies, run only the bounded development sensitivity checks declared in the machine-readable plan. These alter either G0 deployment strength or the G2 gain scale, keeping all original calibration and historical evidence settings. Among qualifying variants, select the highest worst-mode balanced-accuracy gain over A0, then lowest mean MAE, then alphabetical label. If none qualifies, select A0. Keep both original transfers as controls in all cases.
+4. Evaluate A0, the original transfers and any selected adjustment on the six original validation patients with 10,881 windows per mode. Validation is confirmation only and cannot change the development choice. Commit the test lock with the development selection, both pretest evidence hashes and original test conditions before loading any test records.
+5. Retest the locked variants on the original six Padova testing patients and 12,882 windows per mode. Previous Phase 0.5, historical Phase 8 and Phase 10.5 exposure makes this exploratory retesting. Do not adjust models, rules or settings based on validation or test outcomes. Preserve test exposure and hash caveats. Compare with archived R3-based G2 on matching Padova validation and testing windows. [Historical exposure](phase10_5_protocol.md)
+
+Report the exact-goal result and the original guardrails independently. Negative EGP is a physiological diagnostic and remains separate from accuracy. Exploratory retesting alone cannot establish production readiness.
