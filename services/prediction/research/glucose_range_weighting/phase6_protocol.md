@@ -1,0 +1,27 @@
+# Phase 6 protocol
+
+## Provenance and previous studies
+
+Rebuild the Phase 5.5 validation cohort and require exact agreement of its patient, origin, history, target and future-input digests. A0, T4, P3 and R3 retain their saved weights and original history encoders. The A1 acceptance comparator comes from the compatible archived validation tables. Testing patients are excluded.
+
+The separately archived sensitivity study at [32a7c96](https://github.com/mariamabdelazim1/GlucoTwin_New/commit/32a7c960e74329af135543fa8e76474ecc7abb15) found strongly compensating directions and high short-horizon sensitivity to insulin and gastric timing. It studied A0 over a different, smaller origin set. The [patient calibration study](https://github.com/mariamabdelazim1/GlucoTwin_New/commit/dc45a9f) fitted bounded corrections using prior observations. The [UKF study](https://github.com/mariamabdelazim1/GlucoTwin_New/commit/139521d) found that the selected filter worsened the incumbent forecast. The bolus replay study in `bolus_optimization/evaluate_assumptions.py` compared recorded announced and consumed carbohydrate conventions over four hours with known controls. This phase retains those results as background and measures matched errors for R3, including the deployment proxy. It does not repeat the UKF, identifiability or patient-calibration screens.
+
+The validated cohort is simulated PadovaBaseline data. The sibling Padova export contains the generating run's exact virtual patient weights. Its audit pins the source `simglucose 0.2.11` parameter file. Verify its digest, source run, patient identities, overlapping timestamps, CGM and inputs against the validation data. Only validation rows of that export are read. Those weights describe virtual profiles. [simglucose project](https://github.com/jxx123/simglucose)
+
+## Oracle design
+
+Seed 42 selects up to eight windows in every available patient × actual +60-minute range × +60-minute rise/other/fall stratum. Use the established 1 mg/dL/min change threshold. The deliberately enriched sample is reported without population weighting. Save stratum counts and the exact index digest.
+
+Use 24 observed future CGMs and the recorded future insulin and carbohydrate controls for the retrospective fits. O1 uses the original GRU parameters. O2 uses the original positive bounds. O3 nests those bounds within a small expansion. The sensitivity coefficients extend 15% beyond each end, positive metabolic flux coefficients extend 10%, and time constants extend roughly 11–15%. This retains the original order of magnitude, the sign of the rates and the stability of the absorption compartments with the same integrator. The model's published parameterization and its nominal 55-minute insulin and 40-minute gastric absorption time constants motivate the scale. These are search envelopes around a broad inherited parameter box. They are not validated population ranges. [Hovorka et al.](https://pubmed.ncbi.nlm.nih.gov/15382830/) · [Compartment parameter table](https://riunet.upv.es/server/api/core/bitstreams/312e0be1-57aa-417a-8aaa-37c41fbbb3be/content#page=4)
+
+Fit a constant seven-parameter vector per window with bounded trust-region least squares in normalized log coordinates. Minimize equally weighted squared errors over the 24 targets, with a soft penalty below 1 mg/dL and retention of finite positive trajectories. Start from each of the three R3 checkpoints, the nominal vector and a deterministic log-uniform draw. O3 additionally starts from O2. Check both optima with a tighter warm restart, track solver statuses and retain their best feasible values. Each S5 fit widens one original bound pair and starts from O2, O3 clipped to that pair and the nominal values. Trial evaluations recompute parameter-dependent initialization. The faster scalar parity kernel retains the native RK4 equations, impulse timing and five substeps. Native Torch replay independently verifies final fitted trajectories. Negative endogenous production flags count any forecast boundary where `x3 > 1` in the native `EGP0 × (1 − x3)` term.
+
+## Isolated sensitivity grid
+
+- S1 substitutes the verified virtual weight for fixed 70 kg in the simulator, keeping the R3 estimates frozen. If verified metadata is absent, evaluate fixed 55 kg and 85 kg as sensitivity values.
+- S2 varies `tmax_g` by ±20% within native bounds; substitutes consumed carbohydrate during the 72 completed history intervals; substitutes recorded future consumption in known inputs only; or delays supplied meal inputs by five minutes. Meal grams shifted past the horizon are tracked. The encoder always sees the original announcements. Confirmed history excludes the origin interval. Retrospective future consumption has no deployment comparison.
+- S3 perturbs `tmax_i`, `si1`, `si2` and `si3` by ±20%, one at a time and within native bounds. Compare rapid falls and post-bolus errors on the same windows.
+- S4 compares no Q1 alignment, 50% alignment at every replay boundary and origin-only alignment. The same first-basal equilibrium starts each six-hour historical replay. Only available CGM boundaries can change a state.
+- S5 uses the matched retrospective sample to isolate one expanded parameter interval at a time.
+
+Report known-input and deployment forecasts separately using the original proxy and acceptance rules. Forecast sensitivities hold the checkpoint and all other settings fixed. Oracle fits use future targets explicitly and stay separate from forecast acceptance.

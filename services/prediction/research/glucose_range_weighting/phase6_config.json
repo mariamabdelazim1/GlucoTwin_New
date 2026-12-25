@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "near_bound_log_fraction": 0.05,
+  "oracle": {
+    "windows_per_patient_range_trend": 8,
+    "initial_max_evaluations": 100,
+    "verification_max_evaluations": 160,
+    "initial_tolerance": 1e-7,
+    "verification_tolerance": 1e-9,
+    "bounds": {
+      "si1": [0.00017, 0.023],
+      "si2": [0.0000425, 0.00575],
+      "si3": [0.00085, 0.115],
+      "tmax_i": [13.0, 205.0],
+      "tmax_g": [8.5, 205.0],
+      "egp0": [0.0018, 0.055],
+      "f01": [0.0009, 0.033]
+    }
+  },
+  "sensitivity": {
+    "parameter_factors": [0.8, 1.2],
+    "meal_delay_steps": 1,
+    "partial_alignment": 0.5
+  },
+  "weight_source": {
+    "export_sha256": "fb16099f702a34ab228ad464d2ab0ba0c10b492d87fc9ee73fdcc988a5f5fd24",
+    "parameter_file_sha256": "662f3b684d160fdf485edd1d7196dd1cd85c14b53650b030fdb86aaa05bb2e50",
+    "version": "simglucose 0.2.11"
+  }
+}

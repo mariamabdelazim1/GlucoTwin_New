@@ -1,0 +1,160 @@
+{
+  "phase5_5_commit": "1363f9bf2e6b759927fa016aaee742587a2b15d6",
+  "config_sha256": "8ef6b15da583b3823dfb4149d359206e424b3d257105d1dd8bc079ed016ddc47",
+  "phase5_5_provenance": {
+    "phase1_base_commit": "9e2cb645c12ff343008007e6ca6b6b1e97faa49c",
+    "config_sha256": "fe546445e4b4b88987efd2589a55fc3876c79c3be28722f771725783d068a969",
+    "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "development_windows": 36499,
+    "validation_windows": 10881,
+    "testing_rows_loaded": false,
+    "phase2_base_commit": "740ebe7c6fa78eaded5291a94e93bf4f67f21b15",
+    "phase3_calibration_sha256": "6c36b7baf7fd847d3858ebf6642a7683115d5762ed7b8c332055653d1450139a",
+    "reference_metrics_sha256": "280b90ffd96d247cd284a9d40510998a1374075ca42fa2270b25b980c7361d4a",
+    "phase3_base_commit": "5a2a992771962974b721c487ab7e62ebe6d9b7d9",
+    "phase4_config_sha256": "82f9ddd986675b9534b2c0c59a7079a93b47e34c18c702ca1846a1020aafd616",
+    "phase3_metrics_sha256": "02c6fabd6dc0fe6101874cad48adf43ca51a5eb3712a07ea6a3559084031722e",
+    "phase3_diagnostic_sha256": "2503bb4728a273b9509d2d7800260ae1a780aacbd369921ac06b01cefc4eabfb",
+    "phase4_base_commit": "3dbf1960aea097eba6a2daf1265435fbe56bf4eb",
+    "phase5_config_sha256": "81234ad7789bdd686da12760877ba570e7aa0dd2a3b8324650825d631a97cf98",
+    "phase5_base_commit": "59fade98a2b03f4e34633bcd5ce27807dcc142e6",
+    "phase5_metrics_sha256": "a9465c14b9e79dd3fb868c75a1948219c6f649ee90bb6225374615c1a808f27d",
+    "phase5_runs_sha256": "453a7afabd630260216fef315a5065e659cce96bde838111672927428fcf9c39",
+    "phase5_5_config_sha256": "1aabbabd9884e96abdf4148685412f723ea57e500adc05136ccefffd892cb9cf"
+  },
+  "validation": {
+    "patients": [
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#006",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#003",
+        "windows": 146,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      }
+    ],
+    "window_count": 10881,
+    "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+    "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+    "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+    "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+    "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705"
+  },
+  "weight_metadata": {
+    "trusted": true,
+    "generator": "forecasting_baseline_all30_180d_20261020",
+    "version": "simglucose 0.2.11",
+    "weighted_export_sha256": "fb16099f702a34ab228ad464d2ab0ba0c10b492d87fc9ee73fdcc988a5f5fd24",
+    "parameter_file_sha256": "662f3b684d160fdf485edd1d7196dd1cd85c14b53650b030fdb86aaa05bb2e50",
+    "matched_rows": 262998,
+    "unmatched_partial_rows": 1,
+    "virtual_weights_kg": {
+      "adolescent#003": 44.791,
+      "adolescent#006": 45.408,
+      "adult#003": 81.631,
+      "adult#010": 73.859,
+      "child#003": 41.23304017,
+      "child#010": 35.21305847
+    }
+  },
+  "checkpoints": {
+    "A0_42": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "T4_42": "e12710d0dbc8c970c6d92099db8e28fdbbbc911a59377ed15910d66448c0f274",
+    "T4_123": "f97316025e0ae7b595b107e9ae7e3476b129a3c5e3d4b393480a80b2f884ea1f",
+    "T4_2026": "c1df842db9f2b3bb43fef5d28761cd686fd25160bff3fc9ad900cd6c39939499",
+    "P3_42": "b9c4829ac41df369a215c09d13d1e501600e762d47cad0b8be1316b5a26b7cd8",
+    "P3_123": "07ed2b4fc60726c250c84b0efbe7f4cc9da51dffd4a50d2e25d62ba274884fa5",
+    "P3_2026": "b7ba852b2e62d88bc7711987f0b194a82411be48a44cf33bc2252598d4ed580e",
+    "R3_42": "6aecc99559dfe64404d7a43ca4b976e616ce961ffdc287268c706e7118ddcbe4",
+    "R3_123": "19afaaca9b360cb0884ea4087fce32ef8cea8ee7045b05fd519dd56ac42cb6d5",
+    "R3_2026": "e4ac352abcaebca5f1228461c021f2aa25b861edb00ed2bd27c19a5908d8cd1c"
+  },
+  "oracle_sample_size": 277,
+  "oracle_target_sha256": "eb35aceaf1733b1eafe61762396c4c7a371d2f97c440dd9bf431a18cb2f32938",
+  "reference_max_endpoint_mae_delta": {
+    "A0_42_known_inputs": 0.0,
+    "A0_42_deployment_no_new_events": 0.0,
+    "T4_42_known_inputs": 1.7763568394002505e-15,
+    "T4_42_deployment_no_new_events": 0.0,
+    "T4_123_known_inputs": 1.7763568394002505e-15,
+    "T4_123_deployment_no_new_events": 3.552713678800501e-15,
+    "T4_2026_known_inputs": 0.0,
+    "T4_2026_deployment_no_new_events": 1.7763568394002505e-15,
+    "P3_42_known_inputs": 1.7763568394002505e-15,
+    "P3_42_deployment_no_new_events": 1.7763568394002505e-15,
+    "P3_123_known_inputs": 0.0,
+    "P3_123_deployment_no_new_events": 0.0,
+    "P3_2026_known_inputs": 1.7763568394002505e-15,
+    "P3_2026_deployment_no_new_events": 1.7763568394002505e-15,
+    "R3_42_known_inputs": 1.7763568394002505e-15,
+    "R3_42_deployment_no_new_events": 3.552713678800501e-15,
+    "R3_123_known_inputs": 0.0,
+    "R3_123_deployment_no_new_events": 3.552713678800501e-15,
+    "R3_2026_known_inputs": 0.0,
+    "R3_2026_deployment_no_new_events": 1.7763568394002505e-15
+  },
+  "production_parity_max_mg_dl": {
+    "A0_42_known_inputs": 0.00019746112789675863,
+    "A0_42_deployment_no_new_events": 0.00019746112789675863,
+    "T4_42_known_inputs": 0.00018680848961594165,
+    "T4_42_deployment_no_new_events": 0.00018935302031763968,
+    "T4_123_known_inputs": 0.00020034934422596962,
+    "T4_123_deployment_no_new_events": 0.00020034934422596962,
+    "T4_2026_known_inputs": 0.00018196656677105238,
+    "T4_2026_deployment_no_new_events": 0.00018196656677105238,
+    "P3_42_known_inputs": 0.0001814129649062579,
+    "P3_42_deployment_no_new_events": 0.0001814129649062579,
+    "P3_123_known_inputs": 0.00019591535811969152,
+    "P3_123_deployment_no_new_events": 0.0001891802415912025,
+    "P3_2026_known_inputs": 0.00019480367129176557,
+    "P3_2026_deployment_no_new_events": 0.00019480367129176557,
+    "R3_42_known_inputs": 0.00022941621543282054,
+    "R3_42_deployment_no_new_events": 0.00022941621543282054,
+    "R3_123_known_inputs": 0.00018257548936162493,
+    "R3_123_deployment_no_new_events": 0.00018257548936162493,
+    "R3_2026_known_inputs": 0.00019517748515340827,
+    "R3_2026_deployment_no_new_events": 0.00018706364957665755
+  },
+  "oracle_parity_max_mg_dl": {
+    "O2": 0.0004255027544246559,
+    "O3": 0.0005270414442009042,
+    "S5_si1": 0.0005146086841136821,
+    "S5_si2": 0.0006123024631961016,
+    "S5_si3": 0.00047903718818531615,
+    "S5_tmax_i": 0.00047899621887381727,
+    "S5_tmax_g": 0.00044827819937154345,
+    "S5_egp0": 0.00055708417666267,
+    "S5_f01": 0.0004897257264246946
+  },
+  "oracle_strata_sha256": "42f37b1484541b526f61d9693b32935e46cae091043b716f18a612d878384969",
+  "oracle_indices_sha256": "ade82f9faabf8ff4e244b807898ff1b74b7444f71499082509f4b005607aeba4"
+}
