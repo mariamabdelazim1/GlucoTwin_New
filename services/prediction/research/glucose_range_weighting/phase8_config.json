@@ -1,0 +1,9 @@
+{
+  "protocol_version": 1,
+  "folds": 3,
+  "split_seed": 42,
+  "epochs": 15,
+  "seeds": [42, 123, 2026],
+  "coefficient_windows": 2048,
+  "coefficient_fraction": 0.2
+}

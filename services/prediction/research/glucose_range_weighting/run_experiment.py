@@ -194,7 +194,7 @@ def save_checkpoint(payload: dict, destination: Path) -> None:
     temporary.replace(destination)
 
 
-def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle, *,
+def train_one(name: str, multipliers: dict, seed: int, data, development: WindowBundle, validation: WindowBundle | None, *,
               resume: bool = True, checkpoint_dir: Path = CHECKPOINTS, batch_sampler=None,
               fixed_epochs: int | None = None, objective=None, mining=None, model_factory=None):
     run_id = f"{name}_seed{seed}"
@@ -207,12 +207,16 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
     patience = config["early_stopping_patience"]
     if fixed_epochs is not None and not 1 <= fixed_epochs <= max_epochs:
         raise ValueError("Fixed budget must fit the Phase 1 epoch limit")
+    if validation is None and fixed_epochs is None:
+        raise ValueError("Training without a selection set requires a fixed budget")
     protocol = None
     if mining is not None and (batch_sampler is not None or objective is not None):
         raise ValueError("The mining objective uses the original natural training loader")
     if any(value is not None for value in (batch_sampler, fixed_epochs, objective, mining, model_factory)):
         protocol = {"config_sha256": sha256(CONFIG_PATH), "fixed_epochs": fixed_epochs,
                     "batch_sampler": batch_sampler.signature if batch_sampler is not None else None}
+        if validation is None:
+            protocol["checkpoint_selection"] = "fixed_final_epoch"
         if objective is not None:
             protocol["objective"] = objective.signature
         if mining is not None:
@@ -286,8 +290,11 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
                 numerical_failures += 1; raise RuntimeError(f"Nonfinite gradient in {run_id}")
             optimizer.step(); n = len(history_tensor); count += n
             total_sum += n * loss.item(); forecast_sum += n * forecast_loss.item(); prior_sum += n * prior.item(); norms.append(float(norm))
-        score = validation_selection_score(model, validation); scheduler.step(score); last_epoch = epoch
-        if score < best_score - config["early_stopping_min_delta_mg_dl"]:
+        score = None if validation is None else validation_selection_score(model, validation)
+        if score is not None:
+            scheduler.step(score)
+        last_epoch = epoch
+        if score is None or score < best_score - config["early_stopping_min_delta_mg_dl"]:
             best_score = score; best_epoch = epoch; best_state = copy.deepcopy(model.state_dict()); stale = 0
         else:
             stale += 1
@@ -312,14 +319,17 @@ def train_one(name: str, multipliers: dict, seed: int, data, development: Window
             "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA, "training_protocol": protocol,
             **mining_snapshot,
         }, last_path)
-        print(f"{run_id} epoch {epoch:02d}: loss={total_sum/count:.6f} selection={score:.3f} best={best_score:.3f}", flush=True)
+        if score is None:
+            print(f"{run_id} epoch {epoch:02d}: loss={total_sum/count:.6f}", flush=True)
+        else:
+            print(f"{run_id} epoch {epoch:02d}: loss={total_sum/count:.6f} selection={score:.3f} best={best_score:.3f}", flush=True)
         if fixed_epochs is None and epoch >= min_epochs and stale >= patience:
             break
     model.load_state_dict(best_state)
     summary = {
         "run_id": run_id, "experiment": name, "seed": seed, "multipliers": multipliers,
         "effective_weights": effective_weights(multipliers), "training_windows": len(development.dataset),
-        "selection_windows": len(validation.dataset), "actual_epochs": last_epoch,
+        "selection_windows": 0 if validation is None else len(validation.dataset), "actual_epochs": last_epoch,
         "best_epoch": best_epoch, "best_first_hour_balanced_mae": best_score,
         "runtime_seconds": time.time() - started, "numerical_failures": numerical_failures,
         "source_checkpoint_sha256": EXPECTED_CHECKPOINT_SHA,

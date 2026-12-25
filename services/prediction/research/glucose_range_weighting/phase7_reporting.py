@@ -16,7 +16,7 @@ REFERENCES = ("A0", "R3")
 MODE_TITLES = dict(zip(SCENARIOS, ("Known future inputs", "Deployment proxy"), strict=True))
 
 
-def acceptance(full):
+def acceptance(full, candidates=("R3", CANDIDATE)):
     endpoints = pd.read_csv(ARCHIVE / "endpoint_by_seed.csv").query("experiment == 'A1'")
     trajectory = pd.read_csv(ROOT / "phase5/metrics.csv").query(
         "experiment == 'A1' and scope == 'trajectory' and aggregation == 'pooled'"
@@ -31,7 +31,7 @@ def acceptance(full):
             invalid = pair.groupby("experiment").nonpositive_predictions.sum().gt(0).astype(int)
             checks = acceptance_table(
                 pair[pair.scope.eq("endpoint")], pair, invalid.rename("numerical_failures").reset_index(),
-                candidates=["R3", CANDIDATE], seed=seed, scenario=scenario,
+                candidates=list(candidates), seed=seed, scenario=scenario,
             )
             gates.append(checks.assign(seed=seed, scenario=scenario))
     return recovery_checks(full[full.scope.eq("endpoint")], pd.concat(gates, ignore_index=True), read_json(RECOVERY_CONFIG))

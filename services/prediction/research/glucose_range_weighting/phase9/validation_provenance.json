@@ -1,0 +1,100 @@
+{
+  "config_sha256": "8e207993fdd19e97d07e128a0eaec7fadbcaf56c918e7ff066f47e9b74216d94",
+  "phase6_commit": "274f16bf2d692fef8f1a471da5870e2e56743f71",
+  "phase6_provenance_sha256": "1c86ea3df75739f5eed9a22f09fd158f110cae733a1d3f58d5fb9c6e40ba9991",
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "a0_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "r3_checkpoints": {
+    "R3_42": "6aecc99559dfe64404d7a43ca4b976e616ce961ffdc287268c706e7118ddcbe4",
+    "R3_123": "19afaaca9b360cb0884ea4087fce32ef8cea8ee7045b05fd519dd56ac42cb6d5",
+    "R3_2026": "e4ac352abcaebca5f1228461c021f2aa25b861edb00ed2bd27c19a5908d8cd1c"
+  },
+  "testing_rows_loaded": false,
+  "phase7_commit": "f53df99814c75467b256e0ab09303c024fca8267",
+  "phase8_config_sha256": "9e12977b212d24da228433385a0a79f72a3aa2a08cf3e8f790b0e7b23fb8d6bc",
+  "phase9_config_sha256": "cb43dda2bc2f63851d413be77ee3caa76d60f9e6af0bcc0e4ae48aa278a15e7a",
+  "phase7_lock_sha256": "64aca675c5cb540d2b3fcfdefacee58694978573fc2659e43f31ce623d489322",
+  "phase8_assignment_sha256": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+  "phase8_training_sha256": "a3ef04b9460bfff6cdbd9057f3d8700d3c7e486f203086664bf4630edf33cd76",
+  "validation": {
+    "patients": [
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#006",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#003",
+        "windows": 146,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      }
+    ],
+    "window_count": 10881,
+    "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+    "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+    "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+    "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+    "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705"
+  },
+  "selection_sha256": "f446792be6a2065036f666a6953cd38dbd37a8d3f09917caac971e60d8c04b47",
+  "eligible_meals": 3226,
+  "scored_meals_by_seed": {
+    "42": 2747,
+    "123": 2760,
+    "2026": 2718
+  },
+  "rk4_parity_max_mg_dl": {
+    "A0_42_known_inputs": 0.00019746112789675863,
+    "A0_42_deployment_no_new_events": 0.00019746112789675863,
+    "R3_42_known_inputs": 0.00022941621543282054,
+    "G0_42_known_inputs": 0.00018727083727299032,
+    "G1_42_known_inputs": 0.00018727083727299032,
+    "G2_42_known_inputs": 0.0001912698442652072,
+    "R3_42_deployment_no_new_events": 0.00022941621543282054,
+    "G0_42_deployment_no_new_events": 0.00018727083727299032,
+    "G1_42_deployment_no_new_events": 0.00018727083727299032,
+    "G2_42_deployment_no_new_events": 0.0001912698442652072,
+    "R3_123_known_inputs": 0.00018257548936162493,
+    "G0_123_known_inputs": 0.00018229278714443353,
+    "G1_123_known_inputs": 0.00018229278714443353,
+    "G2_123_known_inputs": 0.00017064600453409184,
+    "R3_123_deployment_no_new_events": 0.00018257548936162493,
+    "G0_123_deployment_no_new_events": 0.00018017306355488927,
+    "G1_123_deployment_no_new_events": 0.00017064600453409184,
+    "G2_123_deployment_no_new_events": 0.00017064600453409184,
+    "R3_2026_known_inputs": 0.00019517748515340827,
+    "G0_2026_known_inputs": 0.000200818581717499,
+    "G1_2026_known_inputs": 0.0001853819110948507,
+    "G2_2026_known_inputs": 0.0002057500185230765,
+    "R3_2026_deployment_no_new_events": 0.00018706364957665755,
+    "G0_2026_deployment_no_new_events": 0.000200818581717499,
+    "G1_2026_deployment_no_new_events": 0.0001853819110948507,
+    "G2_2026_deployment_no_new_events": 0.0002057500185230765
+  }
+}

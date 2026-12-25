@@ -1,0 +1,11 @@
+{
+  "protocol_version": 1,
+  "g0": {"days": 14, "strength": 0.25},
+  "historical_loss": {"horizon_weights": [0.25, 0.5, 0.25], "excursion_weight": 2.0},
+  "g1": {"lookback_days": [7, 14, 28], "minimum_responses": [4, 8], "minimum_gain": [0.0, 0.15]},
+  "g2": {"lookback_days": [7, 14, 28], "minimum_responses": 4, "gain_scale": [0.25, 0.75],
+         "strength_cap": [0.25, 0.5], "confidence_prior_responses": 8},
+  "screen": {"normal_accuracy_margin": 0.005, "recall_margin": 0.01, "false_positive_rate_margin": 0.01,
+             "mae_margin_mg_dl": 0.25, "auxiliary_horizon_mae_ratio": 1.02},
+  "known_60m_targets": {"low": 0.65, "normal": 0.77, "high": 0.55, "overall": 0.75}
+}
