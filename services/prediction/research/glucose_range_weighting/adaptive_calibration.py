@@ -6,7 +6,7 @@ from itertools import product
 
 import numpy as np
 
-from carb_calibration import NS_PER_DAY, PATIENT_KEY, correct_gastric_time
+from carb_calibration import NS_PER_DAY, PATIENT_KEY, allowed_splits, correct_gastric_time
 from common import HORIZON_INDEX, range_masks
 from physiology_diagnostics import simulate_batch
 
@@ -49,11 +49,11 @@ def historical_gains(episodes, theta, historical_profile, config):
     return gains
 
 
-def rolling_evidence(origins, current_factor, meals, historical_factor, gains, lookbacks):
+def rolling_evidence(origins, current_factor, meals, historical_factor, gains, lookbacks, *, allow_independent=False):
     """Find same-patient, same-direction evidence released by the decision time."""
     if (len(origins) != len(current_factor) or len(meals) != len(gains) or len(meals) != len(historical_factor)
             or len(set(origins.split)) != 1 or set(origins.split) != set(meals.split)
-            or not set(origins.split) <= {"development", "validation"}):
+            or not set(origins.split) <= allowed_splits(allow_independent)):
         raise ValueError("Gate requires aligned histories in the same authorized split")
     evidence = {
         days: Evidence(np.zeros(len(origins), dtype=np.int64), np.zeros(len(origins)), np.zeros(len(origins)),

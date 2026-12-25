@@ -16,12 +16,14 @@ REFERENCES = ("A0", "R3")
 MODE_TITLES = dict(zip(SCENARIOS, ("Known future inputs", "Deployment proxy"), strict=True))
 
 
-def acceptance(full, candidates=("R3", CANDIDATE)):
-    endpoints = pd.read_csv(ARCHIVE / "endpoint_by_seed.csv").query("experiment == 'A1'")
-    trajectory = pd.read_csv(ROOT / "phase5/metrics.csv").query(
-        "experiment == 'A1' and scope == 'trajectory' and aggregation == 'pooled'"
-    )
-    rows = pd.concat([full, endpoints, trajectory], ignore_index=True)
+def acceptance(full, candidates=("R3", CANDIDATE), *, a1_reference=None):
+    if a1_reference is None:
+        endpoints = pd.read_csv(ARCHIVE / "endpoint_by_seed.csv").query("experiment == 'A1'")
+        trajectory = pd.read_csv(ROOT / "phase5/metrics.csv").query(
+            "experiment == 'A1' and scope == 'trajectory' and aggregation == 'pooled'"
+        )
+        a1_reference = pd.concat([endpoints, trajectory], ignore_index=True)
+    rows = pd.concat([full, a1_reference], ignore_index=True)
     rows["aggregation"] = "pooled"
     gates = []
     for seed in SEEDS:

@@ -43,6 +43,7 @@ EXPECTED_DATASET_SHA = "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e
 AUTHORIZED_DATASET_SHA = "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017"
 MODEL_SOURCE_SHA = "7b2dfb7850b846ae8c480cccf58b968ea4e54a8953d5b7a66aaaea808dbe9c28"
 FEATURES = list(optimize.FEATURES)
+INDEPENDENT_SPLIT = "independent"
 HORIZON_INDEX = {30: 5, 60: 11, 120: 23}
 RANGES = ("low", "normal", "high")
 BASE_RANGE_WEIGHTS = {"low": 1.0, "normal": 1.0, "high": 2.0}
@@ -155,8 +156,8 @@ def _checkpoint_split_map(checkpoint: Mapping) -> dict[tuple[str, str], str]:
     return {tuple(ast.literal_eval(key)): value for key, value in checkpoint["patient_splits"].items()}
 
 
-def load_research_data() -> ResearchData:
-    """Load development/validation only under one exact, local override."""
+def verify_research_assets() -> tuple[adapter.FinalModel, str]:
+    """Verify the existing exact mismatch authorization without reading patient rows."""
     final = adapter.load_final_model(BASELINE)
     strict_error = None
     try:
@@ -174,6 +175,12 @@ def load_research_data() -> ResearchData:
     if sha256(PREDICTION / "optimize.py") != MODEL_SOURCE_SHA:
         raise ValueError("Protected model source identity changed")
 
+    return final, strict_error
+
+
+def load_research_data() -> ResearchData:
+    """Load development/validation only under one exact, local override."""
+    final, strict_error = verify_research_assets()
     frame = pd.read_parquet(DATASET, filters=[("split", "in", ["development", "validation"])])
     frame["timestamp"] = pd.to_datetime(frame["timestamp"])
     required = [
@@ -256,7 +263,7 @@ def _last_event(values: np.ndarray, index: int, column: int) -> tuple[float, flo
     return float((index - absolute) * 5), float(values[absolute, column])
 
 
-def build_windows(frame: pd.DataFrame, split: str, *, stride: int = 24) -> WindowBundle:
+def build_windows(frame: pd.DataFrame, split: str, *, stride: int = 24, segment_column: str | None = None) -> WindowBundle:
     histories: list[np.ndarray] = []
     known_inputs: list[np.ndarray] = []
     targets: list[np.ndarray] = []
@@ -265,7 +272,8 @@ def build_windows(frame: pd.DataFrame, split: str, *, stride: int = 24) -> Windo
     selected = frame[frame.split == split]
     if selected.empty:
         raise ValueError(f"Split {split!r} is not loaded")
-    for (dataset, patient), group in selected.groupby(["dataset", "patient_id"], sort=True):
+    keys = ["dataset", "patient_id"] + ([segment_column] if segment_column else [])
+    for (dataset, patient, *segment), group in selected.groupby(keys, sort=True):
         group = group.reset_index(drop=True)
         values = group[FEATURES].to_numpy(np.float32)
         for index in range(optimize.HISTORY, len(group) - optimize.HORIZON, stride):

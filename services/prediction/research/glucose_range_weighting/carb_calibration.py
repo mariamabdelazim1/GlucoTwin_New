@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from common import FEATURES, optimize
+from common import FEATURES, INDEPENDENT_SPLIT, optimize
 from physiology_diagnostics import simulate_batch
 
 PATIENT_KEY = ["dataset", "patient_id"]
@@ -29,16 +29,21 @@ class RollingProfile:
     latest_response_end: np.ndarray
 
 
-def meal_episodes(frame, split, config):
+def allowed_splits(allow_independent):
+    return {"development", "validation"} | ({INDEPENDENT_SPLIT} if allow_independent else set())
+
+
+def meal_episodes(frame, split, config, *, allow_independent=False, segment_column=None):
     """Assemble isolated, fully observed responses in one patient split."""
-    if set(frame.split) != {split} or split not in ("development", "validation"):
+    if set(frame.split) != {split} or split not in allowed_splits(allow_independent):
         raise ValueError("Calibration requires exactly one authorized split")
     steps, remainder = divmod(config["response_minutes"], 5)
     washout, washout_remainder = divmod(config["meal_washout_minutes"], 5)
     if steps != optimize.HORIZON or remainder or washout_remainder or washout > optimize.HISTORY:
         raise ValueError("Meal cohort must use the benchmark history and 5-minute response steps")
     records, histories, influences, targets = [], [], [], []
-    for (dataset, patient), group in frame.groupby(PATIENT_KEY, sort=True):
+    keys = PATIENT_KEY + ([segment_column] if segment_column else [])
+    for (dataset, patient, *segment), group in frame.groupby(keys, sort=True):
         values = group[FEATURES].to_numpy(np.float32)
         timestamps = group.timestamp.to_numpy(dtype="datetime64[ns]")
         observed = group.cgm_measurement_timestamp.to_numpy(dtype="datetime64[ns]")
@@ -98,10 +103,10 @@ def meal_response_losses(episodes, theta, grid):
     return losses, invalid
 
 
-def rolling_profiles(origins, meals, losses, config, grid):
+def rolling_profiles(origins, meals, losses, config, grid, *, allow_independent=False):
     """Fit only from a patient's responses already complete at each origin."""
     if (len(meals) != len(losses) or losses.shape[1] != len(grid) or len(set(origins.split)) != 1
-            or set(origins.split) != set(meals.split) or not set(origins.split) <= {"development", "validation"}):
+            or set(origins.split) != set(meals.split) or not set(origins.split) <= allowed_splits(allow_independent)):
         raise ValueError("Calibration and forecasts must use the same authorized split and aligned losses")
     profiles = {
         days: RollingProfile(np.zeros(len(origins)), np.zeros(len(origins), dtype=np.int64),

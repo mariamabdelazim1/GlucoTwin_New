@@ -85,17 +85,20 @@ def out_of_fold_theta(frame, histories, records, episode):
         yield seed, window_theta, meal_theta
 
 
-def calibrated_inputs(records, episode, meal_theta, config, phase7_settings):
+def calibrated_inputs(records, episode, meal_theta, config, phase7_settings, *, allow_independent=False):
     """Fit G0 and collect evidence without using the response to its own meal."""
     grid = log_grid(phase7_settings)
     scores, _ = meal_response_losses(episode, meal_theta, grid)
     days = config["g0"]["days"]
     origins = episode.records.rename(columns={"meal_start": "origin"})
-    meal_profile = rolling_profiles(origins, episode.records, scores, phase7_settings, grid)[days]
-    window_profile = rolling_profiles(records, episode.records, scores, phase7_settings, grid)[days]
+    meal_profile = rolling_profiles(origins, episode.records, scores, phase7_settings, grid,
+                                    allow_independent=allow_independent)[days]
+    window_profile = rolling_profiles(records, episode.records, scores, phase7_settings, grid,
+                                    allow_independent=allow_independent)[days]
     gains = historical_gains(episode, meal_theta, meal_profile, config)
     lookbacks = sorted({rule["days"] for rule in candidate_rules(config)})
-    evidence = rolling_evidence(records, window_profile.log_factor, episode.records, meal_profile.log_factor, gains, lookbacks)
+    evidence = rolling_evidence(records, window_profile.log_factor, episode.records, meal_profile.log_factor, gains, lookbacks,
+                                allow_independent=allow_independent)
     return window_profile.log_factor, evidence, int(np.isfinite(gains).sum())
 
 

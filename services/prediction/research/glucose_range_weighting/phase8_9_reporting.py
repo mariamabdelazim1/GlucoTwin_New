@@ -113,7 +113,7 @@ def target_checks(endpoint, config):
     return flags
 
 
-def leave_one_patient_out(patients):
+def leave_one_patient_out(patients, *, comparisons=COMPARISONS):
     selected = patients.query("scope == 'endpoint' and horizon_min == 60")
     keys = [*END_KEYS, "seed"]
     rows = []
@@ -124,7 +124,7 @@ def leave_one_patient_out(patients):
     values = pd.concat(rows, ignore_index=True)
     metrics = ["mae", "balanced_mae", *ACCURACY, "low_recall", "high_recall"]
     grouped = [*END_KEYS, "omitted_patient", "aggregation"]
-    paired = paired_changes(values, COMPARISONS, metrics, grouped[1:])
+    paired = paired_changes(values, comparisons, metrics, grouped[1:])
     return (aggregate_across_seeds(values, grouped, metrics),
             aggregate_across_seeds(paired, [*grouped, "reference"], metrics))
 
