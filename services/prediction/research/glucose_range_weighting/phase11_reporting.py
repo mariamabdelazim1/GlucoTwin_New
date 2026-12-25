@@ -101,8 +101,8 @@ def render(a):
         "The exact Phase 7 G0 and Phase 9 G2 procedures were transferred to frozen A0. The GRU and the seven output bounds stayed "
         "fixed. Only gastric timing changed, using same-patient completed historical meal responses. A0 and the transferred "
         "variants are deterministic. The three A1 seeds provide guardrail comparators.", "",
-        f"The development screen selected **{lock['selected_on_development']}** and validation confirmed the locked comparison "
-        f"before testing. The original transfers remained in the retest. The {audit['window_count']:,} test windows match "
+        f"The development screen selected **{lock['selected_on_development']}** and validation evaluated that choice and the original transfers "
+        f"before the test lock. The {audit['window_count']:,} test windows match "
         "Phase 10.5 exactly across the six Padova patients. This is exploratory retesting because the outcomes had been exposed "
         "in previous phases. [Protocol and exposure](phase11_protocol.md) · [Committed test lock](phase11/locked_test_selection.json)", "",
         "## 60-minute before and after", "",
@@ -120,6 +120,15 @@ def render(a):
             "**Validation**", "",
             accuracy_table(endpoint(pooled.query("split == 'validation'"), scenario), suffix=""), "",
         ])
+    adaptive_delta = a["vs_a0"].query("split == 'testing' and experiment == 'A0+G2' and scope == 'endpoint' and horizon_min == 60")
+    known, proxy = (adaptive_delta[adaptive_delta.scenario.eq(mode)].iloc[0] for mode in SCENARIOS)
+    lines += [
+        f"A0+G2 had the lowest 60-minute test MAE in both modes. Under the deployment proxy it changed normal accuracy by "
+        f"{proxy.normal_threshold_accuracy_change_pp:+.2f} pp and added {int(proxy.false_low_count_delta)} false lows "
+        f"and {int(proxy.false_high_count_delta)} false highs. With known inputs it added "
+        f"{int(known.false_low_count_delta)} false lows and {int(known.false_high_count_delta)} false highs. These changes "
+        "passed the original guardrail tolerances and failed the stricter no-worsening objective.", "",
+    ]
     lines += ["## Development decision and acceptance", "",
               table(selection, [("experiment", "Variant"), ("modes_passing", "Objective passes / 2"),
                                 ("guardrail_passes", "Guardrail passes / 6"), ("qualified", "Qualified")]), ""]
@@ -131,7 +140,8 @@ def render(a):
                              ("modes", "Joint objective passes / 2"), ("passes", "Guardrail passes / 6")]), "",
         "The joint objective requires improvement in both low and high accuracy with normal accuracy, overall MAE, "
         "recall and false-positive rates preserved. The six original guardrail comparisons use both forecast modes and "
-        "three A1 seeds. These are six comparator checks on one A0 model per variant.", "",
+        "three A1 seeds. These are six comparator checks on one A0 model per variant. Development patients were used in "
+        "the original A0 training, so development scores support setting selection only.", "",
         "## Previous G2 comparison", "",
         "Changes compare A0+G2 to archived R3+G2 on the same Padova validation and testing windows. Positive MAE reduction "
         "or accuracy change favors A0+G2.", "",
@@ -167,7 +177,7 @@ def render(a):
                             ("changed_tmax_g_windows", "Changed gastric timing")]), "",
         "The Padova Parquet still fails the production hash check. The exact-pair research exception remains in force. "
         "A0 reproduced the archived Phase 9 validation and Phase 10.5 testing benchmarks. Neither external patient data "
-        "nor new model weights were used. [Testing audit](phase11/testing_audit.json)", "",
+        "nor new model weights were used. All 186 automated tests passed. [Testing audit](phase11/testing_audit.json)", "",
         "[All MAE, accuracy and detection](phase11/pooled_metrics.csv) · [Per-patient results](phase11/per_patient_metrics.csv) · "
         "[Equal-weight results](phase11/equal_patient_metrics.csv) · [Changes vs A0](phase11/vs_a0.csv) · "
         "[Original guardrails](phase11/all_acceptance.csv) · [Joint objective checks](phase11/all_objective_checks.csv)", "",

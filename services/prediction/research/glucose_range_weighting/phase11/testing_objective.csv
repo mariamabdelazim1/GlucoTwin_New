@@ -1,0 +1,5 @@
+experiment,scenario,mae,low_improves,high_improves,normal_preserved,overall_mae_preserved,low_recall_preserved,high_recall_preserved,low_fpr_preserved,high_fpr_preserved,balanced_accuracy_gain,objective_met
+A0+G0,known_inputs,15.51326076896678,True,True,False,True,True,True,False,False,0.009674504298262776,False
+A0+G0,deployment_no_new_events,17.42910643590753,True,True,False,True,True,True,False,False,0.00877247465028097,False
+A0+G2,known_inputs,15.340826728961757,True,True,True,True,True,True,False,False,0.02052756170710135,False
+A0+G2,deployment_no_new_events,17.297876260014466,True,True,False,True,True,True,False,False,0.017373454869224703,False

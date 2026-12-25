@@ -104,3 +104,7 @@ See the [pre-outcome protocol](phase10_protocol.md), [hash lock](phase10_protoco
 The [protocol](phase10_5_protocol.md) and [hash lock](phase10_5_protocol.json) predate access to the six original Padova testing patients. The runner `run_phase10_5.py --test` accepts only the canonical local Parquet and the locked checkpoints. It records the testing start before reading patient rows. The original workspace can render the [report](PHASE_10_5_REPORT.md) again with `run_phase10_5.py --report` using derived metrics.
 
 The locked run completed all forecasts and staged the derived metrics. Report generation initially omitted the applied-fraction column expected by the Phase 9 diagnostic. The final renderer joins the measured fractions from the application audit and regenerates the tables from those saved metrics. The protocol commit remains the reference for the frozen forecast execution.
+
+## Phase 11 — gastric personalization on A0
+
+Use `run_phase11.py --pretest` for development selection and validation confirmation under the [frozen protocol](phase11_protocol.md). Use `--lock` to record the selection, then commit that lock before running `--test` on the reserved Padova patients. The test runner checks the Phase 10.5 window and input digests and marks the retest start before reading outcomes. In the run workspace `--report` renders the [full comparison](PHASE_11_REPORT.md) from the staged metrics.
