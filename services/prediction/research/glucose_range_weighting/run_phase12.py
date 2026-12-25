@@ -17,6 +17,7 @@ import run_phase9 as phase9
 import run_phase10 as phase10
 import run_phase10_5 as padova
 import run_phase11 as phase11
+from adaptive_calibration import rule_strength
 from carb_calibration import PATIENT_KEY, meal_episodes
 from common import (
     AUTHORIZED_DATASET_SHA, DATASET, EXPECTED_DATASET_SHA, HORIZON_INDEX, INDEPENDENT_SPLIT, PREDICTIONS, REPO, ROOT,
