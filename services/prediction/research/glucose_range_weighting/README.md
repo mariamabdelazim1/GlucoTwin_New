@@ -108,3 +108,7 @@ The locked run completed all forecasts and staged the derived metrics. Report ge
 ## Phase 11 — gastric personalization on A0
 
 Use `run_phase11.py --pretest` for development selection and validation confirmation under the [frozen protocol](phase11_protocol.md). Use `--lock` to record the selection, then commit that lock before running `--test` on the reserved Padova patients. The test runner checks the Phase 10.5 window and input digests and marks the retest start before reading outcomes. In the run workspace `--report` renders the [full comparison](PHASE_11_REPORT.md) from the staged metrics.
+
+## Phase 12 — insulin absorption personalization on A0
+
+Use `run_phase12.py --pretest` for patient-disjoint development screening and validation in the [protocol](phase12_protocol.md). Commit the result of `--lock` before `--test`. The runner verifies the Phase 10.5 Padova windows and reproduces the frozen Phase 11 controls. Use `--report` in the evaluation workspace for the [complete report](PHASE_12_REPORT.md).

@@ -1,0 +1,39 @@
+{
+  "window_count": 12882,
+  "origins_sha256": "aa8c816b9c4ce4f17927418cc3ae0caf64ecef1953cc417a98ec3ec55921defc",
+  "history_sha256": "12369b21d9bfbfeb5ea332fd03b47074680d6120cd0c3a7f1ff6e8d6f31c7515",
+  "known_inputs_sha256": "25f49d07329d34f75ea911ce636bff5521caa2bf457be40359ea79582334a6c4",
+  "targets_sha256": "bfc6b85cd61d5ab31bb87a7eb22a3808f73cbac856e565799a86983bac0dafc3",
+  "deployment_inputs_sha256": "dc8c00e012770d1eb4e1dad324852698aa7bcf89104ab17c43b0dc526005b749",
+  "solver_max_delta_mg_dl": {
+    "A0/known_inputs": 0.00019115710534833852,
+    "A0/deployment_no_new_events": 0.00019115710534833852,
+    "A0+G2/known_inputs": 0.00021234378317558367,
+    "A0+G2/deployment_no_new_events": 0.00021234378317558367,
+    "A0+I1/known_inputs": 0.0001977104514878647,
+    "A0+I1/deployment_no_new_events": 0.0001977104514878647,
+    "A0+G2+I1/known_inputs": 0.00020430525157166812,
+    "A0+G2+I1/deployment_no_new_events": 0.0002051793157420434
+  },
+  "rule": {
+    "rule_id": "I1_14d_cap0.5",
+    "days": 14,
+    "strength_cap": 0.5
+  },
+  "testing_lock_commit": "885a5cd99f83b46a9aaf044d3f99246b467c56e3",
+  "testing_rows": 311040,
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "historical_exposure": "exploratory_retest",
+  "windows": 12882,
+  "insulin_responses": 1692,
+  "coannounced_meal_responses": 1692,
+  "eligible_residual_fraction_max": 0.3462088670053998,
+  "scored_prior_insulin_gains_by_days": {
+    "7": 1482,
+    "14": 1502,
+    "28": 1528
+  },
+  "invalid_insulin_grid_scores": 0,
+  "scored_prior_gastric_gains": 3501
+}

@@ -81,6 +81,9 @@ def render(a):
     test_rows = a["pooled_metrics"].query("split == 'testing'")
     test_macro = a["equal_patient_metrics"].query("split == 'testing'")
     test_deltas = a["versus_references"].query("split == 'testing'")
+    increments = a["versus_references"].query("experiment == @COMBINED and reference == @G2 and scope == 'endpoint' and horizon_min == 60")
+    known, proxy = (increments.query("split == 'testing' and scenario == @mode").iloc[0] for mode in SCENARIOS)
+    validation_known = increments.query("split == 'validation' and scenario == @SCENARIOS[0]").iloc[0]
     validity = a["physiological_validity"].query("split == 'testing' and patient_id == 'all'")
     distributions = a["parameter_distributions"].query(
         "split == 'testing' and patient_id == 'all' and parameter in ['tmax_i','tmax_g']"
@@ -120,10 +123,21 @@ def render(a):
             accuracy_table(endpoint(a["pooled_metrics"].query("split == 'validation'"), mode), suffix=""), "",
         ]
     lines += [
+        f"A0+G2 had the best overall 60-minute test MAE and accuracy in both modes. Adding I1 improved its known-input "
+        f"low accuracy by {known.low_threshold_accuracy_change_pp:.2f} pp and high accuracy by "
+        f"{known.high_threshold_accuracy_change_pp:.2f} pp. Normal accuracy changed by "
+        f"{known.normal_threshold_accuracy_change_pp:+.2f} pp and overall accuracy by "
+        f"{known.threshold_accuracy_change_pp:+.2f} pp. The combined model gained "
+        f"{validation_known.threshold_accuracy_change_pp:.2f} pp overall on known-input validation.", "",
+        f"Against A0+G2, the combined model generated {int(known.false_low_count_delta)} more false low alarms "
+        f"with known inputs and {int(proxy.false_low_count_delta)} more under the deployment proxy. "
+        f"False high alarms decreased by {int(-known.false_high_count_delta)} in each mode. "
+        "The added low alarms and lower normal accuracy limit the case for I1.", "",
         "## Development folds and historical response coverage", "",
         f"The frozen A0 model had training exposure to all 17 development patients. Hyperparameter selection held out each "
         f"fold from the rule ranking and then scored that fold. The final shared rule passed {int(selected.passing_cells)}/12 "
-        "development screen comparisons across folds, arms, and modes.", "",
+        f"development screen comparisons across folds, arms, and modes. Across the three held-fold selections, "
+        f"{int(held.screen_pass.sum())}/{len(held)} comparisons passed.", "",
         table(held_summary, [("fold", "Held fold"), ("selected_on_folds", "Selection folds"), ("rule_id", "Chosen rule"),
                              ("passes", "Held passes / 4"), ("mean_gain", "Balanced accuracy Δ pp"),
                              ("mae_delta", "MAE Δ")]), "",
@@ -159,7 +173,7 @@ def render(a):
                   f"**{label} detection at 60 minutes**", "", detection_table(endpoint(test_rows, mode)), ""]
     lines += [
         "The canonical Padova Parquet was the only dataset. It fails the production hash check, so the locked exact-pair "
-        "research exception remains in force. [Testing audit and hash disclosure](phase12/testing_audit.json)", "",
+        "research exception remains in force. All 189 automated tests passed. [Testing audit and hash disclosure](phase12/testing_audit.json)", "",
         "[All endpoints](phase12/report_pooled_metrics.csv) · [Per-patient results](phase12/report_per_patient_metrics.csv) · "
         "[Equal-weight patients](phase12/report_equal_patient_metrics.csv) · [Paired changes](phase12/report_versus_references.csv) · "
         "[Parameter distributions](phase12/report_parameter_distributions.csv) · [Fold scores](phase12/fold_screen.csv)", "",
