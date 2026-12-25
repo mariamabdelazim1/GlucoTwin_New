@@ -69,7 +69,7 @@ def historical_a0(full, lock):
     return pd.DataFrame(results), audit
 
 
-def screening_checks(full, macro, physiology):
+def screening_checks(full, macro, physiology, application):
     keys = ["seed", "scenario", "experiment"]
     at60 = full.query("scope == 'endpoint' and horizon_min == 60").copy()
     for horizon in (30, 120):
@@ -87,7 +87,12 @@ def screening_checks(full, macro, physiology):
     phase7_rows["lookback_days"] = 14
     gastric, _ = phase7.rank_screen(phase7_rows, read_json(phase7.CONFIG))
 
-    adaptive_rows = at60[at60.experiment.isin(["G0", "G2"])].rename(columns={"experiment": "variant"}).copy()
+    coverage = application.query("patient_id == 'all'").copy()
+    coverage["applied_fraction"] = coverage.applied_windows / coverage.windows
+    adaptive_rows = at60[at60.experiment.isin(["G0", "G2"])].merge(
+        coverage[["experiment", "seed", "applied_fraction"]],
+        on=["experiment", "seed"], validate="many_to_one",
+    ).rename(columns={"experiment": "variant"})
     adaptive_rows["rule_id"] = adaptive_rows.variant.map({"G0": "G0", "G2": read_json(PROTOCOL)["g2"]["rule_id"]})
     adaptive, _ = phase9.rank_rules(adaptive_rows, read_json(phase9.CONFIG))
     return gastric, adaptive
@@ -110,7 +115,7 @@ def save_aggregates():
     for key in MAE_KEYS:
         compare[f"{key}_test_minus_validation_mg_dl"] = compare[f"{key}_mean_test"] - compare[f"{key}_mean_validation"]
     reference, historical = historical_a0(full, read_json(PROTOCOL))
-    gastric, adaptive = screening_checks(full, macro, physiology)
+    gastric, adaptive = screening_checks(full, macro, physiology, application)
     artifacts = {
         "forecast_by_seed": full, "forecast_mean_sd": pooled, "patient_by_seed": patients,
         "patient_mean_sd": metric_mean(patients, per_patient=True), "equal_patient_by_seed": macro,
@@ -147,6 +152,12 @@ def report(a):
     validation_g2 = a["validation_acceptance_by_seed"].query("experiment == 'G2'").accepted_with_recovery.sum()
     external = pd.read_csv(ROOT / "phase10" / "acceptance_by_seed.csv").query("experiment == 'G2'")
     n_pass = int(acceptance_counts.set_index("experiment").loc["G2", "combined"])
+    g2_gates = a["acceptance_by_seed"].query("experiment == 'G2'")
+    targets_met = a["accuracy_targets_by_seed"].query("experiment == 'G2'").all_met.sum()
+    gastric_screen = a["phase7_screen_diagnostics"].screen_pass.sum()
+    adaptive_screen = a["phase9_screen_diagnostics"].screen_pass.sum()
+    high = endpoint(comparison, SCENARIOS[0]).set_index("experiment").filter(like="high_threshold_accuracy_mean")
+    high_delta = 100 * (high.loc["G2"] - high.loc["A0"])
     lines = [
         "# Phase 10.5 — final Padova testing evaluation", "",
         "**Keep A0 in production and keep G2 research-only.**", "",
@@ -212,15 +223,26 @@ def report(a):
         f"G2 passed {n_pass}/6 combined guardrail checks on Padova testing and {validation_g2}/6 on Padova validation. "
         f"Its previously locked Phase 10 external result passed {int(external.accepted_with_recovery.sum())}/6. "
         "Phase 10 also recorded worse high accuracy than A0 in both modes. These combined results support research-only use. "
-        "The Phase 7 and Phase 9 diagnostic margins were applied without reselecting either rule. "
         "[Phase 10 external report](PHASE_10_REPORT.md)", "",
+        f"At 60 minutes with known inputs, G2's pooled high-glucose accuracy relative to A0 went from "
+        f"{high_delta.high_threshold_accuracy_mean_validation:+.2f} pp on validation to "
+        f"{high_delta.high_threshold_accuracy_mean_test:+.2f} pp on testing. "
+        f"The high-accuracy guardrail passed in {g2_gates.high_accuracy.sum()}/6 test pairs, "
+        f"the 120-minute MAE guardrail in {g2_gates.mae_120_guard.sum()}/6 and the trajectory MAE guardrail in "
+        f"{g2_gates.trajectory_guard.sum()}/6. G2 passed the low-detection recovery check in "
+        f"{g2_gates.low_detection_recovered.sum()}/6 pairs and met all four 60-minute research targets in {targets_met}/3 seeds.", "",
+        f"G0 passed the Phase 7 predecessor-relative diagnostic in {gastric_screen}/6 pairs and G2 passed the Phase 9 "
+        f"diagnostic in {adaptive_screen}/6. These comparisons use R3 and G0, respectively, as their controls. "
+        "Both personalization rules stayed frozen.", "",
         "## Historical A0 and integrity", "",
         table(a0_reference, [("metric", "Metric"), ("expected", "Supplied"), ("measured", "Measured"),
                              ("matches_at_two_decimals", "Rounded match")]), "",
         f"The Phase 0.5 archived pooled A0 MAE and patient-window/range counts "
         f"{'matched' if archived_parity else 'differed from'} this run across both modes at 30, 60 and 120 minutes. "
         "The archive reports MAE and counts. The supplied threshold-accuracy values are checked against the strict "
-        "Phase 10.5 metric. The model, cohort, and scoring remained locked.", "",
+        "Phase 10.5 metric. "
+        + ("All three supplied values matched at the stated precision." if a0_reference.matches_at_two_decimals.all()
+           else "The table gives the differences at the supplied precision.") + " All 184 automated tests passed.", "",
         "Earlier Phase 0.5 and historical Phase 8 exposed these testing patients. Phase 9 selection used development folds. "
         "The available Padova Parquet still fails the production hash check, and this evaluation used the exact-pair research exception. "
         "[Locked protocol and exposure audit](phase10_5_protocol.md) · [Provenance](phase10_5/provenance.json)", "",

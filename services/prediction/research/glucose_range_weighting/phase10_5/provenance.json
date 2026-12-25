@@ -1,0 +1,72 @@
+{
+  "started_utc": "2026-12-25T23:07:45.443090+00:00",
+  "protocol_commit": "5287ef8e78329951ca8734ec0cfb51bd2c756219",
+  "protocol_sha256": "35e57905d6883f8a15ea0edeaea4e961a5b1909a9dd69f10c96ff39e9567530e",
+  "data_path": "services/prediction/model_ready_5min.parquet",
+  "loaded_splits": [
+    "testing"
+  ],
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "strict_production_verification": "rejected_as_expected",
+  "testing_rows": 311040,
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "g0": {
+    "days": 14,
+    "strength": 0.25
+  },
+  "g2": {
+    "variant": "G2",
+    "rule_id": "G2_14d_scale0.25_cap0.5",
+    "days": 14,
+    "minimum_responses": 4,
+    "gain_scale": 0.25,
+    "strength_cap": 0.5,
+    "confidence_prior_responses": 8
+  },
+  "same_padova_scheduled_and_origin_held_proxy": true,
+  "test_windows": {
+    "window_count": 12882,
+    "origins_sha256": "aa8c816b9c4ce4f17927418cc3ae0caf64ecef1953cc417a98ec3ec55921defc",
+    "history_sha256": "12369b21d9bfbfeb5ea332fd03b47074680d6120cd0c3a7f1ff6e8d6f31c7515",
+    "known_inputs_sha256": "25f49d07329d34f75ea911ce636bff5521caa2bf457be40359ea79582334a6c4",
+    "targets_sha256": "bfc6b85cd61d5ab31bb87a7eb22a3808f73cbac856e565799a86983bac0dafc3",
+    "deployment_inputs_sha256": "dc8c00e012770d1eb4e1dad324852698aa7bcf89104ab17c43b0dc526005b749",
+    "windows_per_patient": {
+      "adolescent#008": 2147,
+      "adolescent#009": 2147,
+      "adult#001": 2147,
+      "adult#002": 2147,
+      "child#001": 2147,
+      "child#006": 2147
+    }
+  },
+  "eligible_meals": 3784,
+  "scored_meals_by_seed": {
+    "42": 3089,
+    "123": 3097,
+    "2026": 2974
+  },
+  "rk4_parity_max_mg_dl": {
+    "A0_42_known_inputs": 0.00019115710534833852,
+    "A0_42_deployment_no_new_events": 0.00019115710534833852,
+    "R3_42_known_inputs": 0.00021414062030089553,
+    "G0_42_known_inputs": 0.00019650353044653457,
+    "G2_42_known_inputs": 0.00018058371563256514,
+    "R3_42_deployment_no_new_events": 0.00021414062030089553,
+    "G0_42_deployment_no_new_events": 0.00019650353044653457,
+    "G2_42_deployment_no_new_events": 0.00018058371563256514,
+    "R3_123_known_inputs": 0.00018332660772557574,
+    "G0_123_known_inputs": 0.0001730328305029616,
+    "G2_123_known_inputs": 0.0001925367088801977,
+    "R3_123_deployment_no_new_events": 0.00018332660772557574,
+    "G0_123_deployment_no_new_events": 0.0001730328305029616,
+    "G2_123_deployment_no_new_events": 0.0001925367088801977,
+    "R3_2026_known_inputs": 0.0001875341658603702,
+    "G0_2026_known_inputs": 0.00017717827236651829,
+    "G2_2026_known_inputs": 0.0001875341658603702,
+    "R3_2026_deployment_no_new_events": 0.0001875341658603702,
+    "G0_2026_deployment_no_new_events": 0.00017717827236651829,
+    "G2_2026_deployment_no_new_events": 0.0001875341658603702
+  }
+}

@@ -1,0 +1,4 @@
+metric,expected,measured,difference,matches_at_two_decimals
+mae_mg_dl,15.74,15.740544525404706,0.0005445254047060644,True
+overall_accuracy_pct,77.12,77.11535475857787,-0.004645241422139179,True
+high_accuracy_pct,62.04,62.03779786359901,-0.0022021364009887634,True

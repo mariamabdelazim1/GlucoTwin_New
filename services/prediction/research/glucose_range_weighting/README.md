@@ -98,3 +98,9 @@ The starting checkout was `hosting_backend` at `447d90ea1ade3641ca91e9b21ee98d5e
 ## Phase 10 — independent evaluation of frozen G2
 
 See the [pre-outcome protocol](phase10_protocol.md), [hash lock](phase10_protocol.json) and [report](PHASE_10_REPORT.md). The runner uses the frozen A0, A1 and R3 checkpoints, the local research Padova dataset for matched validation, and the hash-locked clinical archive. It records the independent evaluation start in the ignored predictions directory before opening the clinical outcome columns. The reserved Padova testing rows are excluded. In the original run workspace, `python run_phase10.py --report` renders the report again from derived metrics.
+
+## Phase 10.5 — final Padova testing
+
+The [protocol](phase10_5_protocol.md) and [hash lock](phase10_5_protocol.json) predate access to the six original Padova testing patients. The runner `run_phase10_5.py --test` accepts only the canonical local Parquet and the locked checkpoints. It records the testing start before reading patient rows. The original workspace can render the [report](PHASE_10_5_REPORT.md) again with `run_phase10_5.py --report` using derived metrics.
+
+The locked run completed all forecasts and staged the derived metrics. Report generation initially omitted the applied-fraction column expected by the Phase 9 diagnostic. The final renderer joins the measured fractions from the application audit and regenerates the tables from those saved metrics. The protocol commit remains the reference for the frozen forecast execution.
