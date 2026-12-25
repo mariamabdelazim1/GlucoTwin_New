@@ -1,0 +1,287 @@
+{
+  "patients": [
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#006",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#003",
+      "windows": 146,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    }
+  ],
+  "window_count": 10881,
+  "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+  "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+  "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+  "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+  "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+  "provenance": {
+    "phase1_base_commit": "9e2cb645c12ff343008007e6ca6b6b1e97faa49c",
+    "config_sha256": "fe546445e4b4b88987efd2589a55fc3876c79c3be28722f771725783d068a969",
+    "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "development_windows": 36499,
+    "validation_windows": 10881,
+    "testing_rows_loaded": false,
+    "phase2_base_commit": "740ebe7c6fa78eaded5291a94e93bf4f67f21b15",
+    "phase3_calibration_sha256": "6c36b7baf7fd847d3858ebf6642a7683115d5762ed7b8c332055653d1450139a",
+    "reference_metrics_sha256": "280b90ffd96d247cd284a9d40510998a1374075ca42fa2270b25b980c7361d4a",
+    "phase3_base_commit": "5a2a992771962974b721c487ab7e62ebe6d9b7d9",
+    "phase4_config_sha256": "82f9ddd986675b9534b2c0c59a7079a93b47e34c18c702ca1846a1020aafd616",
+    "phase3_metrics_sha256": "02c6fabd6dc0fe6101874cad48adf43ca51a5eb3712a07ea6a3559084031722e",
+    "phase3_diagnostic_sha256": "2503bb4728a273b9509d2d7800260ae1a780aacbd369921ac06b01cefc4eabfb",
+    "phase4_base_commit": "3dbf1960aea097eba6a2daf1265435fbe56bf4eb",
+    "phase5_config_sha256": "81234ad7789bdd686da12760877ba570e7aa0dd2a3b8324650825d631a97cf98",
+    "phase5_base_commit": "59fade98a2b03f4e34633bcd5ce27807dcc142e6",
+    "phase5_metrics_sha256": "a9465c14b9e79dd3fb868c75a1948219c6f649ee90bb6225374615c1a808f27d",
+    "phase5_runs_sha256": "453a7afabd630260216fef315a5065e659cce96bde838111672927428fcf9c39",
+    "phase5_5_config_sha256": "1aabbabd9884e96abdf4148685412f723ea57e500adc05136ccefffd892cb9cf"
+  },
+  "A0_independent": [
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 30,
+      "range": "overall",
+      "windows": 10881,
+      "correct": 9025,
+      "threshold_accuracy": 0.8294274423306681,
+      "mae": 13.784976497860846
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 30,
+      "range": "low",
+      "windows": 265,
+      "correct": 200,
+      "threshold_accuracy": 0.7547169811320755,
+      "mae": 15.244841953493514
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 30,
+      "range": "normal",
+      "windows": 9851,
+      "correct": 8370,
+      "threshold_accuracy": 0.8496599330017257,
+      "mae": 12.194620848645924
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 30,
+      "range": "high",
+      "windows": 765,
+      "correct": 455,
+      "threshold_accuracy": 0.5947712418300654,
+      "mae": 33.75847866083282
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 60,
+      "range": "overall",
+      "windows": 10881,
+      "correct": 7892,
+      "threshold_accuracy": 0.7253009833654995,
+      "mae": 17.85969761484807
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 60,
+      "range": "low",
+      "windows": 255,
+      "correct": 159,
+      "threshold_accuracy": 0.6235294117647059,
+      "mae": 19.98678768382353
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 60,
+      "range": "normal",
+      "windows": 9743,
+      "correct": 7322,
+      "threshold_accuracy": 0.7515139074207123,
+      "mae": 15.368532244018567
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 60,
+      "range": "high",
+      "windows": 883,
+      "correct": 411,
+      "threshold_accuracy": 0.4654586636466591,
+      "mae": 44.73287569004979
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 120,
+      "range": "overall",
+      "windows": 10881,
+      "correct": 6421,
+      "threshold_accuracy": 0.5901112030144289,
+      "mae": 22.799905278623328
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 120,
+      "range": "low",
+      "windows": 264,
+      "correct": 117,
+      "threshold_accuracy": 0.4431818181818182,
+      "mae": 29.403881347540654
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 120,
+      "range": "normal",
+      "windows": 9849,
+      "correct": 5995,
+      "threshold_accuracy": 0.6086912376891055,
+      "mae": 20.844166754417486
+    },
+    {
+      "scenario": "known_inputs",
+      "horizon_min": 120,
+      "range": "high",
+      "windows": 768,
+      "correct": 309,
+      "threshold_accuracy": 0.40234375,
+      "mae": 45.6106071571509
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 30,
+      "range": "overall",
+      "windows": 10881,
+      "correct": 9014,
+      "threshold_accuracy": 0.8284165058358607,
+      "mae": 13.835493510396764
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 30,
+      "range": "low",
+      "windows": 265,
+      "correct": 202,
+      "threshold_accuracy": 0.7622641509433963,
+      "mae": 14.841962418466244
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 30,
+      "range": "normal",
+      "windows": 9851,
+      "correct": 8358,
+      "threshold_accuracy": 0.8484417825601461,
+      "mae": 12.259243824677762
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 30,
+      "range": "high",
+      "windows": 765,
+      "correct": 454,
+      "threshold_accuracy": 0.5934640522875817,
+      "mae": 33.78441036448759
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 60,
+      "range": "overall",
+      "windows": 10881,
+      "correct": 7493,
+      "threshold_accuracy": 0.6886315595993016,
+      "mae": 19.97375250585749
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 60,
+      "range": "low",
+      "windows": 255,
+      "correct": 161,
+      "threshold_accuracy": 0.6313725490196078,
+      "mae": 19.49841483621036
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 60,
+      "range": "normal",
+      "windows": 9743,
+      "correct": 6966,
+      "threshold_accuracy": 0.7149748537411474,
+      "mae": 16.971949755772297
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 60,
+      "range": "high",
+      "windows": 883,
+      "correct": 366,
+      "threshold_accuracy": 0.4144960362400906,
+      "mae": 53.23284118064802
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 120,
+      "range": "overall",
+      "windows": 10881,
+      "correct": 5535,
+      "threshold_accuracy": 0.5086848635235732,
+      "mae": 29.206643939204497
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 120,
+      "range": "low",
+      "windows": 264,
+      "correct": 117,
+      "threshold_accuracy": 0.4431818181818182,
+      "mae": 28.560216542446252
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 120,
+      "range": "normal",
+      "windows": 9849,
+      "correct": 5316,
+      "threshold_accuracy": 0.5397502284495888,
+      "mae": 24.28267669522807
+    },
+    {
+      "scenario": "deployment_no_new_events",
+      "horizon_min": 120,
+      "range": "high",
+      "windows": 768,
+      "correct": 102,
+      "threshold_accuracy": 0.1328125,
+      "mae": 92.57488641142845
+    }
+  ],
+  "A0_max_absolute_difference_vs_phase5": 7.105427357601002e-15
+}

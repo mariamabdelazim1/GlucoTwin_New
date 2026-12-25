@@ -66,4 +66,19 @@ python services/prediction/research/glucose_range_weighting/run_phase5.py --repo
 
 Pass `--variant P3` or repeated variant flags to split the grid. Run the inference benchmark after the training workers exit. Checkpoints and temporary benchmark data are under ignored `outputs/phase5/`. See the [preprocessing audit and protocol](phase5_protocol.md) and [report](PHASE_5_REPORT.md).
 
+## Phase 5.5 — low-glucose recovery
+
+Run from this research directory with the existing Phase 5 experiment inputs and local A1, T4 and P3 checkpoints.
+
+```bash
+python run_phase5_5.py --prepare
+python run_phase5_5.py --controls
+python run_phase5_5.py --train-seed 42
+python run_phase5_5.py --train-seed 123
+python run_phase5_5.py --train-seed 2026
+python run_phase5_5.py --report
+```
+
+The [protocol](phase5_5_protocol.md) describes the baseline audit, frozen loss settings and ranking. The [report](PHASE_5_5_REPORT.md) compares both forecast modes. Use repeatable `--variant` flags to run a subset. Training resumes from completed epochs in the ignored output directory.
+
 The starting checkout was `hosting_backend` at `447d90ea1ade3641ca91e9b21ee98d5e44d51e02`. Local `mariam` started at `ac43ec0a503897428125bd1ff6ec5afacc527c69` after fetching remote `mariam` at `bb17fa6e20bc17bcfbf9de6783a70879cb2986b8`. Pulling `mariam` required no update. Integrating `origin/main` fast-forwarded the branch 22 commits to `9391d36d728ee70bd91b0e8b67a8d395f9d27d4c`, the research run's base.

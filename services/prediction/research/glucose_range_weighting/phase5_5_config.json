@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "experiments": {
+    "R1": {"low": 1.25},
+    "R2": {"low": 1.5},
+    "R3": {"low": 2.0},
+    "R4": {"low_overprediction": 2.0},
+    "R5": {"falling_trend": true},
+    "R6": {"high": 1.5}
+  },
+  "falling_trend": {
+    "noise_floor_mg_dl_per_step": 3.0,
+    "calibration_windows": 2048,
+    "initial_fraction_of_point_loss": 0.20
+  },
+  "known_60m_accuracy_targets": {"low": 0.6235, "normal": 0.75, "high": 0.52},
+  "low_false_positive_rate_margin": 0.01
+}

@@ -4,6 +4,7 @@ outputs/phase2/
 outputs/phase3/
 outputs/phase4/
 outputs/phase5/
+outputs/phase5_5/
 *.npz
 *.pt
 *.parquet
