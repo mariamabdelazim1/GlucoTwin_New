@@ -1,0 +1,57 @@
+{
+  "patients": [
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#006",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#003",
+      "windows": 146,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    }
+  ],
+  "window_count": 10881,
+  "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+  "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+  "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+  "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+  "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+  "eligible_meals": 3226,
+  "scored_historical_gains": 2668,
+  "kernel_parity_max_mg_dl": {
+    "A0_known_inputs": 0.00019746112789675863,
+    "A0_deployment_no_new_events": 0.00019746112789675863,
+    "A0+G0_known_inputs": 0.00017256644123619935,
+    "A0+G0_deployment_no_new_events": 0.00017256644123619935,
+    "A0+G2_known_inputs": 0.00017181334263227654,
+    "A0+G2_deployment_no_new_events": 0.00017181334263227654
+  },
+  "development_choice": "A0"
+}

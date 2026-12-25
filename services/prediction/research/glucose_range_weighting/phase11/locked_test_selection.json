@@ -1,0 +1,29 @@
+{
+  "selected_on_development": "A0",
+  "variants": {
+    "A0+G0": {
+      "strength": 0.25
+    },
+    "A0+G2": {
+      "rule": {
+        "variant": "G2",
+        "rule_id": "G2_14d_scale0.25_cap0.5",
+        "days": 14,
+        "minimum_responses": 4,
+        "gain_scale": 0.25,
+        "strength_cap": 0.5,
+        "confidence_prior_responses": 8
+      }
+    }
+  },
+  "plan_sha256": "768d376d1593033f617aa2df4a192846d87d83c03d962732490e8bc98c6dade0",
+  "pretest_artifacts": {
+    "development_audit.json": "e958e5da5971362982f3f76e39cc2f07f59f7ac48786315a22c95bbc4dcc5fdd",
+    "development_acceptance.csv": "7bf947f39460768b15fb283a6af2e2f1b2d0dcf600a17060072e7d1f3a0420ee",
+    "development_objective.csv": "900af8370c3dd1f15e95408f201b01b2e6a736b9c04a9a30b1f0f4385cdd9dcd",
+    "validation_audit.json": "0d35b718c1e86821e884d8d511795425be23f8f56b0ad2a2a68314a2cef4023a",
+    "validation_acceptance.csv": "5bf8e2aea1525707257c6a47032293f08d7568fd29b664168c63ce93e440ff1f",
+    "validation_objective.csv": "aad0409cb448e82996e0a7b5551112629d0f0dc20ac0eb9bbf8f585ffe0ee268",
+    "development_selection.csv": "9f8094f31a53cfbae4d1d0fe48d180f1dd4eea5b1e91ddc2500a1eda15c75523"
+  }
+}
