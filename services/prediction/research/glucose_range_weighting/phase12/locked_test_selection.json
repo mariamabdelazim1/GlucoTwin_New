@@ -1,0 +1,14 @@
+{
+  "plan_sha256": "83a92a6f401f09a189111cbc41c71dd1a82512873fb3a018fc330e21df431480",
+  "selection_sha256": "c33cedc29524e96cead7403109d364aa5ed4bff41fef1f88dfeb27a2727a59e8",
+  "validation_sha256": {
+    "validation_audit.json": "699d5be2ade0a3b9c24e4cd51b5e8d291ae7f63966a9eab30638b81d6a7b8353",
+    "validation_acceptance.csv": "01ffec5296974376d22533224b04b3c61dcb8b3b859858605046ae89058ec91f",
+    "validation_objective.csv": "334f804f6738659989cce0dc65f11d0921925ed826fea1c7cda504a6ba123aa7"
+  },
+  "rule": {
+    "rule_id": "I1_14d_cap0.5",
+    "days": 14,
+    "strength_cap": 0.5
+  }
+}

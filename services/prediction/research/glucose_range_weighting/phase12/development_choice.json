@@ -1,0 +1,27 @@
+{
+  "rule": {
+    "rule_id": "I1_14d_cap0.5",
+    "days": 14,
+    "strength_cap": 0.5
+  },
+  "development": {
+    "windows": 36499,
+    "insulin_responses": 4820,
+    "coannounced_meal_responses": 4820,
+    "eligible_residual_fraction_max": 0.3481749707673289,
+    "scored_prior_insulin_gains_by_days": {
+      "7": 3423,
+      "14": 3334,
+      "28": 3200
+    },
+    "invalid_insulin_grid_scores": 0,
+    "scored_prior_gastric_gains": 5903
+  },
+  "evidence_sha256": {
+    "fold_screen.csv": "453356d1249fba602fefd5663d697bbdf8a87a8f8370e939aca2b2c056503d55",
+    "development_ranking.csv": "8662d7df3e4c3e974fa4d1ba58592b029aca11d660db2a0dc6c12ee627b9d1c5",
+    "held_fold_scores.csv": "45dc42eaff80624e6a7605ef4e4dc816bb276e705fd1c2e4923a2ac6827ffef0",
+    "fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "development_response_eligibility.csv": "adb095a5c34c74bd958de60170a1e394aa12f156805cdca58523fa69a5d0c1c5"
+  }
+}
