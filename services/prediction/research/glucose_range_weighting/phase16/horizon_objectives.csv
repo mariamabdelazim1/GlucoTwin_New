@@ -1,0 +1,11 @@
+experiment,scenario,early_preserved,late_improved,false_alarms_reduced,phase16_goal_met,120m_accuracy_gain,120m_mae_change,false_call_change_total
+H1,known_inputs,True,False,True,False,-0.011028398125172312,0.2289008844542444,-94
+H2,known_inputs,True,False,True,False,-0.0065251355573935355,0.07289084840386195,-64
+H3,known_inputs,True,True,True,True,0.0006433232239684283,-0.006146994128283012,-15
+H4,known_inputs,True,False,True,False,-0.008638911864718324,0.16226809820791388,-89
+H5,known_inputs,True,False,True,False,-0.011028398125172312,0.2289008844542444,-94
+H1,deployment_no_new_events,True,False,True,False,-0.018013050271114772,0.8590207292954197,-49
+H2,deployment_no_new_events,True,False,True,False,-0.011855527984560243,0.49027462517306475,-32
+H3,deployment_no_new_events,True,False,True,False,-0.0008271298593879317,0.07711703917955504,-5
+H4,deployment_no_new_events,True,False,True,False,-0.016174983916919405,0.762469576920985,-47
+H5,deployment_no_new_events,True,False,True,False,-0.018013050271114772,0.8590207292954197,-49

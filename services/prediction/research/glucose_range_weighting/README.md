@@ -128,3 +128,7 @@ Run `run_phase15.py --develop` for the patient-disjoint gate screen under the [p
 ## Phase 15.5 — frozen Padova retest
 
 The [protocol](phase15_5_protocol.md) freezes A0, A0+G2, R4 and P15-G5. The runner requires the committed [test lock](phase15_5_lock.json) for `run_phase15_5.py --test`, checks the Phase 10.5 window digests and verifies A0/A0+G2 against archived Phase 11 testing metrics. Use `--report` in the evaluation workspace to regenerate the [report](PHASE_15_5_REPORT.md) from derived metrics.
+
+## Phase 16 — horizon-specific residual correction
+
+Run `run_phase16.py --develop` for the patient-disjoint screen and nested H3 fits under the [protocol](phase16_protocol.md). Commit the result of `--lock` before `--validate`. This phase reads development and validation patients only. Run `--report` in the evaluation workspace to render the [comparison](PHASE_16_REPORT.md) from derived metrics.

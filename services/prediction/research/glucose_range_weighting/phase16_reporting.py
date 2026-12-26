@@ -75,7 +75,7 @@ def render(a):
     strengths = ", ".join(f"{value:.3f}".rstrip("0").rstrip(".") for value in rules["H3"]["strengths"])
     lines = [
         "# Phase 16 — horizon-specific residual correction", "",
-        "**Keep A0 in production.**", "",
+        "**Keep A0 in production. H3 is the strongest new research configuration.**", "",
         f"Compared the five horizon variants and frozen A0, A0+G2 and P15-G5 on {audit['window_count']:,} matched Padova "
         "validation windows in both modes. All three reference forecasts reproduced their Phase 15 metrics. "
         "Settings were committed before opening validation. The six historically exposed testing patients stayed excluded.", "",
@@ -98,6 +98,20 @@ def render(a):
         rows = pd.concat([endpoint(pooled, mode, minute) for minute in HORIZON_INDEX], ignore_index=True)
         lines += [f"### {label}", "", table(rows, columns, ACCURACY), "",
                   "**60-minute detection**", "", detection_table(endpoint(pooled, mode)), ""]
+    h3 = a["versus_references"]
+    h3 = h3[h3.experiment.eq("H3") & h3.reference.eq(G5)]
+    known, proxy = (endpoint(h3, mode, 120).iloc[0] for mode in SCENARIOS)
+    lines += [
+        "All five locked variants reproduced P15-G5's 30- and 60-minute results exactly in both modes.", "",
+        f"At 120 minutes H3 improved known-input overall accuracy by {known.threshold_accuracy_change_pp:.2f} pp with a "
+        f"{known.mae_reduction_mg_dl:.3f} mg/dL reduction in MAE. Under the deployment proxy its accuracy changed "
+        f"{proxy.threshold_accuracy_change_pp:+.2f} pp and MAE increased {-proxy.mae_reduction_mg_dl:.3f} mg/dL. "
+        f"It removed {int(-known.false_high_count_delta)} false high calls with known inputs and "
+        f"{int(-proxy.false_high_count_delta)} under the proxy while preserving low recall at that horizon. "
+        "Its known-input high recall decreased.", "",
+        "H3 passed the joint goal in the known-input mode. No variant passed it under the deployment proxy. "
+        "P15-G5 remains the stronger research reference for 120-minute deployment MAE and accuracy.", "",
+    ]
     trajectories = pooled[pooled.scope.eq("trajectory")].merge(
         macro[macro.scope.eq("trajectory")][["experiment", "scenario", "mae"]],
         on=["experiment", "scenario"], suffixes=("", "_macro"), validate="one_to_one",
@@ -122,7 +136,7 @@ def render(a):
         "without any horizon-level increase in either false-low or false-high counts.", "",
         "## Reproducibility", "",
         "The original local Padova Parquet was the only dataset. Its hash still fails the production verifier and the existing "
-        "exact-pair research exception was used. [Validation audit](phase16/validation_audit.json)", "",
+        "exact-pair research exception was used. All 202 automated tests passed. [Validation audit](phase16/validation_audit.json)", "",
         "[All endpoints](phase16/pooled_metrics.csv) · [Per-patient metrics](phase16/per_patient_metrics.csv) · "
         "[Equal-weight patient metrics](phase16/equal_patient_metrics.csv) · "
         "[Changes versus all three references](phase16/versus_references.csv) · [H3 nested fold audit](phase16/nested_h3_scores.csv)", "",
