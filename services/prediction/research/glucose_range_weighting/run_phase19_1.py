@@ -146,6 +146,10 @@ def oracles(replay, future, target, theta, state, records, baseline, settings, c
     reference_trace = forecast_batch(state, future, theta)
     baseline_negative = (reference_trace[:, :, 7] > 1.).any(axis=1)
     baseline_mae = np.abs(baseline - target).mean(axis=1)
+    main_fits = ("single_tmax_g", "group_insulin", "group_all_parameters", "state_all_hidden")
+    shared_clean = ~baseline_negative & np.array([
+        all(fits[name].negative_egp_steps == 0 for name in main_fits) for fits in fit_results
+    ])
     rows = list(trajectory_rows("frozen_A0+G2", SCENARIOS[0], baseline, target, future, records, settings))
     headroom, fitted_values = [], []
     use_60 = cohorts(records, target, future, 60, 11, settings)
@@ -163,6 +167,7 @@ def oracles(replay, future, target, theta, state, records, baseline, settings, c
             if not mask.any():
                 continue
             clean = mask & ~baseline_negative & (full_negative == 0)
+            common_clean = mask & shared_clean
             headroom.append({
                 "fit": fit_name, "cohort_60m": cohort, "n": int(mask.sum()),
                 "baseline_trajectory_mae": float(baseline_mae[mask].mean()), "fitted_trajectory_mae": float(fit_mae[mask].mean()),
@@ -170,6 +175,10 @@ def oracles(replay, future, target, theta, state, records, baseline, settings, c
                 "negative_egp_windows": int((full_negative[mask] > 0).sum()),
                 "both_egp_nonnegative_windows": int(clean.sum()),
                 "mae_reduction_both_egp_nonnegative": float((baseline_mae[clean] - fit_mae[clean]).mean()) if clean.any() else None,
+                "common_egp_nonnegative_windows": int(common_clean.sum()),
+                "mae_reduction_common_egp_nonnegative": (
+                    float((baseline_mae[common_clean] - fit_mae[common_clean]).mean()) if common_clean.any() else None
+                ),
                 "mean_bound_fraction": float(np.mean([fit.bound_fraction for fit, keep in zip(fits, mask, strict=True) if keep])),
                 "objective_eval_mean": float(np.mean([fit.evaluations for fit, keep in zip(fits, mask, strict=True) if keep])),
                 "solver_converged": sum(fit.status > 0 for fit, keep in zip(fits, mask, strict=True) if keep),
@@ -181,7 +190,9 @@ def oracles(replay, future, target, theta, state, records, baseline, settings, c
                 fitted_values.append({"fit": fit_name, "cohort_60m": cohort, "quantity": name, "n": int(mask.sum()),
                                       "median_frozen": float(np.median(antes[mask])),
                                       "median_fit": float(np.median(after[mask])),
-                                      "median_paired_change": float(np.median(after[mask] - antes[mask]))})
+                                      "median_paired_change": float(np.median(after[mask] - antes[mask])),
+                                      "fitted_below_frozen": int((after[mask] < antes[mask] - 1.e-8).sum()),
+                                      "fitted_above_frozen": int((after[mask] > antes[mask] + 1.e-8).sum())})
     return pd.DataFrame(rows), pd.DataFrame(headroom), pd.DataFrame(fitted_values)
 
 

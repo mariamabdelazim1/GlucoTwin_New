@@ -39,7 +39,8 @@
       12.0,
       12.0
     ],
-    "max_evaluations": 38
+    "max_evaluations": 38,
+    "verification_evaluations": 80
   },
   "files": {
     "services/prediction/research/glucose_range_weighting/phase10_protocol.md": "5f7ea03e74f41061696eab9e284363946778dbedef343432f173ac637fcc2a44",
@@ -97,9 +98,9 @@
     "services/prediction/research/glucose_range_weighting/phase15_protocol.md": "32ec5b507c909201661f81d61bbf5a225d8e9a3ea23ddbb30b43eb6a82a22f56",
     "services/prediction/research/glucose_range_weighting/gated_residual.py": "4199fea383e1b865ec507c406b0f49905b81c15f38c9914a9d53acf2a8eaece2",
     "services/prediction/research/glucose_range_weighting/run_phase15.py": "fd52ea1850f07a31e15a6ba88df246490bbe60a26588951fe0e1885b79e3408c",
-    "services/prediction/research/glucose_range_weighting/phase19_1_protocol.md": "39ee0812a1f63698bd120c0b93782dc88d4aaa086ba47ad3983af566a5ef9242",
-    "services/prediction/research/glucose_range_weighting/run_phase19_1.py": "3cd6d9c998f025ecae843bb13d0721b176fbb7b9d21177c10a9e909f45d1c038",
-    "services/prediction/research/glucose_range_weighting/timing_state_diagnostics.py": "5ccfd0b7b9358dfcdcce62a2c804c1679e471266cd727a6aa6eed45c84fbf20c",
+    "services/prediction/research/glucose_range_weighting/phase19_1_protocol.md": "2b357833d03cde93146a0e19f336085f63dd2cffa00c1f1a9ab730c795cffc4d",
+    "services/prediction/research/glucose_range_weighting/run_phase19_1.py": "d441ea598b74c4e1caee3a52b8b19b72f3d9bc04ca3b63de2d937b96768816d1",
+    "services/prediction/research/glucose_range_weighting/timing_state_diagnostics.py": "564111d02deac2da7258c348c16bf4c601700eefdc9d3c0cad207cfdf02d3647",
     "services/prediction/research/glucose_range_weighting/timing_metric_rows.py": "78ddb183abcb4fcf9889b97c2de57069045a9f9f2becb4020aefbdda2445ece9",
     "services/prediction/research/glucose_range_weighting/event_uncertainty.py": "3d237c7a69c1fd308047e4d84d0f70207ba93c9ecdd4e5bab0ce3efdd46035f2",
     "services/prediction/research/glucose_range_weighting/phase15_plan.json": "a49e23ee4ca8d36fb8475291736d5997337e12f47a2133803ed9ba80fe4f0055",

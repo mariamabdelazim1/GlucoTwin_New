@@ -142,14 +142,21 @@ def fit_window(history, future, target, baseline_theta, base_state, parameter_ix
     for initial in starts:
         solve = least_squares(residual, initial, bounds=(lower, upper), method="trf", max_nfev=config["max_evaluations"],
                               ftol=1e-6, xtol=1e-6, gtol=1e-6)
-        for candidate, status in ((initial, 0), (solve.x, solve.status)):
+        evaluations = int(solve.nfev)
+        candidates = [(initial, 0), (solve.x, solve.status)]
+        if solve.status == 0 and config.get("verification_evaluations", 0):
+            verify = least_squares(residual, solve.x, bounds=(lower, upper), method="trf",
+                                   max_nfev=config["verification_evaluations"], ftol=1e-6, xtol=1e-6, gtol=1e-6)
+            evaluations += int(verify.nfev)
+            candidates.append((verify.x, verify.status))
+        for candidate, status in candidates:
             theta, origin, trace = simulate(candidate)
             prediction = glucose_from_trace(trace)
             if np.isfinite(trace).all() and (prediction > 0.).all() and (trace >= 0.).all():
                 mse = float(np.mean((prediction - target)**2))
                 boundary = float(np.mean(np.minimum(candidate - lower, upper - candidate) < .02 * (upper - lower)))
                 result_rows.append((mse, StateFit(theta, origin, prediction, int((trace[:, 7] > 1.).sum()),
-                                                  int(status), int(solve.nfev), boundary)))
+                                                  int(status), evaluations, boundary)))
     if not result_rows:
         raise ValueError("No positive physically bounded trajectory in oracle search")
     return min(result_rows, key=lambda pair: pair[0])[1]
