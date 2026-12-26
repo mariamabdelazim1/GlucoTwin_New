@@ -85,11 +85,12 @@ def test_egp_loss_is_differentiable_and_preserves_original_forecast_and_prior():
     with patch.object(optimize, "advance", objective.record):
         captured = optimize.simulate(h, future, theta)
     torch.testing.assert_close(captured, original)
+    trace = torch.stack(objective.boundaries, dim=1)
     loss, point, prior = objective(captured, target, theta, h[:, -1, 0])
     torch.testing.assert_close(point, stock[1])
     torch.testing.assert_close(prior, stock[2])
     assert loss > stock[0] and not objective.boundaries
-    gradient = torch.autograd.grad(loss - stock[0], theta)[0]
+    gradient = torch.autograd.grad(physiological_penalty(trace, captured, .5, 0.), theta)[0]
     assert gradient[:,2].min() > 0.
     assert gradient[:,5].abs().max() < 1e-6
     assert physiological_penalty(torch.full((1,3), .5), torch.full((1,3), 90.), .5, 1.) == 0.
