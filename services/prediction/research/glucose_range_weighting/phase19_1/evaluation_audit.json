@@ -1,0 +1,84 @@
+{
+  "plan_commit": "03c6eb1ca95a0a0e90f5fcdaef0e51f53dc3ed08",
+  "testing_rows_loaded": false,
+  "archived_validation_reproduced": true,
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "development": {
+    "loaded_split": "development",
+    "windows_source_rows": 881280,
+    "patients": 17,
+    "testing_rows_loaded": false,
+    "window_count": 36499,
+    "trace_parity_mg_dl": {
+      "A0/origin_q1": 5.684341886080802e-14,
+      "A0/known_inputs": 0.000244140625,
+      "A0/deployment_no_new_events": 0.000213623046875,
+      "A0+G2/origin_q1": 5.684341886080802e-14,
+      "A0+G2/known_inputs": 0.0002288818359375,
+      "A0+G2/deployment_no_new_events": 0.0002288818359375
+    },
+    "oracle_windows": 295,
+    "full_forecast_windows": 36499
+  },
+  "validation": {
+    "loaded_split": "validation",
+    "windows_source_rows": 262999,
+    "patients": [
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#006",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#003",
+        "windows": 146,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      }
+    ],
+    "testing_rows_loaded": false,
+    "window_count": 10881,
+    "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+    "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+    "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+    "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+    "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+    "trace_parity_mg_dl": {
+      "A0/origin_q1": 5.684341886080802e-14,
+      "A0/known_inputs": 0.0001983642578125,
+      "A0/deployment_no_new_events": 0.0001983642578125,
+      "A0+G2/origin_q1": 5.684341886080802e-14,
+      "A0+G2/known_inputs": 0.0001678466796875,
+      "A0+G2/deployment_no_new_events": 0.0001678466796875
+    },
+    "oracle_windows": 211,
+    "full_forecast_windows": 10881
+  }
+}

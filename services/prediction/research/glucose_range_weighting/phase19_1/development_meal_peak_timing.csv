@@ -1,0 +1,4 @@
+experiment,n,matched_interior_peaks,actual_boundary_peaks,predicted_boundary_peaks,median_delay_minutes,median_absolute_delay_minutes,late_fraction_among_interior,observed_peak_mean_mg_dl,predicted_peak_mean_mg_dl,peak_bias_mg_dl,peak_mae_mg_dl,new_bolus_windows,appearance_peak_minutes,appearance_boundary_peaks,appearance_peak_rate_mmol_min,median_tmax_g_minutes,split
+A0,3442,1219,660,2024,10.0,15.0,0.638228055783429,166.2415008544922,163.153564453125,-3.0879523754119873,16.4852352142334,3442,70.0,311.0,1.3443238735198975,73.91970825195312,development
+A0+G2,3442,1219,660,2025,10.0,15.0,0.638228055783429,166.2415008544922,162.7661895751953,-3.4753031730651855,16.255468368530273,3442,70.0,328.0,1.3338499069213867,73.92215728759766,development
+P15-G5,3442,1230,660,2014,10.0,15.0,0.6560975609756098,166.2415008544922,165.626251547973,-0.6152520982746756,16.591055418721297,3442,,,,,development

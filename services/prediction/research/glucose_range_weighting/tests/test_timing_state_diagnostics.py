@@ -44,7 +44,7 @@ def test_single_parameter_oracle_keeps_all_other_outputs_and_observed_q1():
     target_state, _ = replay_states(history, true)
     target = glucose_from_trace(state_forecast(target_state, future, true))
     config = {"state_scale_floor": [0., 5., 400., 400., 3., .01, .01, .1, 12., 12.],
-              "state_relative_limit": .5, "max_evaluations": 35}
+              "state_relative_limit": .5, "max_evaluations": 1, "verification_evaluations": 35}
     fit = fit_window(history, future, target, theta.astype(np.float32), baseline, (4,), (), config)
     np.testing.assert_allclose(fit.theta[4], true[4], atol=.02)
     np.testing.assert_array_equal(np.delete(fit.theta, 4), np.delete(theta.astype(np.float32), 4))

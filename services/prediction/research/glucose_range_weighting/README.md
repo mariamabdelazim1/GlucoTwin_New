@@ -136,3 +136,7 @@ Run `run_phase16.py --develop` for the patient-disjoint screen and nested H3 fit
 ## Phase 17 — forecast error and future-input diagnosis
 
 Run `run_phase17.py --evaluate` for the frozen P15-G5 factorial under the [diagnostic protocol](phase17_protocol.md). The runner reads development and validation only and checks the deployment and complete-input forecasts against Phase 15. Use `--report` for the [report](PHASE_17_REPORT.md) from the aggregate CSVs.
+
+## Phase 19.1 — physiological timing and state diagnosis
+
+Run `run_phase19_1.py --evaluate` for the frozen forecasts, aligned state traces, bounded sensitivities and stratified retrospective fits in the [protocol](phase19_1_protocol.md). The runner reads only development and validation. Run `--report` to render the [diagnostic report](PHASE_19_1_REPORT.md) from the aggregate CSVs.
