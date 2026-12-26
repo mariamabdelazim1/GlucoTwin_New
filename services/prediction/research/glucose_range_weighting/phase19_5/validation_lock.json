@@ -1,0 +1,90 @@
+{
+  "plan_sha256": "e7f9d3be2e126981796f42ee7ceca584ee0e3a2b776006fe17b7e3d216e076ab",
+  "rules": {
+    "I6": [
+      {
+        "id": "I4-28d-0.60",
+        "family": "I4",
+        "days": 28,
+        "strength_cap": 0.6
+      },
+      {
+        "id": "I5-14d-0.35",
+        "family": "I5",
+        "days": 14,
+        "strength_cap": 0.35
+      }
+    ],
+    "I4": [
+      {
+        "id": "I4-28d-0.60",
+        "family": "I4",
+        "days": 28,
+        "strength_cap": 0.6
+      }
+    ],
+    "I5": [
+      {
+        "id": "I5-14d-0.35",
+        "family": "I5",
+        "days": 14,
+        "strength_cap": 0.35
+      }
+    ],
+    "I1": [
+      {
+        "id": "I1-fall-mild",
+        "family": "I1",
+        "rise_log": 0.0,
+        "fall_log": -0.1,
+        "meal_attenuation": 0.55
+      }
+    ],
+    "I2": [
+      {
+        "id": "I2-peripheral",
+        "family": "I2",
+        "trend_logs": [
+          0.1,
+          0.08,
+          0.0
+        ],
+        "egp_log_reduction": 0.0,
+        "meal_attenuation": 0.55
+      }
+    ],
+    "I3": [
+      {
+        "id": "I1-fall-mild",
+        "family": "I1",
+        "rise_log": 0.0,
+        "fall_log": -0.1,
+        "meal_attenuation": 0.55
+      },
+      {
+        "id": "I2-egp",
+        "family": "I2",
+        "trend_logs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "egp_log_reduction": 0.12,
+        "meal_attenuation": 0.55
+      }
+    ]
+  },
+  "development_insulin_audit": {
+    "eligible_responses": 4820,
+    "with_coannounced_meal": 4820,
+    "history_with_logged_bolus": 27473,
+    "I4_invalid_grid_responses": 0,
+    "I5_invalid_grid_responses": 0
+  },
+  "evidence": {
+    "development_folds": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "development_screen": "594396114ced715dd30af19cae389aacdebede91c7a4e5e9197db085f085c750",
+    "development_ranking": "23420675290e8f6a94cd539ac790d0995642523e360e2bb1759282edd74aba8d",
+    "development_eligibility": "adb095a5c34c74bd958de60170a1e394aa12f156805cdca58523fa69a5d0c1c5"
+  }
+}
