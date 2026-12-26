@@ -1,0 +1,96 @@
+{
+  "phase": "19.6",
+  "models": [
+    "A0",
+    "P15-G5",
+    "C4",
+    "S3",
+    "I4",
+    "I6"
+  ],
+  "testing": {
+    "test_patients": [
+      "adolescent#008",
+      "adolescent#009",
+      "adult#001",
+      "adult#002",
+      "child#001",
+      "child#006"
+    ],
+    "test_rows": 311040,
+    "windows": 12882,
+    "windows_per_patient": 2147,
+    "stride_steps": 24
+  },
+  "gate": {
+    "family": "P15-G5",
+    "rule_id": "P15-G5.G1+G2.v2",
+    "components": [
+      "P15-G1.v2",
+      "P15-G2.v2"
+    ]
+  },
+  "c4": [
+    {
+      "id": "C4-28d",
+      "family": "C4",
+      "days": 28,
+      "blend": 0.5
+    }
+  ],
+  "s3": {
+    "id": "S3-damped",
+    "family": "S3",
+    "method": "EKF",
+    "states": [
+      1,
+      8,
+      9
+    ],
+    "initial_sd": 0.35,
+    "process_sd": 0.05,
+    "observation_sd": 10.0,
+    "relative_cap": 0.25
+  },
+  "insulin": {
+    "I4": [
+      {
+        "id": "I4-28d-0.60",
+        "family": "I4",
+        "days": 28,
+        "strength_cap": 0.6
+      }
+    ],
+    "I6": [
+      {
+        "id": "I4-28d-0.60",
+        "family": "I4",
+        "days": 28,
+        "strength_cap": 0.6
+      },
+      {
+        "id": "I5-14d-0.35",
+        "family": "I5",
+        "days": 14,
+        "strength_cap": 0.35
+      }
+    ]
+  },
+  "insulin_lock_commit": "912070f6a61656c4b52fd65c1ab7d6a373a79892",
+  "files": {
+    "services/prediction/research/glucose_range_weighting/run_phase19_6.py": "8ba057db13a75fa91233e4330ea0e5da31aca59548fe8cf3ccbc5b6c82a2fa5e",
+    "services/prediction/research/glucose_range_weighting/phase19_6_protocol.md": "f70334c54bd8fb4cf60b1717c99bbe3080247075d5682d2146af97932fc0ce96",
+    "services/prediction/research/glucose_range_weighting/run_phase15_5.py": "109e166d048564efbd6acaa68ef1993bd548d4a1892cbcc9862adc8f307c332d",
+    "services/prediction/research/glucose_range_weighting/phase15_5_lock.json": "ae760e584a624dc3f996fa446452fbb43e9e38e0961593d46d07c6ee8f7c1bc3",
+    "services/prediction/research/glucose_range_weighting/phase15_5/testing_audit.json": "582c863d4108d81e7e8edf4eb906811ac454bf8a384f566bd90e419d18dbe8f2",
+    "services/prediction/research/glucose_range_weighting/phase15_5/pooled_metrics.csv": "1de5e879d5961520882cc1da9e499f059eb32c73f25f34b967d30e6821de231c",
+    "services/prediction/research/glucose_range_weighting/phase15_5/per_patient_metrics.csv": "1b5ad9aeaa64832700b64aa2dcaab524a514851acaf59c49224aa9e077526f65",
+    "services/prediction/research/glucose_range_weighting/phase10_5/provenance.json": "07cc1fed6faec6fabb00104812e1272e6ce7b1543fa76e958302ccd4d2ada2db",
+    "services/prediction/research/glucose_range_weighting/run_phase19_5.py": "8b113b798ffed2e15b433374df5b1c1cefe266df7443b78750586528ad0e4651",
+    "services/prediction/research/glucose_range_weighting/phase19_5_plan.json": "e7f9d3be2e126981796f42ee7ceca584ee0e3a2b776006fe17b7e3d216e076ab",
+    "services/prediction/research/glucose_range_weighting/phase19_5/validation_lock.json": "3b13cd03525a4e12584f6269f32b7bced27892601ddc5b56baaa12134cc8e477",
+    "services/prediction/research/glucose_range_weighting/phase19_5/validation_metrics.csv": "5ae450188c092a0465c4b8c6486462f66d29b86caf388b4cc1268f5b3474edea",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_lock.json": "c2eabd754ed04a48753d61b11bcb139d50ada802469b54f8c134e57d46903c5e",
+    "services/prediction/research/glucose_range_weighting/phase19_2/validation_lock.json": "79a49272882254a3fd7dbaa27faa02bab9bc55667263a22a3d9e2559c13348a6"
+  }
+}
