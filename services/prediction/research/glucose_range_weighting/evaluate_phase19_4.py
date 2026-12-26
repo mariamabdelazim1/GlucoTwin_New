@@ -64,13 +64,15 @@ def clock_ms(fn, windows):
 
 def trace_forecast(states, theta, prepared, mode, correction):
     trace, time = clock_ms(lambda: forecast_batch(states, prepared.futures[mode], theta), len(theta))
-    if not np.isfinite(trace).all() or (trace[:, :, 1:] < 0.).any():
-        raise ValueError("Nonfinite or negative physiological forecast state")
+    if not np.isfinite(trace).all():
+        raise ValueError("Nonfinite physiological forecast state")
+    invalid_hidden = (trace[:, :, 1:] < 0.).any(axis=2).sum(axis=1)
+    invalid_hidden += (states[:, 1:] < 0.).any(axis=1)
     prediction = glucose_from_trace(trace)
     negative = (trace[:, :, 7] > 1.).sum(axis=1)
     if correction is not None:
         prediction = apply_correction(prediction, correction)
-    return prediction, negative, time
+    return prediction, negative, invalid_hidden, time
 
 
 def parameter_distribution(name, seed, stage, theta, cohorts_by_name):
@@ -104,15 +106,19 @@ class Results:
             self.parameter_cohorts[name] = np.flatnonzero(masks[name])
         self.metrics, self.conditions, self.peaks, self.validity, self.params, self.runtime = ([] for _ in range(6))
 
-    def add(self, name, seed, stage, mode, forecast, negative, times):
+    def add(self, name, seed, stage, mode, forecast, negative, times, invalid_hidden=None):
         self.metrics.extend({**row, "stage": stage}
                             for row in curve_metric_rows(name, seed, mode, forecast, self.target, self.records))
         self.conditions.extend({**row, "seed": seed, "stage": stage} for row in
                                trajectory_rows(name, mode, forecast, self.target, self.known, self.records, self.settings))
         self.peaks.extend({**row, "scenario": mode, "seed": seed, "stage": stage} for row in
                           meal_peak_rows(name, forecast, self.target, self.known, self.prepared.history))
-        self.validity.extend({**row, "stage": stage} for row in
-                             phase7.validity_rows(name, seed, mode, forecast, negative, self.patients))
+        for row in phase7.validity_rows(name, seed, mode, forecast, negative, self.patients):
+            ix = self.patients.get(row["patient_id"], slice(None))
+            states = None if invalid_hidden is None else invalid_hidden[ix]
+            self.validity.append({**row, "stage": stage,
+                                  "negative_hidden_state_windows": None if states is None else int((states > 0).sum()),
+                                  "negative_hidden_state_boundaries": None if states is None else int(states.sum())})
         if times:
             self.runtime.append({"experiment": name, "seed": seed, "stage": stage, "scenario": mode,
                                  "encoder_ms": times[0], "replay_ms": times[1], "rollout_ms": times[2],
@@ -176,14 +182,14 @@ def run_candidate(prepared, report, name, seed, model, histories, phase193_plan,
         np.testing.assert_allclose(glucose_from_trace(states), prepared.history[:, -1, 0], atol=1e-9, rtol=0.)
         correction = None if stage == "raw" else prepared.correction
         for mode in SCENARIOS:
-            forecast, negative, forecast_ms = trace_forecast(states, theta, prepared, mode, correction)
-            report.add(name, seed, stage, mode, forecast, negative, (encoder_ms, replay_ms, forecast_ms))
+            forecast, negative, invalid_hidden, forecast_ms = trace_forecast(states, theta, prepared, mode, correction)
+            report.add(name, seed, stage, mode, forecast, negative, (encoder_ms, replay_ms, forecast_ms), invalid_hidden)
         if stage == "pipeline" and ekf:
             anchor = SimpleNamespace(replay=prepared.replay, c4_theta=theta, anchor=states)
             filtered, _, _, filtered_ms = phase193.estimate(anchor, s3_rule, phase193_plan, np.arange(n))
             for mode in SCENARIOS:
-                forecast, negative, forecast_ms = trace_forecast(filtered, theta, prepared, mode, correction)
-                report.add(f"{name}+S3", seed, "pipeline", mode, forecast, negative, (encoder_ms, filtered_ms, forecast_ms))
+                forecast, negative, invalid_hidden, forecast_ms = trace_forecast(filtered, theta, prepared, mode, correction)
+                report.add(f"{name}+S3", seed, "pipeline", mode, forecast, negative, (encoder_ms, filtered_ms, forecast_ms), invalid_hidden)
             report.parameter(f"{name}+S3", seed, "pipeline", theta)
 
 
@@ -222,6 +228,7 @@ def metric_changes(metrics, winner, physiology):
                             egp_window_rate_preserved=candidate.negative_egp_window_rate <= ref_validity.negative_egp_window_rate,
                             egp_boundary_rate_preserved=candidate.negative_egp_boundary_rate <= ref_validity.negative_egp_boundary_rate,
                             positive_glucose=candidate.invalid_glucose_windows == 0,
+                            nonnegative_hidden_states=candidate.negative_hidden_state_windows == 0,
                         )
                         strict.append({"experiment": name, "reference": ref, "seed": seed, "stage": stage,
                                        "scenario": mode, **checks, "objective_met": all(checks.values())})
