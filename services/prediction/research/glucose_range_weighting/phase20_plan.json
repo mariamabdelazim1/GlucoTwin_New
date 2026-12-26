@@ -1,0 +1,61 @@
+{
+  "phase": "20",
+  "endpoint_sources": {
+    "30": "S3",
+    "60": "C4",
+    "120": "A0"
+  },
+  "windows": {
+    "development": 36499,
+    "validation": 10881,
+    "testing": 12882
+  },
+  "s3": {
+    "id": "S3-damped",
+    "family": "S3",
+    "method": "EKF",
+    "states": [
+      1,
+      8,
+      9
+    ],
+    "initial_sd": 0.35,
+    "process_sd": 0.05,
+    "observation_sd": 10.0,
+    "relative_cap": 0.25
+  },
+  "c4": [
+    {
+      "id": "C4-28d",
+      "family": "C4",
+      "days": 28,
+      "blend": 0.5
+    }
+  ],
+  "recipes": [
+    "endpoints",
+    "linear",
+    "cubic",
+    "quintic",
+    "cosine"
+  ],
+  "nonlinear": [
+    "cubic",
+    "quintic",
+    "cosine"
+  ],
+  "acceleration_penalty": 5.0,
+  "large_step_quantile": 0.999,
+  "files": {
+    "services/prediction/research/glucose_range_weighting/run_phase20.py": "f6d565a5118cce130f31d52c0e1b5125eb38b0a578f3453af3c628148a48271e",
+    "services/prediction/research/glucose_range_weighting/horizon_blending.py": "190fabfad886ab4d4ecec954435756eaca83717b83c9697653363770819fc8c4",
+    "services/prediction/research/glucose_range_weighting/phase20_protocol.md": "1cf1dd7cedd970f7e03a14997d815794a52e46a1270008d174ff05dac88f5f6b",
+    "services/prediction/research/glucose_range_weighting/run_phase19_3.py": "d6f04639b628b12e92635dddfbbbf4e6aed31febcd0d9a8094af61ab993f9a1d",
+    "services/prediction/research/glucose_range_weighting/run_phase19_6.py": "8ba057db13a75fa91233e4330ea0e5da31aca59548fe8cf3ccbc5b6c82a2fa5e",
+    "services/prediction/research/glucose_range_weighting/phase19_6_lock.json": "c8b9d91e0987dd21f3cfbc885ef73ead5f3fa597cdcc5fc17545264fedba758c",
+    "services/prediction/research/glucose_range_weighting/phase19_6/testing_metrics.csv": "6e591fc3feaba65c872397fa0b1bf34d42de976baa97e5f6a77903733b61a301",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_metrics.csv": "61cbb8658f24f3e8393ee4fced82602394496adb6ccebc4925198088c6515b1f",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/horizon_correction.py": "308319c7edfb660615a0d66c9b27fd30f3886cb0e3cff5df9f78446691914697"
+  }
+}
