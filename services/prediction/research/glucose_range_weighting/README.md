@@ -132,3 +132,7 @@ The [protocol](phase15_5_protocol.md) freezes A0, A0+G2, R4 and P15-G5. The runn
 ## Phase 16 — horizon-specific residual correction
 
 Run `run_phase16.py --develop` for the patient-disjoint screen and nested H3 fits under the [protocol](phase16_protocol.md). Commit the result of `--lock` before `--validate`. This phase reads development and validation patients only. Run `--report` in the evaluation workspace to render the [comparison](PHASE_16_REPORT.md) from derived metrics.
+
+## Phase 17 — forecast error and future-input diagnosis
+
+Run `run_phase17.py --evaluate` for the frozen P15-G5 factorial under the [diagnostic protocol](phase17_protocol.md). The runner reads development and validation only and checks the deployment and complete-input forecasts against Phase 15. Use `--report` for the [report](PHASE_17_REPORT.md) from the aggregate CSVs.
