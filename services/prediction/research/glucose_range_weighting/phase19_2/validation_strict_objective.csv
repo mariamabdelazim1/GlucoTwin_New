@@ -1,0 +1,11 @@
+experiment,scenario,high60_improved,low60_preserved,low60_recall_preserved,normal60_preserved,mae60_preserved,high60_recall_preserved,false_alarms60_preserved,mae120_preserved,high120_preserved,overall120_preserved,objective_met
+C1,deployment_no_new_events,False,False,False,False,False,False,False,False,False,False,False
+C1,known_inputs,False,True,False,False,False,False,True,False,False,False,False
+C2,deployment_no_new_events,True,True,True,False,True,True,False,False,False,False,False
+C2,known_inputs,True,True,True,False,True,True,False,False,False,False,False
+C3,deployment_no_new_events,False,False,False,True,True,True,False,False,False,True,False
+C3,known_inputs,True,False,False,True,True,True,False,True,True,True,False
+C4,deployment_no_new_events,True,True,True,True,True,True,True,True,True,True,True
+C4,known_inputs,True,True,True,True,True,True,True,True,True,True,True
+C5,deployment_no_new_events,True,False,False,False,False,True,True,False,False,False,False
+C5,known_inputs,False,False,False,False,False,False,True,False,False,False,False
