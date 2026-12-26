@@ -1,0 +1,42 @@
+{
+  "plan_sha256": "8beac6bca65db4e7629c9ec6f4e72920423221d8025fe0e69ad80cda04a0ff37",
+  "selection_sha256": "6820257e69f4b2e172c4cca9a062fa43c5f5493a831783612d5871a88ea29886",
+  "rules": {
+    "H1": {
+      "family": "H1",
+      "rule_id": "H1-linear"
+    },
+    "H2": {
+      "family": "H2",
+      "rule_id": "H2-40m",
+      "half_life_minutes": 40
+    },
+    "H3": {
+      "family": "H3",
+      "rule_id": "H3.v2",
+      "early_floor": 0.875,
+      "penalty": 0.1,
+      "excursion_weight": 2.0,
+      "strengths": [
+        1.0,
+        1.0,
+        0.875
+      ]
+    },
+    "H4": {
+      "family": "H4",
+      "rule_id": "H4.v1",
+      "days": 7,
+      "half_life": 2.0,
+      "early_floor": 1.0,
+      "gain_scale": 1.0,
+      "support_prior": 8.0,
+      "min_completed": 6
+    },
+    "H5": {
+      "family": "H5",
+      "rule_id": "H5-A0+G2",
+      "reference": "A0+G2"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "rules": {
+    "H1": {
+      "family": "H1",
+      "rule_id": "H1-linear"
+    },
+    "H2": {
+      "family": "H2",
+      "rule_id": "H2-40m",
+      "half_life_minutes": 40
+    },
+    "H3": {
+      "family": "H3",
+      "rule_id": "H3.v2",
+      "early_floor": 0.875,
+      "penalty": 0.1,
+      "excursion_weight": 2.0,
+      "strengths": [
+        1.0,
+        1.0,
+        0.875
+      ]
+    },
+    "H4": {
+      "family": "H4",
+      "rule_id": "H4.v1",
+      "days": 7,
+      "half_life": 2.0,
+      "early_floor": 1.0,
+      "gain_scale": 1.0,
+      "support_prior": 8.0,
+      "min_completed": 6
+    },
+    "H5": {
+      "family": "H5",
+      "rule_id": "H5-A0+G2",
+      "reference": "A0+G2"
+    }
+  },
+  "development": {
+    "loaded_split": "development",
+    "windows_source_rows": 881280,
+    "patients": 17,
+    "testing_rows_loaded": false,
+    "eligible_g2_meals": 10710,
+    "scored_g2_gains": 5903,
+    "windows": 36499,
+    "causal_history_matches_deployment_proxy": true
+  },
+  "evidence_sha256": {
+    "development_screen.csv": "4dc202c5ec4d8cb587c07c4dcea93d532851617f4c18c76cddff46abf55c439d",
+    "development_ranking.csv": "96a14954f751ac9ce9bababa571f15dc9cc17b8b5e0fa7c373d6946e8200c0d2",
+    "held_fold_scores.csv": "e9e0f525cd146a3246e9b517007073f6509e952589c5cde4bcafa9b8ca1cd465",
+    "nested_h3_scores.csv": "4bd7b1e263f744c439d92203369bc9df595204f295e77bdaed3408d943695af9",
+    "fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  }
+}
