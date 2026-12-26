@@ -1,0 +1,207 @@
+{
+  "phase": "19.3",
+  "population": "Original Padova development and validation only. Select across archived patient-disjoint development folds and commit settings before validation.",
+  "references": "A0, P15-G5, and frozen Phase 19.2 C4 with and without residual correction. Simulators and C4 parameters are identical within each origin except for selected replay state updates.",
+  "previous_ukf_commit": "139521d",
+  "c4_lock_commit": "9d94026bebb3fa2ecee31086e5d824309245d3ef",
+  "filter": {
+    "stride": 3,
+    "innovation_clip_sd": 2.5,
+    "covariance": "Dimensionless state scales in the filter. Conditional innovation R represents sensor and replay-model uncertainty, including the preceding projected Q1. No hidden-state observation at the first boundary. UKF alpha=1, kappa=1, beta=2."
+  },
+  "rules": [
+    {
+      "id": "S1-damped",
+      "family": "S1",
+      "method": "EKF",
+      "states": [
+        1
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    {
+      "id": "S1-responsive",
+      "family": "S1",
+      "method": "EKF",
+      "states": [
+        1
+      ],
+      "initial_sd": 0.5,
+      "process_sd": 0.11,
+      "observation_sd": 7.0,
+      "relative_cap": 0.4
+    },
+    {
+      "id": "S2-damped",
+      "family": "S2",
+      "method": "UKF",
+      "states": [
+        1
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    {
+      "id": "S2-responsive",
+      "family": "S2",
+      "method": "UKF",
+      "states": [
+        1
+      ],
+      "initial_sd": 0.5,
+      "process_sd": 0.11,
+      "observation_sd": 7.0,
+      "relative_cap": 0.4
+    },
+    {
+      "id": "S3-damped",
+      "family": "S3",
+      "method": "EKF",
+      "states": [
+        1,
+        8,
+        9
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    {
+      "id": "S3-responsive",
+      "family": "S3",
+      "method": "EKF",
+      "states": [
+        1,
+        8,
+        9
+      ],
+      "initial_sd": 0.5,
+      "process_sd": 0.11,
+      "observation_sd": 7.0,
+      "relative_cap": 0.4
+    },
+    {
+      "id": "S4-damped",
+      "family": "S4",
+      "method": "UKF",
+      "states": [
+        1,
+        8,
+        9
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    {
+      "id": "S4-responsive",
+      "family": "S4",
+      "method": "UKF",
+      "states": [
+        1,
+        8,
+        9
+      ],
+      "initial_sd": 0.5,
+      "process_sd": 0.11,
+      "observation_sd": 7.0,
+      "relative_cap": 0.4
+    }
+  ],
+  "observability": {
+    "origins_per_patient": 64,
+    "minutes": 120,
+    "states": [
+      1,
+      8,
+      9,
+      3,
+      4,
+      5
+    ],
+    "increments": [
+      10.0,
+      25.0,
+      25.0,
+      300.0,
+      3.0,
+      0.006
+    ],
+    "noise_sd": 10.0,
+    "eligible_insulin": [
+      5
+    ],
+    "minimum_independent_rms": 0.025,
+    "minimum_independent_fraction": 0.12,
+    "min_folds": 2,
+    "extension_min_high_pp": 0.1,
+    "extension_max_mae_120": 0.05
+  },
+  "extension_rule": "S5 considers X1 only, which has direct glucose coupling and does not modify the insulin transport or EGP states. Probe S2 and I for diagnosis. Advance S5 only after sensitivity support in at least two folds and incremental out-of-fold selection utility versus the parent.",
+  "convergence_origins_per_patient": 32,
+  "convergence_q2_fraction": 0.2,
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "selection": "Across three fixed disjoint held-patient folds and both modes minimize Phase 19.2 development risk-margin misses, then maximize 60-minute high accuracy gain, then minimize 60- and 120-minute MAE. No parameter, covariance, or observation noise is fit to held-patient outcomes. The development screen selects one predeclared setting per family.",
+  "files": {
+    "services/prediction/research/glucose_range_weighting/constrained_state_filter.py": "efded330a879c036abbbf3e1d8d0f9f066dc0ef63ac85fcbbd892fc15ee2dfb3",
+    "services/prediction/research/glucose_range_weighting/run_phase19_3.py": "d6f04639b628b12e92635dddfbbbf4e6aed31febcd0d9a8094af61ab993f9a1d",
+    "services/prediction/research/glucose_range_weighting/run_phase19_2.py": "aceca075c8204d3e421aa017220e615db296d69fc5c83d85a1382999c4d04852",
+    "services/prediction/research/glucose_range_weighting/phase19_2_plan.json": "340095561ebec385a0eeb9054595925272165d25213ed830752d9791b55e7edf",
+    "services/prediction/research/glucose_range_weighting/phase19_2/validation_lock.json": "79a49272882254a3fd7dbaa27faa02bab9bc55667263a22a3d9e2559c13348a6",
+    "services/prediction/research/glucose_range_weighting/phase19_2/validation_metrics.csv": "e32c30adc1de2bf5664d1b3f3c1b4ec7722b9ac26e4d06b08dda77ade1d1ef24",
+    "services/prediction/research/glucose_range_weighting/timing_state_diagnostics.py": "564111d02deac2da7258c348c16bf4c601700eefdc9d3c0cad207cfdf02d3647",
+    "services/prediction/research/glucose_range_weighting/timing_metric_rows.py": "78ddb183abcb4fcf9889b97c2de57069045a9f9f2becb4020aefbdda2445ece9",
+    "services/prediction/research/glucose_range_weighting/physiology_diagnostics.py": "f716f67ace954145ce15ea3b6be5f4d5a48a7885ccd2de440e53ef6a7c48bf57",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  }
+}
