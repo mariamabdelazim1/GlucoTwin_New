@@ -112,3 +112,7 @@ Use `run_phase11.py --pretest` for development selection and validation confirma
 ## Phase 12 — insulin absorption personalization on A0
 
 Use `run_phase12.py --pretest` for patient-disjoint development screening and validation in the [protocol](phase12_protocol.md). Commit the result of `--lock` before `--test`. The runner verifies the Phase 10.5 Padova windows and reproduces the frozen Phase 11 controls. Use `--report` in the evaluation workspace for the [complete report](PHASE_12_REPORT.md).
+
+## Phase 13 — meal-specific gastric personalization
+
+Use `run_phase13.py --pretest` to evaluate the patient-disjoint development folds and fixed validation choices in the [protocol](phase13_protocol.md). Commit the result of `--lock` before `--test`. The test runner verifies the Phase 10.5 window and input digests. Run `--report` in the evaluation workspace to render the [comparison](PHASE_13_REPORT.md) from derived metrics.

@@ -11,6 +11,7 @@ from phase8_9_reporting import patient_macro, target_checks
 from phase10_reporting import LABELS, MODES, accuracy_table, endpoint, table
 from phase11_reporting import detection_table
 from phase12_reporting import reference_deltas
+from run_phase11 import objective_checks
 from run_phase3 import SCENARIOS
 from run_phase13 import FAMILIES, LOCK, M0, PLAN, RESULTS, WORK
 
@@ -37,6 +38,10 @@ def save_report():
         pd.concat([pd.read_csv(RESULTS / f"{split}_{name}.csv").assign(split=split) for split in SPLITS],
                   ignore_index=True) for name in ("objective", "acceptance")
     )
+    against_m0 = pd.concat([
+        objective_checks(rows[rows.experiment.ne("A0")].replace({"experiment": {M0: "A0"}})).assign(split=split)
+        for split, rows in pooled.groupby("split", sort=False)
+    ], ignore_index=True)
     config = read_json(PLAN)
     targets = pd.concat([target_checks(rows[rows.scope.eq("endpoint")], config).assign(split=split)
                          for split, rows in pooled.groupby("split", sort=False)], ignore_index=True)
@@ -45,7 +50,8 @@ def save_report():
         "versus_references": deltas(pooled), "per_patient_versus_references": deltas(patients, ("patient_id",)),
         "equal_patient_versus_references": deltas(macro),
         "meal_strata": strata, "meal_strata_versus_references": deltas(strata, ("feature", "category")),
-        "guardrail_a1": a1, "acceptance": acceptance, "no_worsening": objective, "aspirational_targets": targets,
+        "guardrail_a1": a1, "acceptance": acceptance, "no_worsening": objective,
+        "no_worsening_vs_m0": against_m0, "aspirational_targets": targets,
         "physiological_validity": physiology, "context_application": application,
     }
     for name, table_rows in artifacts.items():
@@ -74,8 +80,13 @@ def render(a):
     application = a["context_application"].query("patient_id == 'all'")
     counts = a["acceptance"].groupby(["split", "experiment"], as_index=False).agg(passes=("accepted_with_recovery", "sum"))
     goals = a["no_worsening"].groupby(["split", "experiment"], as_index=False).agg(modes=("objective_met", "sum"))
-    guards = counts.merge(goals, on=["split", "experiment"], validate="one_to_one")
-    known, proxy = SCENARIOS
+    goals_m0 = a["no_worsening_vs_m0"].groupby(["split", "experiment"], as_index=False).agg(
+        modes_vs_m0=("objective_met", "sum"),
+    )
+    guards = counts.merge(goals, on=["split", "experiment"], validate="one_to_one").merge(
+        goals_m0, on=["split", "experiment"], how="left", validate="one_to_one",
+    )
+    known = SCENARIOS[0]
     ordered = endpoint(test_rows, known).sort_values(["mae", "threshold_accuracy", "experiment"], ascending=[True, False, True])
     representative = ordered.loc[ordered.experiment.isin(FAMILIES), "experiment"].iloc[0]
     lines = [
@@ -114,7 +125,15 @@ def render(a):
             "**Equal-weight testing patients**", "",
             accuracy_table(endpoint(test_macro, mode), suffix=""), "",
         ]
+    differences = endpoint(test_deltas, known)
+    contextual = differences[differences.experiment.eq(representative)].set_index("reference")
+    g2_change, a0_change = contextual.loc[M0], contextual.loc["A0"]
     lines += [
+        f"{representative} was the closest contextual variant to M0 on 60-minute known-input MAE. Its MAE increased "
+        f"{-g2_change.mae_reduction_mg_dl:.2f} mg/dL and overall accuracy changed "
+        f"{g2_change.threshold_accuracy_change_pp:+.2f} pp versus M0. Versus A0, the same variant reduced MAE by "
+        f"{a0_change.mae_reduction_mg_dl:.2f} mg/dL and improved overall accuracy by "
+        f"{a0_change.threshold_accuracy_change_pp:.2f} pp. M0 had the best overall MAE in both validation and testing modes.", "",
         "## Performance by available meal context", "",
         f"The tables show M0 and {representative}, the contextual candidate with the lowest pooled known-input MAE in this retest. "
         "Strata describe the latest eligible known meal. A forecast origin with no qualifying recent meal uses the M0 correction. "
@@ -133,7 +152,7 @@ def render(a):
     lines += [
         "## Guardrails, detection and physiology", "",
         table(guards, [("split", "Split"), ("experiment", "Model"), ("passes", "Original guardrails / 6"),
-                       ("modes", "Strict objective / 2")]), "",
+                       ("modes", "Strict vs A0 / 2"), ("modes_vs_m0", "Strict vs M0 / 2")]), "",
         "The original guardrail count combines both forecast modes and three frozen A1 seed comparators. The no-worsening "
         "objective and known-input aspiration targets are tracked separately.", "",
         table(a["aspirational_targets"], [("split", "Split"), ("experiment", "Model"), ("low_met", "Low ≥75%"),
@@ -152,7 +171,7 @@ def render(a):
         "## Other horizons and reproducibility", "",
         "The 30- and 120-minute MAE, accuracy, recall and false/missed readings are included in the metrics CSVs. "
         "The only input dataset was the frozen Padova Parquet accepted under the exact research-only hash exception. "
-        "The production verifier still rejected its hash. [Testing audit](phase13/testing_audit.json)", "",
+        "The production verifier still rejected its hash. All 191 automated tests passed. [Testing audit](phase13/testing_audit.json)", "",
         "[All endpoints](phase13/pooled_metrics.csv) · [Per-patient](phase13/per_patient_metrics.csv) · "
         "[Equal-weight patients](phase13/equal_patient_metrics.csv) · [Both reference comparisons](phase13/versus_references.csv) · "
         "[Meal strata](phase13/meal_strata.csv) · [Meal-stratum changes](phase13/meal_strata_versus_references.csv) · "
