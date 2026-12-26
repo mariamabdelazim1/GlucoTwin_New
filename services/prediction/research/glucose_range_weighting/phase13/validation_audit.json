@@ -1,0 +1,110 @@
+{
+  "patients": [
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#006",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#003",
+      "windows": 146,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    }
+  ],
+  "window_count": 10881,
+  "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+  "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+  "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+  "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+  "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+  "solver_max_delta_mg_dl": {
+    "A0/known_inputs": 0.00019746112789675863,
+    "A0/deployment_no_new_events": 0.00019746112789675863,
+    "M0/known_inputs": 0.00017181334263227654,
+    "M0/deployment_no_new_events": 0.00017181334263227654,
+    "M1/known_inputs": 0.00015622771761059084,
+    "M1/deployment_no_new_events": 0.00015622771761059084,
+    "M2/known_inputs": 0.0001723475211576897,
+    "M2/deployment_no_new_events": 0.0001723475211576897,
+    "M3/known_inputs": 0.00016587450889460342,
+    "M3/deployment_no_new_events": 0.00016587450889460342,
+    "M4/known_inputs": 0.00016287803353520758,
+    "M4/deployment_no_new_events": 0.00016287803353520758,
+    "M5/known_inputs": 0.00016549397489029616,
+    "M5/deployment_no_new_events": 0.00016549397489029616
+  },
+  "rules": {
+    "M1": {
+      "family": "M1",
+      "features": [
+        "size"
+      ],
+      "days": 28,
+      "rule_id": "M1_size_28d"
+    },
+    "M2": {
+      "family": "M2",
+      "features": [
+        "time"
+      ],
+      "days": 14,
+      "rule_id": "M2_time_14d"
+    },
+    "M3": {
+      "family": "M3",
+      "features": [
+        "trend"
+      ],
+      "days": 14,
+      "rule_id": "M3_trend_14d"
+    },
+    "M4": {
+      "family": "M4",
+      "features": [
+        "active_insulin"
+      ],
+      "days": 14,
+      "rule_id": "M4_active_insulin_14d"
+    },
+    "M5": {
+      "family": "M5",
+      "features": [
+        "trend",
+        "active_insulin"
+      ],
+      "days": 28,
+      "rule_id": "M5_trend+active_insulin_28d"
+    }
+  },
+  "windows": 10881,
+  "eligible_historical_meals": 3226,
+  "scored_g2_meal_gains": 2668,
+  "historic_grid_invalid_scores": 0,
+  "origins_with_context": 3383
+}

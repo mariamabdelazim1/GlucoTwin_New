@@ -1,0 +1,52 @@
+{
+  "plan_sha256": "282d70723695e120185717a12c2ebf566f82be3b78211869c2e7c424fbd09822",
+  "selection_sha256": "a6479b9e262d77942b707d1d8293fe531e04ea196f2551c65de0cb726838ea0c",
+  "validation_sha256": {
+    "validation_audit.json": "b55bb2812731af9c610fa7314dd61e4158961c4b457d938f2387e01d946bf916",
+    "validation_acceptance.csv": "bda45eebe9491422c658aae92bd4e51ccf21f790dbf282c871c6ca2e327825a5",
+    "validation_objective.csv": "d9c5b6a671a7ca772f0e8e2dc93a628bb73913c86438a9814b077df3fd18a40e"
+  },
+  "rules": {
+    "M1": {
+      "family": "M1",
+      "features": [
+        "size"
+      ],
+      "days": 28,
+      "rule_id": "M1_size_28d"
+    },
+    "M2": {
+      "family": "M2",
+      "features": [
+        "time"
+      ],
+      "days": 14,
+      "rule_id": "M2_time_14d"
+    },
+    "M3": {
+      "family": "M3",
+      "features": [
+        "trend"
+      ],
+      "days": 14,
+      "rule_id": "M3_trend_14d"
+    },
+    "M4": {
+      "family": "M4",
+      "features": [
+        "active_insulin"
+      ],
+      "days": 14,
+      "rule_id": "M4_active_insulin_14d"
+    },
+    "M5": {
+      "family": "M5",
+      "features": [
+        "trend",
+        "active_insulin"
+      ],
+      "days": 28,
+      "rule_id": "M5_trend+active_insulin_28d"
+    }
+  }
+}

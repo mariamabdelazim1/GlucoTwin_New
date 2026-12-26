@@ -1,0 +1,58 @@
+{
+  "rules": {
+    "M1": {
+      "family": "M1",
+      "features": [
+        "size"
+      ],
+      "days": 28,
+      "rule_id": "M1_size_28d"
+    },
+    "M2": {
+      "family": "M2",
+      "features": [
+        "time"
+      ],
+      "days": 14,
+      "rule_id": "M2_time_14d"
+    },
+    "M3": {
+      "family": "M3",
+      "features": [
+        "trend"
+      ],
+      "days": 14,
+      "rule_id": "M3_trend_14d"
+    },
+    "M4": {
+      "family": "M4",
+      "features": [
+        "active_insulin"
+      ],
+      "days": 14,
+      "rule_id": "M4_active_insulin_14d"
+    },
+    "M5": {
+      "family": "M5",
+      "features": [
+        "trend",
+        "active_insulin"
+      ],
+      "days": 28,
+      "rule_id": "M5_trend+active_insulin_28d"
+    }
+  },
+  "development": {
+    "windows": 36499,
+    "eligible_historical_meals": 10710,
+    "scored_g2_meal_gains": 5903,
+    "historic_grid_invalid_scores": 0,
+    "origins_with_context": 11221
+  },
+  "evidence_sha256": {
+    "fold_screen.csv": "6a8f1801e3a6971c5a839bf80d11d3751bf48e344751a355fb542c6bf4861a0d",
+    "development_ranking.csv": "38c6efa7ccd30c1ae879add6f5b67f51fb49d2fc3fc59d53bc237453bc7d2c17",
+    "held_fold_scores.csv": "8527ddfc0552d97648cfbc45df901efeb99498ecca4038f9e8f2421b6c15232d",
+    "fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  }
+}
