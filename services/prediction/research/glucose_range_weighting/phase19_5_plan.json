@@ -1,0 +1,244 @@
+{
+  "phase": "19.5",
+  "scope": "Frozen checkpoints. Padova development and validation only. Original repeated Q1 and P15-G5 correction. Commit settings before opening validation.",
+  "s3_lock_commit": "0ea91a1d2a4ce2b3df20d05cb13a49ea8e588ed7",
+  "context": {
+    "bolus_retention_minutes": 90.0,
+    "meal_decay_minutes": 60.0,
+    "meal_scale_g": 45.0,
+    "active_scale_u": 2.0,
+    "trend_deadband": 0.35,
+    "trend_scale": 1.5,
+    "egp_risk_start": 0.72
+  },
+  "historical": {
+    "minimum_bolus_u": 1.0,
+    "prior_meal_minutes": 120,
+    "prior_bolus_minutes": 180,
+    "residual_time_constant_minutes": 90.0,
+    "max_residual_fraction": 0.35,
+    "lookback_days": [
+      14,
+      28
+    ],
+    "minimum_meals": 3,
+    "minimum_factor": 0.82,
+    "grid_points": 7,
+    "log_correction_penalty_mg_dl": 8.0,
+    "horizon_weights": [
+      0.15,
+      0.45,
+      0.4
+    ],
+    "evidence_probe_strength": 0.25,
+    "adaptive_gate": {
+      "minimum_responses": 4,
+      "gain_scale": 0.25,
+      "confidence_prior_responses": 8
+    },
+    "gastric_nuisance_factors": [
+      0.85,
+      1.0,
+      1.15
+    ],
+    "adaptive_meal_attenuation": 0.35
+  },
+  "selection": "Average held patient-fold and scenario scores. Minimize risk-margin misses, then maximize mean 60-minute low/high percentage-point gains, then minimize 60- and 120-minute MAE. I3 screens all static pairs. I6 screens the winning I3 and mixed/adaptive pairs with the frozen S3 filter against frozen S3. Settings use development only.",
+  "margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_low_false_positive_rate",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_high_false_positive_rate",
+      "max",
+      0.35
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.25
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "screen_egp_margin_pp": 0.75,
+  "rules": [
+    {
+      "id": "I1-fall-mild",
+      "family": "I1",
+      "rise_log": 0.0,
+      "fall_log": -0.1,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I1-fall-strong",
+      "family": "I1",
+      "rise_log": 0.0,
+      "fall_log": -0.2,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I1-two-way",
+      "family": "I1",
+      "rise_log": 0.12,
+      "fall_log": -0.15,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I1-rise",
+      "family": "I1",
+      "rise_log": 0.14,
+      "fall_log": 0.0,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I2-peripheral",
+      "family": "I2",
+      "trend_logs": [
+        0.1,
+        0.08,
+        0.0
+      ],
+      "egp_log_reduction": 0.0,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I2-all",
+      "family": "I2",
+      "trend_logs": [
+        0.12,
+        0.075,
+        0.06
+      ],
+      "egp_log_reduction": 0.0,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I2-buffered",
+      "family": "I2",
+      "trend_logs": [
+        0.05,
+        0.04,
+        0.0
+      ],
+      "egp_log_reduction": 0.18,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I2-egp",
+      "family": "I2",
+      "trend_logs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "egp_log_reduction": 0.12,
+      "meal_attenuation": 0.55
+    },
+    {
+      "id": "I4-14d-0.35",
+      "family": "I4",
+      "days": 14,
+      "strength_cap": 0.35
+    },
+    {
+      "id": "I4-14d-0.60",
+      "family": "I4",
+      "days": 14,
+      "strength_cap": 0.6
+    },
+    {
+      "id": "I4-28d-0.35",
+      "family": "I4",
+      "days": 28,
+      "strength_cap": 0.35
+    },
+    {
+      "id": "I4-28d-0.60",
+      "family": "I4",
+      "days": 28,
+      "strength_cap": 0.6
+    },
+    {
+      "id": "I5-14d-0.35",
+      "family": "I5",
+      "days": 14,
+      "strength_cap": 0.35
+    },
+    {
+      "id": "I5-14d-0.60",
+      "family": "I5",
+      "days": 14,
+      "strength_cap": 0.6
+    },
+    {
+      "id": "I5-28d-0.35",
+      "family": "I5",
+      "days": 28,
+      "strength_cap": 0.35
+    },
+    {
+      "id": "I5-28d-0.60",
+      "family": "I5",
+      "days": 28,
+      "strength_cap": 0.6
+    }
+  ],
+  "files": {
+    "services/prediction/research/glucose_range_weighting/insulin_dynamics.py": "7c027f7728e33213d875c744fd63aa7cb42db892ed214bae974e6e78795e64b7",
+    "services/prediction/research/glucose_range_weighting/run_phase19_5.py": "8b113b798ffed2e15b433374df5b1c1cefe266df7443b78750586528ad0e4651",
+    "services/prediction/research/glucose_range_weighting/insulin_calibration.py": "5c2563baca9dd21b0cef6080037295a54e1d2def3b6e4d6707034d0f661fc9f1",
+    "services/prediction/research/glucose_range_weighting/adaptive_calibration.py": "8ae639cf0d36c495993da1fab601a56f45358e63eec88f7a8bf0fa657b7d9d73",
+    "services/prediction/research/glucose_range_weighting/carb_calibration.py": "786366ac33f2e3fe8f79128a42254f574fde051605cc7f45a3827e7f69731972",
+    "services/prediction/research/glucose_range_weighting/run_phase19_3.py": "d6f04639b628b12e92635dddfbbbf4e6aed31febcd0d9a8094af61ab993f9a1d",
+    "services/prediction/research/glucose_range_weighting/evaluate_phase19_4.py": "31f0e6b0cb13e21589751d2a8cb321e54965da469d353c57d73c2a0c0c19cabd",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_lock.json": "c2eabd754ed04a48753d61b11bcb139d50ada802469b54f8c134e57d46903c5e",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_metrics.csv": "61cbb8658f24f3e8393ee4fced82602394496adb6ccebc4925198088c6515b1f",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  }
+}
