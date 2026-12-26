@@ -1,0 +1,40 @@
+{
+  "reference": "simglucose 0.2.11 installed parameter table, metadata only",
+  "native_parameter_table_sha256": "662f3b684d160fdf485edd1d7196dd1cd85c14b53650b030fdb86aaa05bb2e50",
+  "native_profiles": 30,
+  "unique_parameter_rows_excluding_ids": 30,
+  "checkpoint_registered_profiles": 29,
+  "native_ids_missing_from_checkpoint": [
+    "child#008"
+  ],
+  "native_ids_missing_from_original_generation_manifest": [],
+  "previously_excluded_profile_metadata": [
+    {
+      "patient_id": "child#008",
+      "split": "development",
+      "status": "terminated",
+      "termination_reason": "glucose_below_10_mg_dl",
+      "exported_rows": 0,
+      "source_usable_minutes": 0.0
+    }
+  ],
+  "sbi_population_generator": {
+    "templates": 17,
+    "prior_parameters": [
+      "BW",
+      "Vg",
+      "Vi",
+      "kabs",
+      "Vmx",
+      "p2u"
+    ],
+    "method": "perturb six fields of previously used development-template native rows",
+    "independent_native_subjects": false
+  },
+  "independent_native_profiles_verified_available_locally": 0,
+  "official_population_documentation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851236/",
+  "open_source_subset_documentation": "https://github.com/jxx123/simglucose",
+  "academic_api_route": "https://github.com/NeuroDiab/UVAPadovaAPI",
+  "official_access_status": "Academic API requires MATLAB and academic simulator installation; linked distributor site inaccessible during audit. No official expanded cohort obtained or simulated.",
+  "additional_dataset_rows_loaded_for_evaluation": 0
+}

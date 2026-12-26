@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "b68b66add32c2de3d911a7de744435554005bf21ee491b0ecb4d5504fd566d82",
+  "rules": {
+    "H1": "endpoints",
+    "H2": "linear",
+    "H3": "cubic"
+  },
+  "large_step_mg_dl": 25.54731559753418,
+  "development_windows": 36499,
+  "evidence": {
+    "development_screen": "19d33084de78a3b84cd843eafcf0c3a54e6edfca1241fe1fc9c9d1e5d0c3ada5",
+    "development_ranking": "de8298fba45f20089057e0d4757b448733bdcdfe3f75a6b29db7af2bae5acefd",
+    "development_folds": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  },
+  "development_recommendation": "H2"
+}
