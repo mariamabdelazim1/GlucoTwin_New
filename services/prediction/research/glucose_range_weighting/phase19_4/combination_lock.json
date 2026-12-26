@@ -1,0 +1,15 @@
+{
+  "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+  "components": [
+    "P1",
+    "P5"
+  ],
+  "recipe": {
+    "extras": [
+      "velocity"
+    ],
+    "grouped_heads": false,
+    "physiology_loss": true
+  },
+  "ranking_sha256": "d1737eddf528afe04d9cfe68b49416510c369633bef582022a294f91c1c15711"
+}
