@@ -26,7 +26,7 @@ from phase2_reporting import aggregate_across_seeds
 from phase6_reporting import curve_metric_rows
 from residual_correction import apply_correction
 from run_phase3 import SCENARIOS, SEEDS
-from timing_metric_rows import meal_peak_rows, trajectory_rows
+from timing_metric_rows import meal_peak_rows, meal_windows, peaks, trajectory_rows
 from timing_state_diagnostics import forecast_batch, glucose_from_trace, replay_batch
 
 RESULTS = phase194.RESULTS
@@ -63,6 +63,7 @@ def clock_ms(fn, windows):
 
 
 def trace_forecast(states, theta, prepared, mode, correction):
+    forecast_batch(states[:1], prepared.futures[mode][:1], theta[:1])
     trace, time = clock_ms(lambda: forecast_batch(states, prepared.futures[mode], theta), len(theta))
     if not np.isfinite(trace).all():
         raise ValueError("Nonfinite physiological forecast state")
@@ -104,7 +105,13 @@ class Results:
         self.parameter_cohorts = {"all": np.arange(len(self.records)), **self.patients}
         for name in ("rapid_future_rise", "rapid_future_fall", "normal_to_high", "normal_to_low"):
             self.parameter_cohorts[name] = np.flatnonzero(masks[name])
-        self.metrics, self.conditions, self.peaks, self.validity, self.params, self.runtime = ([] for _ in range(6))
+        start, self.peak_windows = meal_windows(prepared.history, self.known)
+        self.peak_start = start[self.peak_windows]
+        self.observed_peak, _, self.observed_censor = peaks(self.target[self.peak_windows], self.peak_start)
+        self.peak_refs = {}
+        self.metrics, self.conditions, self.peaks, self.paired_peaks, self.validity, self.params, self.runtime = (
+            [] for _ in range(7)
+        )
 
     def add(self, name, seed, stage, mode, forecast, negative, times, invalid_hidden=None, filter_fallbacks=None):
         self.metrics.extend({**row, "stage": stage}
@@ -113,6 +120,7 @@ class Results:
                                trajectory_rows(name, mode, forecast, self.target, self.known, self.records, self.settings))
         self.peaks.extend({**row, "scenario": mode, "seed": seed, "stage": stage} for row in
                           meal_peak_rows(name, forecast, self.target, self.known, self.prepared.history))
+        self.pair_peaks(name, seed, stage, mode, forecast)
         for row in phase7.validity_rows(name, seed, mode, forecast, negative, self.patients):
             ix = self.patients.get(row["patient_id"], slice(None))
             states = None if invalid_hidden is None else invalid_hidden[ix]
@@ -123,6 +131,28 @@ class Results:
             self.runtime.append({"experiment": name, "seed": seed, "stage": stage, "scenario": mode,
                                  "encoder_ms": times[0], "replay_ms": times[1], "rollout_ms": times[2],
                                  "total_core_ms": sum(times), "filter_fallback_windows": filter_fallbacks})
+
+    def pair_peaks(self, name, seed, stage, mode, forecast):
+        timing, height, censor = peaks(forecast[self.peak_windows], self.peak_start)
+        if name in (C4, "P0"):
+            self.peak_refs[(name, seed, stage, mode)] = timing, height, censor
+        if not name.startswith("P") or name == G5:
+            return
+        _, target_height, _ = peaks(self.target[self.peak_windows], self.peak_start)
+        for reference, ref_seed in ((C4, 42), ("P0", seed)):
+            ref_timing, ref_height, ref_censor = self.peak_refs[(reference, ref_seed, stage, mode)]
+            common = ~(censor | ref_censor | self.observed_censor)
+            actual = self.observed_peak[common]
+            delay = 5. * (timing[common] - actual)
+            ref_delay = 5. * (ref_timing[common] - actual)
+            self.paired_peaks.append({
+                "experiment": name, "reference": reference, "seed": seed, "stage": stage, "scenario": mode,
+                "common_interior_n": int(common.sum()),
+                "median_delay_minutes": np.median(delay), "reference_median_delay_minutes": np.median(ref_delay),
+                "delta_absolute_delay_minutes": np.mean(np.abs(delay) - np.abs(ref_delay)),
+                "delta_peak_mae_mg_dl": np.mean(np.abs(height[common] - target_height[common])
+                                               - np.abs(ref_height[common] - target_height[common])),
+            })
 
     def parameter(self, name, seed, stage, theta):
         self.params.extend(parameter_distribution(name, seed, stage, theta, self.parameter_cohorts))
@@ -193,6 +223,7 @@ def run_candidate(prepared, report, name, seed, model, histories, phase193_plan,
     n = len(histories)
     for stage, theta in (("raw", raw_theta), ("pipeline", corrected_theta)):
         report.parameter(name, seed, stage, theta)
+        replay_batch(prepared.replay[:1], theta[:1])
         result, replay_ms = clock_ms(lambda: replay_batch(prepared.replay, theta), n)
         states, _ = result
         np.testing.assert_allclose(glucose_from_trace(states), prepared.history[:, -1, 0], atol=1e-9, rtol=0.)
@@ -286,6 +317,7 @@ def summarize(prepared, report, winner, histories):
         "validation_metrics": metrics, "validation_mean_sd": aggregate, "validation_equal_patient": equal_patient,
         "validation_changes": changes, "validation_strict": strict, "validation_guardrails": guardrails,
         "validation_cohorts": pd.DataFrame(report.conditions), "validation_peaks": pd.DataFrame(report.peaks),
+        "validation_paired_peaks": pd.DataFrame(report.paired_peaks),
         "validation_physiology": physiology, "validation_parameters": pd.DataFrame(report.params),
         "validation_runtime": pd.DataFrame(report.runtime),
     }
