@@ -1,0 +1,11 @@
+experiment,scenario,mae,low_improves,high_improves,normal_preserved,overall_mae_preserved,low_recall_preserved,high_recall_preserved,low_fpr_preserved,high_fpr_preserved,balanced_accuracy_gain,objective_met
+R1,known_inputs,16.977429954744323,False,True,False,False,False,True,True,False,-0.0621176206387033,False
+R1,deployment_no_new_events,19.073213090553196,False,True,False,True,False,True,True,False,-0.06856326420379244,False
+R2,known_inputs,17.02123590062442,False,True,False,False,False,True,True,False,-0.06260254547541733,False
+R2,deployment_no_new_events,19.12360369796525,False,True,False,True,False,True,True,False,-0.069390315011289,False
+R3,known_inputs,16.743391068794413,False,True,False,True,False,True,True,False,-0.06174565837808854,False
+R3,deployment_no_new_events,18.807102919423805,False,True,False,True,False,True,True,False,-0.06760852541695583,False
+R4,known_inputs,16.40276048665729,False,True,True,True,False,True,True,False,0.0017073062185848364,False
+R4,deployment_no_new_events,18.57906665211539,False,True,True,True,False,True,True,False,-0.00429849628437462,False
+R5,known_inputs,16.622142233074577,False,True,True,True,False,True,True,False,-0.01062178436449246,False
+R5,deployment_no_new_events,18.78109247572899,False,False,True,True,False,True,True,False,-0.012334602372027548,False

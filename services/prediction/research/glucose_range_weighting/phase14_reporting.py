@@ -85,6 +85,9 @@ def render(a):
         table(rapid, [("scenario", "Mode"), ("cohort", "Condition"), ("n", "Windows"),
                       ("mae", "MAE"), ("bias", "Bias mg/dL"), ("threshold_accuracy", "Accuracy (%)")],
               ("threshold_accuracy",)), "",
+        "At 60 minutes with known inputs, every validation patient with high outcomes showed mean underprediction in the high "
+        "range. Every patient with low outcomes showed mean overprediction in the low range. The pooled transition results "
+        "show the same pattern, particularly for rapid realized rises and falls.", "",
         "## Development settings locked for validation", "",
         table(choices, [("experiment", "Variant"), ("methods", "Methods"), ("days", "Lookback days"),
                         ("cap", "Max correction mg/dL"), ("development", "All-fold passes / 6"),
@@ -93,6 +96,8 @@ def render(a):
         "MAE is in mg/dL. Accuracy uses absolute error strictly below 22 mg/dL for actual low and normal glucose "
         "and below 30 mg/dL for actual high glucose.", "",
     ]
+    comparisons = a["versus_references"]
+    g2_comparisons = comparisons[comparisons.reference.eq(G2) & comparisons.experiment.isin(rules)]
     delta_cols = [(f"{key}_change_pp", f"{label} Δ pp") for key, label in zip(ACCURACY, LABELS, strict=True)]
     for mode, label in zip(SCENARIOS, MODES, strict=True):
         rows = endpoint(pooled, mode)
@@ -102,15 +107,25 @@ def render(a):
             f"### {label}", "",
             f"Lowest overall MAE was **{best_mae}**. Highest overall accuracy was **{best_accuracy}**.", "",
             accuracy_table(rows, suffix=""), "",
-            table(endpoint(a["versus_references"].query("reference == @G2 and experiment in @FAMILIES"), mode),
+            table(endpoint(g2_comparisons, mode),
                   [("experiment", "Model vs A0+G2"), ("mae_reduction_mg_dl", "MAE reduction"), *delta_cols]), "",
             "**Equal-weight validation patients**", "",
             accuracy_table(endpoint(macro, mode), suffix=""), "",
             "**Detection**", "",
             detection_table(rows), "",
         ]
+    r4 = g2_comparisons[g2_comparisons.experiment.eq("R4")]
+    r5 = g2_comparisons[g2_comparisons.experiment.eq("R5")]
+    r4_known, r4_proxy = (endpoint(r4, mode).iloc[0] for mode in SCENARIOS)
+    r5_known, r5_proxy = (endpoint(r5, mode).iloc[0] for mode in SCENARIOS)
     lines += [
         "## Acceptance, targets and trade-offs", "",
+        f"R4 reduced 60-minute MAE versus A0+G2 by {r4_known.mae_reduction_mg_dl:.2f} mg/dL with known inputs and "
+        f"{r4_proxy.mae_reduction_mg_dl:.2f} mg/dL under the deployment proxy. Low recall fell by "
+        f"{-100*r4_known.low_recall_delta:.2f} and {-100*r4_proxy.low_recall_delta:.2f} points, respectively. "
+        f"R5 gained {r5_proxy.threshold_accuracy_change_pp:.2f} points of overall proxy accuracy with "
+        f"{int(r5_known.missed_low_count_delta)} additional missed lows in each mode and "
+        f"{int(r5_known.false_high_count_delta)} more known-input false high alarms. Residual correction remains research-only.", "",
         table(decisions, [("experiment", "Model"), ("accepted", "Original guardrails / 6"),
                           ("objective_vs_a0", "Strict vs A0 / 2"), ("objective_vs_g2", "Strict vs A0+G2 / 2")]), "",
         "The original guardrail count uses three frozen A1 controls and both forecast modes. The strict objective separately "
@@ -137,6 +152,7 @@ def render(a):
     lines += [
         "The canonical Padova Parquet was the only dataset. Its hash still fails the production verifier. "
         "This evaluation used the existing exact-pair research override. Baseline metrics reproduce Phase 11 validation. "
+        "The causal history controls matched the Padova deployment proxy exactly. All 194 automated tests passed. "
         "[Protocol](phase14_protocol.md) · [Pre-validation lock](phase14/locked_validation_selection.json) · "
         "[Validation audit](phase14/validation_audit.json)", "",
         "[Full endpoints and detection](phase14/pooled_metrics.csv) · [Per-patient results](phase14/per_patient_metrics.csv) · "

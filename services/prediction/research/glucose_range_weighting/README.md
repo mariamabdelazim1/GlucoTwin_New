@@ -116,3 +116,7 @@ Use `run_phase12.py --pretest` for patient-disjoint development screening and va
 ## Phase 13 — meal-specific gastric personalization
 
 Use `run_phase13.py --pretest` to evaluate the patient-disjoint development folds and fixed validation choices in the [protocol](phase13_protocol.md). Commit the result of `--lock` before `--test`. The test runner verifies the Phase 10.5 window and input digests. Run `--report` in the evaluation workspace to render the [comparison](PHASE_13_REPORT.md) from derived metrics.
+
+## Phase 14 — patient-specific residual correction
+
+Use `run_phase14.py --develop` for the [development screen and diagnostic protocol](phase14_protocol.md). Run `--lock` and commit the selected settings before `--validate` reads the validation split. The runner only reads development or validation patients. Use `--report` in the evaluation workspace to render the [validation comparison](PHASE_14_REPORT.md) from derived metrics.
