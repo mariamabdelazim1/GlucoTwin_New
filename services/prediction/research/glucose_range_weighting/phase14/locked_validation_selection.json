@@ -1,0 +1,47 @@
+{
+  "plan_sha256": "44d739d027fd51ea362924bc296e3f41bb1725595e833c4ad4f40baefa8d8e7e",
+  "selection_sha256": "3bea45ae919b1f46c28f1275df7df193eb9ff16e4874ef73c8fee2756ec976a8",
+  "rules": {
+    "R1": {
+      "family": "R1",
+      "methods": [
+        "R1"
+      ],
+      "recipe": "long",
+      "rule_id": "R1_R1_long"
+    },
+    "R2": {
+      "family": "R2",
+      "methods": [
+        "R2"
+      ],
+      "recipe": "long",
+      "rule_id": "R2_R2_long"
+    },
+    "R3": {
+      "family": "R3",
+      "methods": [
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R3_R3_long"
+    },
+    "R4": {
+      "family": "R4",
+      "methods": [
+        "R4"
+      ],
+      "recipe": "short",
+      "rule_id": "R4_R4_short"
+    },
+    "R5": {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R1+R3_long"
+    }
+  }
+}

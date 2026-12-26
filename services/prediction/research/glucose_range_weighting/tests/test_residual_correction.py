@@ -42,7 +42,7 @@ def test_context_fallback_bounds_and_adaptive_gains_are_prequential():
     frame = records(pd.date_range("2025-01-01", periods=6, freq="2h"))
     frame.loc[4, "origin_glucose_mg_dl"] = 190.
     residual = np.full((6, 24), 100.)
-    common = {"minimum_completed": 2, "support_prior": 0., "feedback_days": 7,
+    common = {"minimum_completed": 2, "support_prior": 1., "feedback_days": 7,
               "feedback_half_life": 2., "min_feedback": 2, "baseline_weight": .25}
     recipe = {"days": 7, "cap": 8., "half_life": 2., "trend_threshold": .5}
     candidate = component_correction(frame, residual, "R3", recipe, common)

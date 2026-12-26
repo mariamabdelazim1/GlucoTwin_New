@@ -1,0 +1,63 @@
+{
+  "rules": {
+    "R1": {
+      "family": "R1",
+      "methods": [
+        "R1"
+      ],
+      "recipe": "long",
+      "rule_id": "R1_R1_long"
+    },
+    "R2": {
+      "family": "R2",
+      "methods": [
+        "R2"
+      ],
+      "recipe": "long",
+      "rule_id": "R2_R2_long"
+    },
+    "R3": {
+      "family": "R3",
+      "methods": [
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R3_R3_long"
+    },
+    "R4": {
+      "family": "R4",
+      "methods": [
+        "R4"
+      ],
+      "recipe": "short",
+      "rule_id": "R4_R4_short"
+    },
+    "R5": {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R1+R3_long"
+    }
+  },
+  "development": {
+    "loaded_split": "development",
+    "windows_source_rows": 881280,
+    "patients": 17,
+    "testing_rows_loaded": false,
+    "eligible_g2_meals": 10710,
+    "scored_g2_gains": 5903,
+    "windows": 36499,
+    "causal_history_matches_deployment_proxy": true
+  },
+  "evidence_sha256": {
+    "development_screen.csv": "11f73494790fe169e9a2c5c9374dc95809f48cb73e08cd6ac7a04dd6ec28cb54",
+    "development_ranking.csv": "2af15d3a732c1c0afe52cfcec38173ac753c5496c3c652de35d2b2c3ada740df",
+    "held_fold_scores.csv": "da6985d307299f34f586ec1830199ce48271678a86087a325086f21c3de3d84f",
+    "fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "development_error_diagnostics.csv": "6ba11937661e74f8f7737862f54fcab541938d098d2ff9f06ac5aa83ba241fc6",
+    "development_error_directions.csv": "c0cce332fa5f29a838641e1bb7eb6aaa70e41b7d793c1ffde6de61de7074693c"
+  }
+}
