@@ -106,3 +106,25 @@ def test_frozen_gastric_correction_scales_only_tmax_g_with_bounds():
     different[:,4] = optimize.LOWER[4]
     corrected = personalize(different, base, c4)
     np.testing.assert_array_equal(corrected, different)
+
+
+def test_s3_preserves_unfiltered_origin_on_invalid_replay():
+    from evaluate_phase19_4 import apply_s3
+
+    replay = history().numpy()[:, -73:]
+    theta = np.array([optimize.NOMINAL] * len(replay))
+    from timing_state_diagnostics import replay_batch
+    anchor, _ = replay_batch(replay, theta)
+    filtered = anchor.copy()
+    filtered[:, 1] *= 0.9
+    detail = np.zeros((len(anchor), 15))
+    detail[0, 14] = 1e-3
+    detail[1, 6] = 1.
+    plan = {"filter": {"stride": 3, "innovation_clip_sd": 2.5}}
+    rule = {"states": [1, 8, 9], "initial_sd": .35, "process_sd": .05,
+            "observation_sd": 10., "relative_cap": .25}
+    with patch("evaluate_phase19_4.filter_batch", return_value=(filtered, None, detail)):
+        result, _, count = apply_s3(replay, theta, anchor, plan, rule)
+    assert count == 1
+    np.testing.assert_array_equal(result[0], filtered[0])
+    np.testing.assert_array_equal(result[1], anchor[1])
