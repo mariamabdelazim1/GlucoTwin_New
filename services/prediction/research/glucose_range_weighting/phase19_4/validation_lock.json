@@ -1,0 +1,1625 @@
+{
+  "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+  "p6_sha256": "9fd74f39829840dabf9c4e3312a2a146ee02cba1d46dd0e8c45dad28ff8ef06a",
+  "development_winner": "P1",
+  "models": {
+    "P0/42": {
+      "sha256": "9b86056f54211a54678cbff189e6a8436fda2c0f11015f8ba3817793c3b62f44",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P0/123": {
+      "sha256": "bdc92708faeaaf59fee1d2775a5d1d40540bc06560ae7e712353529104b54c55",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P0/2026": {
+      "sha256": "5f54756f68bd66f3294f867f3bfe97f1ee34f2c7370482f30cbacc11e9efe835",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P1/42": {
+      "sha256": "5d492c33626b0ed9860be226021831b01123bd3dbf63f2fdda4f46c583c75fb0",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "velocity"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            0.0002749287712975258,
+            -4.1671068717148e-05,
+            0.00014371092193687894,
+            -1.751044532297219e-05
+          ],
+          "extra_scale": [
+            1.0579591353628262,
+            0.7921312873891706,
+            0.1226616382375512,
+            0.06083324421461536
+          ],
+          "extra_valid_count": [
+            3540403,
+            3503904,
+            3540403,
+            3467405
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P1/123": {
+      "sha256": "11aa648e49ec7327b222241c1bcff7d6759b87914ded8cede6c289c5ad55b56c",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "velocity"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            0.0002749287712975258,
+            -4.1671068717148e-05,
+            0.00014371092193687894,
+            -1.751044532297219e-05
+          ],
+          "extra_scale": [
+            1.0579591353628262,
+            0.7921312873891706,
+            0.1226616382375512,
+            0.06083324421461536
+          ],
+          "extra_valid_count": [
+            3540403,
+            3503904,
+            3540403,
+            3467405
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P1/2026": {
+      "sha256": "e27c774f3ce12c3928165344cf860a5a0c344ba4e8e49c351223bcc10a756ee2",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "velocity"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            0.0002749287712975258,
+            -4.1671068717148e-05,
+            0.00014371092193687894,
+            -1.751044532297219e-05
+          ],
+          "extra_scale": [
+            1.0579591353628262,
+            0.7921312873891706,
+            0.1226616382375512,
+            0.06083324421461536
+          ],
+          "extra_valid_count": [
+            3540403,
+            3503904,
+            3540403,
+            3467405
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P2/42": {
+      "sha256": "42e8c00256b95534f19a260b4d4ef4c2b116f294238ea3625f57752b97b0b69f",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "iob"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            1.4709624078515622,
+            1.5159944748113992
+          ],
+          "extra_scale": [
+            2.455949753116288,
+            0.6862071225610896
+          ],
+          "extra_valid_count": [
+            3540403,
+            3540403
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P2/123": {
+      "sha256": "c8f8573b781c6fd6a0d9d4ccf5dfe0c3401f0e5c4491963f1d4f763b48984e6e",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "iob"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            1.4709624078515622,
+            1.5159944748113992
+          ],
+          "extra_scale": [
+            2.455949753116288,
+            0.6862071225610896
+          ],
+          "extra_valid_count": [
+            3540403,
+            3540403
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P2/2026": {
+      "sha256": "eb3c758b56c9195fbeeb7dacb81df3fe6aba9227bf6311b9acfa7feaa9393450",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "iob"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            1.4709624078515622,
+            1.5159944748113992
+          ],
+          "extra_scale": [
+            2.455949753116288,
+            0.6862071225610896
+          ],
+          "extra_valid_count": [
+            3540403,
+            3540403
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P3/42": {
+      "sha256": "26906cba36bbc87ac3ebc6fb8c558fe31b6ca5ca38fb5f9aab193578eecdf888",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "cob"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            10.667177242361115,
+            19.60876072637469
+          ],
+          "extra_scale": [
+            18.074529100819476,
+            22.31754995932102
+          ],
+          "extra_valid_count": [
+            3540403,
+            3540403
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P3/123": {
+      "sha256": "87c0b9bc30b119656aa48c0f91de2319fafdbaba308718dc12a5c8824daa9a1d",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "cob"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            10.667177242361115,
+            19.60876072637469
+          ],
+          "extra_scale": [
+            18.074529100819476,
+            22.31754995932102
+          ],
+          "extra_valid_count": [
+            3540403,
+            3540403
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P3/2026": {
+      "sha256": "4f5865c60899f99f6ebd42df9f16b8c314151e1f9418671b576f54fb56b197e7",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "cob"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            10.667177242361115,
+            19.60876072637469
+          ],
+          "extra_scale": [
+            18.074529100819476,
+            22.31754995932102
+          ],
+          "extra_valid_count": [
+            3540403,
+            3540403
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P4/42": {
+      "sha256": "5833d88a2fcf80e1df71572308bf8cf9b1d5dd77a0db96589f2c64c3b4b9bb63",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": true,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P4/123": {
+      "sha256": "a75d6f66a599152f3175687c6e1a457a5543a9cf3ff412f1db2254446ae4cc7f",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": true,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P4/2026": {
+      "sha256": "bb5450dc125c91ee97cbf941cc8d1fa48888e625dc78f3221f34ac10f323fc86",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": true,
+          "physiology_loss": false
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P5/42": {
+      "sha256": "f5e8ae1fd1fea99fdcf62750188b797d7bf028c4ae0b5c95edbfab0619a7afe2",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": false,
+          "physiology_loss": true
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P5/123": {
+      "sha256": "303b559090d98616c2b5eb61f6687361d3e08aab5850fe391d07afaae424f815",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": false,
+          "physiology_loss": true
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P5/2026": {
+      "sha256": "260d57d4d9501f9c36568ba83c3bb23b7a7baf9302bc15e0472dfeb69157b333",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [],
+          "grouped_heads": false,
+          "physiology_loss": true
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P6/42": {
+      "sha256": "96aed4fa2e138de9cb9d41c25d9e7352cea6e2ce97723a0e61ceeae371b94dc2",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "velocity"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": true
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            0.0002749287712975258,
+            -4.1671068717148e-05,
+            0.00014371092193687894,
+            -1.751044532297219e-05
+          ],
+          "extra_scale": [
+            1.0579591353628262,
+            0.7921312873891706,
+            0.1226616382375512,
+            0.06083324421461536
+          ],
+          "extra_valid_count": [
+            3540403,
+            3503904,
+            3540403,
+            3467405
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P6/123": {
+      "sha256": "62047bb15d8867c7a4709a49a1a80d856833ccfadeb5d1595d76420e934b7336",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "velocity"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": true
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            0.0002749287712975258,
+            -4.1671068717148e-05,
+            0.00014371092193687894,
+            -1.751044532297219e-05
+          ],
+          "extra_scale": [
+            1.0579591353628262,
+            0.7921312873891706,
+            0.1226616382375512,
+            0.06083324421461536
+          ],
+          "extra_valid_count": [
+            3540403,
+            3503904,
+            3540403,
+            3467405
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    },
+    "P6/2026": {
+      "sha256": "33acd048fee506c23bd6c8257021808d0886b8d2937fc03610346b52531b0d93",
+      "factory": {
+        "plan_sha256": "b02d2b4fc68c3ec1e74d78233bffaa3b20d1c789b94cb8a8957330ee369a812e",
+        "scope": "full",
+        "training_windows": 36499,
+        "fit_patients": [
+          "adolescent#001",
+          "adolescent#002",
+          "adolescent#004",
+          "adolescent#005",
+          "adolescent#007",
+          "adolescent#010",
+          "adult#004",
+          "adult#005",
+          "adult#006",
+          "adult#007",
+          "adult#008",
+          "adult#009",
+          "child#002",
+          "child#004",
+          "child#005",
+          "child#007",
+          "child#009"
+        ],
+        "heldout_patients": [],
+        "recipe": {
+          "extras": [
+            "velocity"
+          ],
+          "grouped_heads": false,
+          "physiology_loss": true
+        },
+        "normalization": {
+          "mean": [
+            116.00807827283586,
+            0.8596470588235295,
+            0.06934994629970043,
+            0.6724956880900508
+          ],
+          "scale": [
+            39.22925363530016,
+            0.3553018503248902,
+            0.685875882541638,
+            6.479259001417705
+          ],
+          "fit_patients": [
+            "adolescent#001",
+            "adolescent#002",
+            "adolescent#004",
+            "adolescent#005",
+            "adolescent#007",
+            "adolescent#010",
+            "adult#004",
+            "adult#005",
+            "adult#006",
+            "adult#007",
+            "adult#008",
+            "adult#009",
+            "child#002",
+            "child#004",
+            "child#005",
+            "child#007",
+            "child#009"
+          ],
+          "extra_mean": [
+            0.0002749287712975258,
+            -4.1671068717148e-05,
+            0.00014371092193687894,
+            -1.751044532297219e-05
+          ],
+          "extra_scale": [
+            1.0579591353628262,
+            0.7921312873891706,
+            0.1226616382375512,
+            0.06083324421461536
+          ],
+          "extra_valid_count": [
+            3540403,
+            3503904,
+            3540403,
+            3467405
+          ]
+        },
+        "initialization": "cold_start_nominal_physiology"
+      }
+    }
+  },
+  "evidence_sha256": {
+    "development_metrics": "440cef93b72868545844dd71d92f1923b2aeff3d711dd6a266c536ccf20c9ad1",
+    "development_changes": "18a322a94f5cfc193535ce305c21424d1361610175a31ca77879de6c5a5ae719",
+    "development_ranking": "58426a003c688af92565a4059b11cd56726911392f08beea1d7234cffedbf49f",
+    "fold_assignments": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "training_runs": "2e722f24ca6db6bba9334ba049c50f488aef3307b9ba91378bfebefea7004692"
+  }
+}
