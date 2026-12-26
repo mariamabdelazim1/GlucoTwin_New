@@ -89,7 +89,7 @@ def prepare(frame, windows, data, reference, config, g2, settings, split):
     historic_context = meal_context(frame, episodes.records.rename(columns={"meal_start": "origin"}), settings)
     grid = log_grid(prep)
     losses, invalid = meal_response_losses(episodes, meal_theta, grid)
-    profile_settings = {**prep, **{k: settings[k] for k in ("lookback_days", "minimum_meals")}}
+    profile_settings = {**prep, **settings}
     profiles = matching_profiles(records, origin_context, episodes.records, historic_context, losses,
                                  profile_settings, grid, allow_independent=independent)
     audit = {"windows": len(records), "eligible_historical_meals": len(episodes.records),
