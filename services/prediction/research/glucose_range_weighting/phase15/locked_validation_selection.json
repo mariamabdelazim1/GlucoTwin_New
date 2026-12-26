@@ -1,0 +1,37 @@
+{
+  "plan_sha256": "a49e23ee4ca8d36fb8475291736d5997337e12f47a2133803ed9ba80fe4f0055",
+  "selection_sha256": "c6a3c173b0d88169321b76ac73924add900346ba810d37ee0a9659a1c66497f5",
+  "rules": {
+    "P15-G1": {
+      "family": "P15-G1",
+      "rule_id": "P15-G1.v2",
+      "low_floor": 85.0
+    },
+    "P15-G2": {
+      "family": "P15-G2",
+      "rule_id": "P15-G2.v1",
+      "rate": 1.0,
+      "strength_floor": 0.0
+    },
+    "P15-G3": {
+      "family": "P15-G3",
+      "rule_id": "P15-G3.v1",
+      "scale": 25.0,
+      "upper": 100.0
+    },
+    "P15-G4": {
+      "family": "P15-G4",
+      "rule_id": "P15-G4.v2",
+      "minimum_responses": 12,
+      "minimum_sign_agreement": 0.55
+    },
+    "P15-G5": {
+      "family": "P15-G5",
+      "rule_id": "P15-G5.G1+G2.v2",
+      "components": [
+        "P15-G1.v2",
+        "P15-G2.v2"
+      ]
+    }
+  }
+}

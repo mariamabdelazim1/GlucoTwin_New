@@ -1,0 +1,51 @@
+{
+  "rules": {
+    "P15-G1": {
+      "family": "P15-G1",
+      "rule_id": "P15-G1.v2",
+      "low_floor": 85.0
+    },
+    "P15-G2": {
+      "family": "P15-G2",
+      "rule_id": "P15-G2.v1",
+      "rate": 1.0,
+      "strength_floor": 0.0
+    },
+    "P15-G3": {
+      "family": "P15-G3",
+      "rule_id": "P15-G3.v1",
+      "scale": 25.0,
+      "upper": 100.0
+    },
+    "P15-G4": {
+      "family": "P15-G4",
+      "rule_id": "P15-G4.v2",
+      "minimum_responses": 12,
+      "minimum_sign_agreement": 0.55
+    },
+    "P15-G5": {
+      "family": "P15-G5",
+      "rule_id": "P15-G5.G1+G2.v2",
+      "components": [
+        "P15-G1.v2",
+        "P15-G2.v2"
+      ]
+    }
+  },
+  "development": {
+    "loaded_split": "development",
+    "windows_source_rows": 881280,
+    "patients": 17,
+    "testing_rows_loaded": false,
+    "eligible_g2_meals": 10710,
+    "scored_g2_gains": 5903,
+    "windows": 36499,
+    "causal_history_matches_deployment_proxy": true
+  },
+  "evidence_sha256": {
+    "development_screen.csv": "63d2854243f75826749795d56d08bda204711e124c4dc50ce511218c244098de",
+    "development_ranking.csv": "fb6705e89a7d994641c1a53c9067d1165372a902e4f0b966ba3374175956ddd7",
+    "held_fold_scores.csv": "a518c579fedab21f69e10861bb6a6fe6acb432d2742b09f75b4ef739706fb6a4",
+    "fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  }
+}
