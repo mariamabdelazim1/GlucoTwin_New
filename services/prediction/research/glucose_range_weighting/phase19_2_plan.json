@@ -1,0 +1,200 @@
+{
+  "phase": "19.2",
+  "population": "Original Padova only. Select with archived patient-disjoint development folds. Commit selected settings before loading Phase 19.2 validation. Never load testing.",
+  "references": "Frozen A0, A0+G2 and P15-G5. All candidates share the exact frozen P15-G5 correction from the A0+G2 completed deployment ledger. Model-specific raw rows precede this correction.",
+  "delivery": {
+    "steps": 12,
+    "cuts": [
+      45,
+      75
+    ],
+    "min_support": 30,
+    "source": "Exact mass matches in development between recorded announcements and recorded forward consumption, never validation consumption."
+  },
+  "profile": {
+    "context": {
+      "max_meal_age_minutes": 120,
+      "min_meal_grams": 15.0,
+      "meal_washout_minutes": 90,
+      "residual_time_constant_minutes": 90.0,
+      "minimum_meals": 4,
+      "lookback_days": [
+        14,
+        28
+      ],
+      "probe_strength": 0.25,
+      "blend_cap": 0.5,
+      "support_prior": 8.0,
+      "bins": {
+        "size": {
+          "cuts": [
+            45.0,
+            75.0
+          ],
+          "labels": [
+            "<45 g",
+            "45 to <75 g",
+            "\u226575 g"
+          ]
+        },
+        "time": {
+          "cuts": [
+            6,
+            12,
+            18
+          ],
+          "labels": [
+            "00\u201305",
+            "06\u201311",
+            "12\u201317",
+            "18\u201323"
+          ]
+        },
+        "trend": {
+          "cuts": [
+            -0.5,
+            0.5
+          ],
+          "labels": [
+            "Falling",
+            "Steady",
+            "Rising"
+          ]
+        },
+        "active_insulin": {
+          "cuts": [
+            0.5,
+            1.5
+          ],
+          "labels": [
+            "<0.5 U proxy",
+            "0.5 to <1.5 U proxy",
+            "\u22651.5 U proxy"
+          ]
+        }
+      }
+    },
+    "early_weight": 1.5,
+    "peak_height_weight": 0.25,
+    "peak_index_weight": 0.15,
+    "support_prior": 6
+  },
+  "rules": [
+    {
+      "id": "C1-delivery",
+      "family": "C1"
+    },
+    {
+      "id": "C2-mild",
+      "family": "C2",
+      "minimum_factor": 0.8,
+      "age_minutes": 90,
+      "min_slope": 0.5
+    },
+    {
+      "id": "C2-fast",
+      "family": "C2",
+      "minimum_factor": 0.65,
+      "age_minutes": 120,
+      "min_slope": 0.25
+    },
+    {
+      "id": "C2-selective",
+      "family": "C2",
+      "minimum_factor": 0.7,
+      "age_minutes": 60,
+      "min_slope": 1
+    },
+    {
+      "id": "C3-25fast",
+      "family": "C3",
+      "fast_factor": 0.65,
+      "slow_factor": 1.1,
+      "slow_fraction": 0.75
+    },
+    {
+      "id": "C3-50fast",
+      "family": "C3",
+      "fast_factor": 0.65,
+      "slow_factor": 1.3,
+      "slow_fraction": 0.5
+    },
+    {
+      "id": "C3-70fast",
+      "family": "C3",
+      "fast_factor": 0.75,
+      "slow_factor": 1.4,
+      "slow_fraction": 0.3
+    },
+    {
+      "id": "C4-14d",
+      "family": "C4",
+      "days": 14,
+      "blend": 0.5
+    },
+    {
+      "id": "C4-28d",
+      "family": "C4",
+      "days": 28,
+      "blend": 0.5
+    },
+    {
+      "id": "C4-28d-strong",
+      "family": "C4",
+      "days": 28,
+      "blend": 0.85
+    }
+  ],
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "selection": "Per-family minimize average risk-margin misses across held folds and modes, then maximize 60m high accuracy gain, then minimize MAE at 60 and 120. Compare eligible pairs of winning families; C2 and C4 are mutually exclusive tmax adaptations. Development folds estimate selection utility, not independent final performance.",
+  "files": {
+    "services/prediction/research/glucose_range_weighting/carbohydrate_timing.py": "f47f232f6b5eb3a8e9db8ef4f5993818ef64d3618584322f726dda2e428345c8",
+    "services/prediction/research/glucose_range_weighting/run_phase19_2.py": "aceca075c8204d3e421aa017220e615db296d69fc5c83d85a1382999c4d04852",
+    "services/prediction/research/glucose_range_weighting/run_phase19_1.py": "d441ea598b74c4e1caee3a52b8b19b72f3d9bc04ca3b63de2d937b96768816d1",
+    "services/prediction/research/glucose_range_weighting/meal_context.py": "7e038d28bc6d0a32a06f0b922ea010d529f96e21c7c66df6e23f41cdd42e0eb8",
+    "services/prediction/research/glucose_range_weighting/phase19_1_plan.json": "6e04982ccd40d1d31e5a4335374e018660756f3865eb99553bc6715ad32410e6"
+  }
+}
