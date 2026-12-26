@@ -1,0 +1,124 @@
+{
+  "phase": "19.4",
+  "cohort": "Original Padova 17 development and six validation patients only. Use the original window stride. Never load testing.",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 5,
+  "training": "Cold start within each fold with fit-patient moments and nominal physiology, including P0. Five fixed epochs match the minimum from Phase 1, with a single final checkpoint, no validation-guided scheduling or selection, and identical updates for each comparison. The objective is the reconstructed Phase 1 objective.",
+  "selection": "Train each standalone variant in all three patient-disjoint development folds and seeds. Primary ranking uses only held-patient raw forecasts from cold-start models. Reference C4 and its residual offsets depend on the previously trained A0, so exclude those transforms from ranking. Minimize risk margin failures, maximize mean 60m low and high accuracy gain, then minimize 60m and 120m MAE. Combine the highest-ranked historical feature group and highest-ranked architecture or loss intervention. Train P6 independently and lock all full-development checkpoints and the best noncontrol arm before loading validation.",
+  "physiology_loss": {
+    "negative_egp_weight": 0.5,
+    "nonpositive_glucose_weight": 1.0
+  },
+  "recipes": {
+    "P0": {
+      "extras": [],
+      "grouped_heads": false,
+      "physiology_loss": false
+    },
+    "P1": {
+      "extras": [
+        "velocity"
+      ],
+      "grouped_heads": false,
+      "physiology_loss": false
+    },
+    "P2": {
+      "extras": [
+        "iob"
+      ],
+      "grouped_heads": false,
+      "physiology_loss": false
+    },
+    "P3": {
+      "extras": [
+        "cob"
+      ],
+      "grouped_heads": false,
+      "physiology_loss": false
+    },
+    "P4": {
+      "extras": [],
+      "grouped_heads": true,
+      "physiology_loss": false
+    },
+    "P5": {
+      "extras": [],
+      "grouped_heads": false,
+      "physiology_loss": true
+    }
+  },
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_high_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_low_false_positive_rate",
+      "max",
+      0.5
+    ],
+    [
+      60,
+      "delta_high_false_positive_rate",
+      "max",
+      0.5
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "files": {
+    "services/prediction/research/glucose_range_weighting/parameter_features.py": "4bd217d32b50d7e706a64f4f25a85012025d9cd50072d58db225bb8ca2b6166a",
+    "services/prediction/research/glucose_range_weighting/train_phase19_4.py": "097e18e2fe9d6e408dbf02a61f5b2f879874945aa51a2d9876822fd5e034fac4",
+    "services/prediction/research/glucose_range_weighting/experiment_config.json": "fe546445e4b4b88987efd2589a55fc3876c79c3be28722f771725783d068a969",
+    "services/prediction/research/glucose_range_weighting/run_experiment.py": "0b01216860bfdb99cadc596744b65bb735430889061aea4eb186532f9ffd6ef6",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/run_phase19_2.py": "aceca075c8204d3e421aa017220e615db296d69fc5c83d85a1382999c4d04852",
+    "services/prediction/research/glucose_range_weighting/run_phase19_3.py": "d6f04639b628b12e92635dddfbbbf4e6aed31febcd0d9a8094af61ab993f9a1d",
+    "services/prediction/research/glucose_range_weighting/phase19_2/validation_lock.json": "79a49272882254a3fd7dbaa27faa02bab9bc55667263a22a3d9e2559c13348a6",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_lock.json": "c2eabd754ed04a48753d61b11bcb139d50ada802469b54f8c134e57d46903c5e",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_metrics.csv": "61cbb8658f24f3e8393ee4fced82602394496adb6ccebc4925198088c6515b1f",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/MODEL_DATA_AUDIT.json": "d40c525c8edee3dcc2b9f3f2b8e8ac222c3eb4ee419a39daf7fb527211131c33"
+  }
+}
