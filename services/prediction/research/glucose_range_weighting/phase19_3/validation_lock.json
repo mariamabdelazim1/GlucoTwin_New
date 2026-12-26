@@ -1,0 +1,73 @@
+{
+  "plan_sha256": "c88a570c3da76b3483a0860fe31f9235924bef300552f23a8105f2bffa50840f",
+  "rules": {
+    "S2": {
+      "id": "S2-damped",
+      "family": "S2",
+      "method": "UKF",
+      "states": [
+        1
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    "S1": {
+      "id": "S1-damped",
+      "family": "S1",
+      "method": "EKF",
+      "states": [
+        1
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    "S3": {
+      "id": "S3-damped",
+      "family": "S3",
+      "method": "EKF",
+      "states": [
+        1,
+        8,
+        9
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    },
+    "S4": {
+      "id": "S4-damped",
+      "family": "S4",
+      "method": "UKF",
+      "states": [
+        1,
+        8,
+        9
+      ],
+      "initial_sd": 0.35,
+      "process_sd": 0.05,
+      "observation_sd": 10.0,
+      "relative_cap": 0.25
+    }
+  },
+  "extension": {
+    "eligible_states": [],
+    "folds_supporting_state": {
+      "X1": 0
+    },
+    "parent": "S2-damped",
+    "trial": null,
+    "advanced": false
+  },
+  "development_evidence": {
+    "development_fold_scores": "5d5911a31f14ea9247abf657deec4df9f5e6c247c474d460d779c7e0b358de4c",
+    "development_ranking": "ef9ab5aa0b2355fb22aab5eff90d7e8f8fc847eced0a70af5793aaa7e35cf693",
+    "development_runtime": "db3108feb58473bdd6fbbe4edd63e05f9181b33a5fdadddaed28fa034538d509",
+    "development_folds": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "development_observability": "e6708e76fb5db4893319846186cfe9fbfa5dce0925bc6debc3e9ba18210fa313"
+  }
+}
