@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "recipes": {
+    "short": {
+      "days": 7,
+      "half_life": 2.0,
+      "trend_threshold": 0.5,
+      "cap": 8.0
+    },
+    "long": {
+      "days": 14,
+      "half_life": 4.0,
+      "trend_threshold": 1.0,
+      "cap": 12.0
+    }
+  },
+  "residual": {
+    "minimum_completed": 6,
+    "support_prior": 8.0,
+    "feedback_days": 14,
+    "feedback_half_life": 4.0,
+    "min_feedback": 6,
+    "baseline_weight": 0.25
+  },
+  "rules": [
+    {
+      "family": "R1",
+      "methods": [
+        "R1"
+      ],
+      "recipe": "short",
+      "rule_id": "R1_R1_short"
+    },
+    {
+      "family": "R1",
+      "methods": [
+        "R1"
+      ],
+      "recipe": "long",
+      "rule_id": "R1_R1_long"
+    },
+    {
+      "family": "R2",
+      "methods": [
+        "R2"
+      ],
+      "recipe": "short",
+      "rule_id": "R2_R2_short"
+    },
+    {
+      "family": "R2",
+      "methods": [
+        "R2"
+      ],
+      "recipe": "long",
+      "rule_id": "R2_R2_long"
+    },
+    {
+      "family": "R3",
+      "methods": [
+        "R3"
+      ],
+      "recipe": "short",
+      "rule_id": "R3_R3_short"
+    },
+    {
+      "family": "R3",
+      "methods": [
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R3_R3_long"
+    },
+    {
+      "family": "R4",
+      "methods": [
+        "R4"
+      ],
+      "recipe": "short",
+      "rule_id": "R4_R4_short"
+    },
+    {
+      "family": "R4",
+      "methods": [
+        "R4"
+      ],
+      "recipe": "long",
+      "rule_id": "R4_R4_long"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R2"
+      ],
+      "recipe": "short",
+      "rule_id": "R5_R1+R2_short"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R2"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R1+R2_long"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R3"
+      ],
+      "recipe": "short",
+      "rule_id": "R5_R1+R3_short"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R1+R3_long"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R4"
+      ],
+      "recipe": "short",
+      "rule_id": "R5_R1+R4_short"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R1",
+        "R4"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R1+R4_long"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R2",
+        "R3"
+      ],
+      "recipe": "short",
+      "rule_id": "R5_R2+R3_short"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R2",
+        "R3"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R2+R3_long"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R2",
+        "R4"
+      ],
+      "recipe": "short",
+      "rule_id": "R5_R2+R4_short"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R2",
+        "R4"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R2+R4_long"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R3",
+        "R4"
+      ],
+      "recipe": "short",
+      "rule_id": "R5_R3+R4_short"
+    },
+    {
+      "family": "R5",
+      "methods": [
+        "R3",
+        "R4"
+      ],
+      "recipe": "long",
+      "rule_id": "R5_R3+R4_long"
+    }
+  ],
+  "known_60m_targets": {
+    "low": 0.75,
+    "normal": 0.8,
+    "high": 0.7,
+    "overall": 0.8
+  },
+  "files": {
+    "services/prediction/research/glucose_range_weighting/phase10_protocol.md": "5f7ea03e74f41061696eab9e284363946778dbedef343432f173ac637fcc2a44",
+    "services/prediction/research/glucose_range_weighting/run_phase10.py": "8cf86c3de951d3d85844712257bcc872b84d57d4dd6f07abc12cb9603f8e1344",
+    "services/prediction/research/glucose_range_weighting/phase10_reporting.py": "e75c2bccb9a95d57cb929cab2ef6742717537a06c8916042346be2718bc5a61d",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/carb_calibration.py": "786366ac33f2e3fe8f79128a42254f574fde051605cc7f45a3827e7f69731972",
+    "services/prediction/research/glucose_range_weighting/adaptive_calibration.py": "8ae639cf0d36c495993da1fab601a56f45358e63eec88f7a8bf0fa657b7d9d73",
+    "services/prediction/research/glucose_range_weighting/run_phase5_5.py": "b13d980aac32266545d7e6cb0c87519ef1d517fc71d680c2491a666483184ac4",
+    "services/prediction/research/glucose_range_weighting/run_phase6.py": "c605521b4ace96d2a516cf177397fb4f797a7fd352dd06be2c1707d2b3a816f7",
+    "services/prediction/research/glucose_range_weighting/run_phase7.py": "c41390a9c806b2a126abb17cb07a92bbed07496e022afa563ccd56d10d869466",
+    "services/prediction/research/glucose_range_weighting/run_phase8.py": "603fbe943ca989333578f940909cc5416628a8b4972d135771fa21aa21b5a49c",
+    "services/prediction/research/glucose_range_weighting/run_phase9.py": "18aaa4a8e97492f5c331f224610729f0621118319171c2e4fc505ccd6245a2a5",
+    "services/prediction/research/glucose_range_weighting/physiology_diagnostics.py": "f716f67ace954145ce15ea3b6be5f4d5a48a7885ccd2de440e53ef6a7c48bf57",
+    "services/prediction/research/glucose_range_weighting/history_preprocessing.py": "208725c755cc271ec3ccc38f0ea2f3dc21ee02fe338abceb701705d65a8dc88c",
+    "services/prediction/research/glucose_range_weighting/phase8_9_reporting.py": "35e0b386a832419bd375e2913dd8d0268495b78cce92463cc67eccd2af51becf",
+    "services/prediction/research/glucose_range_weighting/phase7_reporting.py": "d6155bf9beb7d1ee0ca1d8599c1b04a9d31f73ce67f3ec1bcea7fb08f1eac98b",
+    "services/prediction/research/glucose_range_weighting/phase2_reporting.py": "6a986fe3fed7414f45fffa7bda9bbc6407326829307f37af15d48f7cc85e3ffc",
+    "services/prediction/research/glucose_range_weighting/phase5_5_reporting.py": "278f62e11582110948c1d9e05fd2830da10108e38fc4595510a3e3af584dc60b",
+    "services/prediction/research/glucose_range_weighting/phase6_reporting.py": "9cdea540992f7fbc95bf9fb7f5a70b560a8cd7d171985b57debfad9a8ca3155c",
+    "services/prediction/research/glucose_range_weighting/run_experiment.py": "0b01216860bfdb99cadc596744b65bb735430889061aea4eb186532f9ffd6ef6",
+    "services/prediction/research/glucose_range_weighting/MODEL_DATA_AUDIT.json": "d40c525c8edee3dcc2b9f3f2b8e8ac222c3eb4ee419a39daf7fb527211131c33",
+    "services/prediction/research/glucose_range_weighting/experiment_config.json": "fe546445e4b4b88987efd2589a55fc3876c79c3be28722f771725783d068a969",
+    "services/prediction/research/glucose_range_weighting/phase5_5_config.json": "1aabbabd9884e96abdf4148685412f723ea57e500adc05136ccefffd892cb9cf",
+    "services/prediction/research/glucose_range_weighting/phase7_config.json": "8e207993fdd19e97d07e128a0eaec7fadbcaf56c918e7ff066f47e9b74216d94",
+    "services/prediction/research/glucose_range_weighting/phase9_config.json": "cb43dda2bc2f63851d413be77ee3caa76d60f9e6af0bcc0e4ae48aa278a15e7a",
+    "services/prediction/research/glucose_range_weighting/phase7/locked_selection.json": "64aca675c5cb540d2b3fcfdefacee58694978573fc2659e43f31ce623d489322",
+    "services/prediction/research/glucose_range_weighting/phase9/locked_selection.json": "f446792be6a2065036f666a6953cd38dbd37a8d3f09917caac971e60d8c04b47",
+    "services/prediction/research/glucose_range_weighting/phase9/forecast_by_seed.csv": "911dd520b3eee9607b137b6a51d888368876ba31c2a6ea2567feca24d23865f7",
+    "services/prediction/research/glucose_range_weighting/phase9/validation_provenance.json": "dc01434900ed56d8c3ffae1238e5e05213acbeecb46433065694537f831142de",
+    "services/prediction/baseline/model.pt": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+    "services/prediction/model_ready_5min.parquet": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+    "services/prediction/optimize.py": "7b2dfb7850b846ae8c480cccf58b968ea4e54a8953d5b7a66aaaea808dbe9c28",
+    "services/prediction/final_model_adapter.py": "22522d4f3cb12169b0a57192844c7126293be13aaedc33085ce8e7566732b154",
+    "services/prediction/research/glucose_range_weighting/outputs/checkpoints/A1_seed42_best.pt": "49f178f231ab5e4876864f3ad9e8cdbf92a423093fa84bba2147825daac68c58",
+    "services/prediction/research/glucose_range_weighting/outputs/checkpoints/A1_seed123_best.pt": "c32ecb52645e20a7cb42d5f95bcb719ef497b1db90dfc73f296b8ce8371ba19e",
+    "services/prediction/research/glucose_range_weighting/outputs/checkpoints/A1_seed2026_best.pt": "80eb639b354436c3f3e3bfedf884a1c3979004109fe41cf31ea75df490da451c",
+    "services/prediction/research/glucose_range_weighting/outputs/phase5_5/checkpoints/R3_seed42_best.pt": "6aecc99559dfe64404d7a43ca4b976e616ce961ffdc287268c706e7118ddcbe4",
+    "services/prediction/research/glucose_range_weighting/outputs/phase5_5/checkpoints/R3_seed123_best.pt": "19afaaca9b360cb0884ea4087fce32ef8cea8ee7045b05fd519dd56ac42cb6d5",
+    "services/prediction/research/glucose_range_weighting/outputs/phase5_5/checkpoints/R3_seed2026_best.pt": "e4ac352abcaebca5f1228461c021f2aa25b861edb00ed2bd27c19a5908d8cd1c",
+    "services/prediction/research/glucose_range_weighting/run_phase14.py": "ad70ea41f653ab065728ecb18a1817ba5ed8eae1ae19a384580020df7d1af8cb",
+    "services/prediction/research/glucose_range_weighting/residual_correction.py": "4b0802248c6ce981862bf1f0e1b8d63bac03ddbeff1adbe28f8492b1f7061d54",
+    "services/prediction/research/glucose_range_weighting/phase14_protocol.md": "eb6b6d49926c70e965f590aae9e214cab5ced4008dbd080f3cd4e9cc375c4f11",
+    "services/prediction/research/glucose_range_weighting/run_phase11.py": "e6bae776f5ab6c715c959b9cd97cccf1b9f14e6c5894dc8e124bc76f86f8b052",
+    "services/prediction/research/glucose_range_weighting/phase11_plan.json": "768d376d1593033f617aa2df4a192846d87d83c03d962732490e8bc98c6dade0",
+    "services/prediction/research/glucose_range_weighting/run_phase12.py": "da85cc03f4756536511b3cb8becb1efb6092e6d7382c356bf906e7d5b20640e6",
+    "services/prediction/research/glucose_range_weighting/run_phase13.py": "b5b14766180b8b9ae0e5b20956c1aeebc80d7295805ead1db7fba23743204094",
+    "services/prediction/research/glucose_range_weighting/transition_metrics.py": "f88f81ed34b364d06f911ab31db76d34994eaa62a713a5785ed66999394ead61",
+    "services/prediction/research/glucose_range_weighting/phase3_config.json": "f570b075b847b78efc9d0c9770ed62290305de5590fd507246a27829d333cd0f",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/phase8_config.json": "9e12977b212d24da228433385a0a79f72a3aa2a08cf3e8f790b0e7b23fb8d6bc"
+  }
+}
