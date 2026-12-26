@@ -1,0 +1,13 @@
+experiment,reference,scenario,high60_improved,low60_preserved,low60_recall_preserved,normal60_preserved,mae60_preserved,high60_recall_preserved,false_alarms60_preserved,mae120_preserved,high120_preserved,overall120_preserved,low60_improved,mae30_preserved,overall30_preserved,objective_met,split
+H1,A0,known_inputs,True,True,True,True,True,True,False,True,True,True,True,True,True,False,testing
+H2,A0,known_inputs,True,True,True,True,True,True,False,True,True,True,True,True,True,False,testing
+H3,A0,known_inputs,True,True,True,True,True,True,False,True,True,True,True,True,True,False,testing
+H1,A0,deployment_no_new_events,True,True,True,True,True,True,False,True,True,True,True,True,True,False,testing
+H2,A0,deployment_no_new_events,True,True,True,True,True,True,False,True,True,True,True,True,True,False,testing
+H3,A0,deployment_no_new_events,True,True,True,True,True,True,False,True,True,True,True,True,True,False,testing
+H1,P15-G5,known_inputs,True,True,True,True,True,True,False,True,False,True,True,True,True,False,testing
+H2,P15-G5,known_inputs,True,True,True,True,True,True,False,True,False,True,True,True,True,False,testing
+H3,P15-G5,known_inputs,True,True,True,True,True,True,False,True,False,True,True,True,True,False,testing
+H1,P15-G5,deployment_no_new_events,True,True,True,True,True,True,False,True,False,True,True,True,True,False,testing
+H2,P15-G5,deployment_no_new_events,True,True,True,True,True,True,False,True,False,True,True,True,True,False,testing
+H3,P15-G5,deployment_no_new_events,True,True,True,True,True,True,False,True,False,True,True,True,True,False,testing
