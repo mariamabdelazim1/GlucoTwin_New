@@ -81,7 +81,7 @@ def test_egp_loss_is_differentiable_and_preserves_original_forecast_and_prior():
     weights = dict(low=1., normal=1., high=1.)
     stock = research_loss(original, target, theta, weights)
     objective = PhysiologyObjective(optimize.advance, weights,
-                                     {"negative_egp_weight": .5, "nonpositive_glucose_weight": 1.})
+                                     {"negative_egp_weight": .5, "nonpositive_glucose_weight": 0.})
     with patch.object(optimize, "advance", objective.record):
         captured = optimize.simulate(h, future, theta)
     torch.testing.assert_close(captured, original)
@@ -93,6 +93,7 @@ def test_egp_loss_is_differentiable_and_preserves_original_forecast_and_prior():
     assert gradient[:,2].min() > 0.
     assert gradient[:,5].abs().max() < 1e-6
     assert physiological_penalty(torch.full((1,3), .5), torch.full((1,3), 90.), .5, 1.) == 0.
+    assert physiological_penalty(torch.full((1,3), .5), torch.full((1,3), -5.), .5, 1.) > 0.
 
 
 def test_frozen_gastric_correction_scales_only_tmax_g_with_bounds():
