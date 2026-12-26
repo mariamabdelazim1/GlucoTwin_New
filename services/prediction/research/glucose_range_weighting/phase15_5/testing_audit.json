@@ -1,0 +1,30 @@
+{
+  "loaded_split": "testing",
+  "testing_rows_loaded": true,
+  "eligible_g2_meals": 3784,
+  "scored_g2_gains": 3501,
+  "windows": 12882,
+  "causal_history_matches_deployment_proxy": true,
+  "window_count": 12882,
+  "origins_sha256": "aa8c816b9c4ce4f17927418cc3ae0caf64ecef1953cc417a98ec3ec55921defc",
+  "history_sha256": "12369b21d9bfbfeb5ea332fd03b47074680d6120cd0c3a7f1ff6e8d6f31c7515",
+  "known_inputs_sha256": "25f49d07329d34f75ea911ce636bff5521caa2bf457be40359ea79582334a6c4",
+  "targets_sha256": "bfc6b85cd61d5ab31bb87a7eb22a3808f73cbac856e565799a86983bac0dafc3",
+  "deployment_inputs_sha256": "dc8c00e012770d1eb4e1dad324852698aa7bcf89104ab17c43b0dc526005b749",
+  "patients": {
+    "adolescent#008": 2147,
+    "adolescent#009": 2147,
+    "adult#001": 2147,
+    "adult#002": 2147,
+    "child#001": 2147,
+    "child#006": 2147
+  },
+  "testing_rows": 311040,
+  "lock_commit": "768d7ef996a3b400ced5ee820b2ff0040ea95abf",
+  "lock_sha256": "ae760e584a624dc3f996fa446452fbb43e9e38e0961593d46d07c6ee8f7c1bc3",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "exploratory_retest": true,
+  "archived_baselines_reproduced": true
+}

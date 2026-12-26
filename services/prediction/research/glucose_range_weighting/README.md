@@ -124,3 +124,7 @@ Use `run_phase14.py --develop` for the [development screen and diagnostic protoc
 ## Phase 15 — gated R4 residual correction
 
 Run `run_phase15.py --develop` for the patient-disjoint gate screen under the [protocol](phase15_protocol.md). Commit the result of `--lock` before `--validate` opens the validation split. The runner holds the Phase 14 references fixed and excludes testing patients. Run `--report` to render the [validation report](PHASE_15_REPORT.md) from derived metrics.
+
+## Phase 15.5 — frozen Padova retest
+
+The [protocol](phase15_5_protocol.md) freezes A0, A0+G2, R4 and P15-G5. The runner requires the committed [test lock](phase15_5_lock.json) for `run_phase15_5.py --test`, checks the Phase 10.5 window digests and verifies A0/A0+G2 against archived Phase 11 testing metrics. Use `--report` in the evaluation workspace to regenerate the [report](PHASE_15_5_REPORT.md) from derived metrics.

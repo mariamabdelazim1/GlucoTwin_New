@@ -1,0 +1,17 @@
+experiment,scenario,low_accuracy_recovered,low_recall_recovered,low_pair_recovered,r4_high_retained,r4_mae_retained,r4_high_and_mae_retained,phase15_goal_met,split
+A0+G2,deployment_no_new_events,True,True,True,False,False,False,False,testing
+A0,deployment_no_new_events,False,False,False,False,False,False,False,testing
+R4,deployment_no_new_events,False,False,False,True,True,True,False,testing
+P15-G5,deployment_no_new_events,True,True,True,False,False,False,False,testing
+A0+G2,known_inputs,True,True,True,False,False,False,False,testing
+A0,known_inputs,False,False,False,False,False,False,False,testing
+R4,known_inputs,False,False,False,True,True,True,False,testing
+P15-G5,known_inputs,True,True,True,False,True,False,False,testing
+A0+G2,deployment_no_new_events,True,True,True,False,False,False,False,validation
+A0,deployment_no_new_events,False,False,False,False,False,False,False,validation
+R4,deployment_no_new_events,False,False,False,True,True,True,False,validation
+P15-G5,deployment_no_new_events,True,True,True,True,False,False,False,validation
+A0+G2,known_inputs,True,True,True,False,False,False,False,validation
+A0,known_inputs,False,False,False,False,False,False,False,validation
+R4,known_inputs,False,False,False,True,True,True,False,validation
+P15-G5,known_inputs,True,True,True,False,False,False,False,validation
