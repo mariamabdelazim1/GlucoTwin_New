@@ -1,0 +1,9 @@
+experiment,scenario,high60_improved,low60_preserved,low60_recall_preserved,normal60_preserved,mae60_preserved,high60_recall_preserved,false_alarms60_preserved,mae120_preserved,high120_preserved,overall120_preserved,objective_met
+S1,deployment_no_new_events,True,True,True,True,True,False,True,True,True,False,False
+S1,known_inputs,True,True,True,True,True,False,True,True,False,True,False
+S2,deployment_no_new_events,True,True,True,True,True,False,True,True,True,False,False
+S2,known_inputs,True,True,True,True,True,False,True,True,False,True,False
+S3,deployment_no_new_events,True,True,True,True,True,True,False,True,True,True,False
+S3,known_inputs,True,True,True,True,True,True,False,True,True,True,False
+S4,deployment_no_new_events,True,True,True,True,True,True,False,True,True,False,False
+S4,known_inputs,True,True,True,True,True,False,False,True,True,True,False
