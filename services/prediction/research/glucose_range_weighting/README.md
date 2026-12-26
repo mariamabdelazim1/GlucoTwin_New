@@ -120,3 +120,7 @@ Use `run_phase13.py --pretest` to evaluate the patient-disjoint development fold
 ## Phase 14 — patient-specific residual correction
 
 Use `run_phase14.py --develop` for the [development screen and diagnostic protocol](phase14_protocol.md). Run `--lock` and commit the selected settings before `--validate` reads the validation split. The runner only reads development or validation patients. Use `--report` in the evaluation workspace to render the [validation comparison](PHASE_14_REPORT.md) from derived metrics.
+
+## Phase 15 — gated R4 residual correction
+
+Run `run_phase15.py --develop` for the patient-disjoint gate screen under the [protocol](phase15_protocol.md). Commit the result of `--lock` before `--validate` opens the validation split. The runner holds the Phase 14 references fixed and excludes testing patients. Run `--report` to render the [validation report](PHASE_15_REPORT.md) from derived metrics.

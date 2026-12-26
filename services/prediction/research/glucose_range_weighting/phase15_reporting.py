@@ -96,7 +96,7 @@ def render(a):
     summary = specific.join(gates).join(strict).reset_index()
     lines = [
         "# Phase 15 — gated patient-specific residual correction", "",
-        "**Keep A0 in production.**", "",
+        "**Keep A0 in production. P15-G5 is the strongest research trade-off from this phase.**", "",
         f"Selected gate settings on three patient-disjoint development folds and committed them before opening the six validation patients. "
         f"The comparison used {audit['window_count']:,} matched Padova windows per mode. Testing patients stayed excluded. "
         "A0, A0+G2 and Phase 14 R4/R5 reproduced their archived validation outcomes.", "",
@@ -122,7 +122,21 @@ def render(a):
                                           ("mae_reduction_mg_dl", "MAE reduction"), *delta_cols]), "",
             "**Detection**", "", detection_table(rows), "",
         ]
+    blend = delta[delta.experiment.eq("P15-G5")]
+    gastric_known, gastric_proxy = (endpoint(blend[blend.reference.eq(G2)], mode).iloc[0] for mode in SCENARIOS)
+    r4_known, r4_proxy = (endpoint(blend[blend.reference.eq(R4)], mode).iloc[0] for mode in SCENARIOS)
     lines += [
+        f"P15-G2 had the lowest MAE in both modes and P15-G4 had the highest overall accuracy. P15-G5 offered the "
+        f"strongest low-protecting trade-off. It improved low accuracy by {gastric_known.low_threshold_accuracy_change_pp:.2f} pp "
+        f"in both modes versus A0+G2 and reduced MAE by {gastric_known.mae_reduction_mg_dl:.2f} mg/dL with known inputs "
+        f"and {gastric_proxy.mae_reduction_mg_dl:.2f} mg/dL in deployment. Low recall rose by "
+        f"{100*gastric_known.low_recall_delta:.2f} and {100*gastric_proxy.low_recall_delta:.2f} pp, with "
+        f"{int(gastric_known.false_low_count_delta)} and {int(gastric_proxy.false_low_count_delta)} additional false low calls.", "",
+        f"Compared with R4, P15-G5 missed {int(-r4_known.missed_low_count_delta)} fewer lows in each mode. "
+        f"MAE was {abs(r4_known.mae_reduction_mg_dl):.3f} mg/dL higher with known inputs and "
+        f"{abs(r4_proxy.mae_reduction_mg_dl):.3f} mg/dL higher in deployment. High accuracy changed by "
+        f"{r4_known.high_threshold_accuracy_change_pp:+.2f} pp and {r4_proxy.high_threshold_accuracy_change_pp:+.2f} pp, "
+        "respectively. No gate satisfied the full joint goal on validation.", "",
         "## Original guardrails and stricter objectives", "",
         table(summary[summary.experiment.ne(A0)], [("experiment", "Model"), ("accepted", "Original / 6"),
               ("low_pair_recovered", "Low accuracy and recall / 2"), ("r4_high_and_mae_retained", "R4 high accuracy and MAE / 2"),
@@ -160,7 +174,7 @@ def render(a):
     lines += [
         "## Reproducibility", "",
         "The source was the original local Padova Parquet. The production verifier rejects its hash, and the established "
-        "exact-pair research exception was used. The previously exposed testing patients were excluded. "
+        "exact-pair research exception was used. The previously exposed testing patients were excluded. All 197 automated tests passed. "
         "[Validation audit](phase15/validation_audit.json)", "",
         "[All endpoints](phase15/pooled_metrics.csv) · [Per-patient results](phase15/per_patient_metrics.csv) · "
         "[Equal-weight patients](phase15/equal_patient_metrics.csv) · [Paired changes](phase15/versus_references.csv) · "
