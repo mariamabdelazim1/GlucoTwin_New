@@ -1,0 +1,7 @@
+dataset,patient_id,possible_responses,incomplete,prior_meal_overlap,prior_bolus_overlap,later_event_overlap,variable_basal,high_residual,eligible_responses,eligible_with_coannounced_meal
+PadovaBaseline,adolescent#003,644,0,149,239,147,0,219,266,266
+PadovaBaseline,adolescent#006,915,0,282,389,268,0,429,251,251
+PadovaBaseline,adult#003,854,0,240,339,233,0,357,288,288
+PadovaBaseline,adult#010,964,0,286,421,291,0,480,269,269
+PadovaBaseline,child#003,46,0,10,14,10,0,14,21,21
+PadovaBaseline,child#010,738,0,189,284,194,0,291,260,260

@@ -1,0 +1,8 @@
+experiment,windows,changed_windows,ekf_fallbacks,rules
+I6,10881,5433,0,I4-28d-0.60+I5-14d-0.35
+I4,10881,5228,0,I4-28d-0.60
+I5,10881,2532,0,I5-14d-0.35
+I1,10881,3096,0,I1-fall-mild
+I2,10881,5439,0,I2-peripheral
+I3,10881,4389,0,I1-fall-mild+I2-egp
+I6-noEKF,10881,5433,0,I4-28d-0.60+I5-14d-0.35
