@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from pathlib import Path
 from time import perf_counter
-from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -20,6 +19,7 @@ import run_phase19_3 as phase193
 import train_phase19_4 as phase194
 from carb_calibration import TG
 from common import AUTHORIZED_DATASET_SHA, EXPECTED_DATASET_SHA, HORIZON_INDEX, build_model, optimize, read_json, sha256, write_json
+from constrained_state_filter import filter_batch
 from event_uncertainty import cohorts
 from parameter_features import ParameterFactory
 from phase2_reporting import aggregate_across_seeds
@@ -106,7 +106,7 @@ class Results:
             self.parameter_cohorts[name] = np.flatnonzero(masks[name])
         self.metrics, self.conditions, self.peaks, self.validity, self.params, self.runtime = ([] for _ in range(6))
 
-    def add(self, name, seed, stage, mode, forecast, negative, times, invalid_hidden=None):
+    def add(self, name, seed, stage, mode, forecast, negative, times, invalid_hidden=None, filter_fallbacks=None):
         self.metrics.extend({**row, "stage": stage}
                             for row in curve_metric_rows(name, seed, mode, forecast, self.target, self.records))
         self.conditions.extend({**row, "seed": seed, "stage": stage} for row in
@@ -122,7 +122,7 @@ class Results:
         if times:
             self.runtime.append({"experiment": name, "seed": seed, "stage": stage, "scenario": mode,
                                  "encoder_ms": times[0], "replay_ms": times[1], "rollout_ms": times[2],
-                                 "total_core_ms": sum(times)})
+                                 "total_core_ms": sum(times), "filter_fallback_windows": filter_fallbacks})
 
     def parameter(self, name, seed, stage, theta):
         self.params.extend(parameter_distribution(name, seed, stage, theta, self.parameter_cohorts))
@@ -169,6 +169,22 @@ def archive_refs(prepared, report, phase193_plan, s3_rule, histories):
         report.parameter(name, 42, stage, theta)
 
 
+def apply_s3(replay, theta, anchor, plan, rule):
+    active = np.array(rule["states"], dtype=np.int64)
+    cfg = plan["filter"]
+    arguments = (active, False, rule["initial_sd"], rule["process_sd"], rule["observation_sd"],
+                 cfg["stride"], rule["relative_cap"], cfg["innovation_clip_sd"], 0.)
+    filter_batch(replay[:1], theta[:1], *arguments)
+    (filtered, _, detail), elapsed = clock_ms(lambda: filter_batch(replay, theta, *arguments), len(theta))
+    valid = (detail[:, 6] == 0.) & (detail[:, 14] > 0.) & np.isfinite(filtered).all(axis=1)
+    fixed = np.setdiff1d(np.arange(anchor.shape[1]), active)
+    np.testing.assert_allclose(filtered[valid][:, fixed], anchor[valid][:, fixed], rtol=0., atol=1e-9)
+    np.testing.assert_allclose(glucose_from_trace(filtered[valid]), replay[valid, -1, 0], rtol=0., atol=1e-9)
+    # The frozen reference used feasible replay throughout. New encoders can
+    # extrapolate beyond that domain. Keep the unchanged forecast for those cases.
+    return np.where(valid[:, None], filtered, anchor), elapsed, int((~valid).sum())
+
+
 def run_candidate(prepared, report, name, seed, model, histories, phase193_plan, s3_rule, *, ekf):
     phase194.parameters(model, histories[:1])
     raw_theta, encoder_ms = clock_ms(lambda: phase194.parameters(model, histories), len(histories))
@@ -185,11 +201,10 @@ def run_candidate(prepared, report, name, seed, model, histories, phase193_plan,
             forecast, negative, invalid_hidden, forecast_ms = trace_forecast(states, theta, prepared, mode, correction)
             report.add(name, seed, stage, mode, forecast, negative, (encoder_ms, replay_ms, forecast_ms), invalid_hidden)
         if stage == "pipeline" and ekf:
-            anchor = SimpleNamespace(replay=prepared.replay, c4_theta=theta, anchor=states)
-            filtered, _, _, filtered_ms = phase193.estimate(anchor, s3_rule, phase193_plan, np.arange(n))
+            filtered, filtered_ms, fallbacks = apply_s3(prepared.replay, theta, states, phase193_plan, s3_rule)
             for mode in SCENARIOS:
                 forecast, negative, invalid_hidden, forecast_ms = trace_forecast(filtered, theta, prepared, mode, correction)
-                report.add(f"{name}+S3", seed, "pipeline", mode, forecast, negative, (encoder_ms, filtered_ms, forecast_ms), invalid_hidden)
+                report.add(f"{name}+S3", seed, "pipeline", mode, forecast, negative, (encoder_ms, filtered_ms, forecast_ms), invalid_hidden, fallbacks)
             report.parameter(f"{name}+S3", seed, "pipeline", theta)
 
 
