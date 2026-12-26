@@ -1,0 +1,82 @@
+{
+  "loaded_split": "validation",
+  "windows_source_rows": 262999,
+  "patients": [
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#006",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#003",
+      "windows": 146,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    }
+  ],
+  "testing_rows_loaded": false,
+  "window_count": 10881,
+  "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+  "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+  "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+  "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+  "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+  "development_plan_commit": "1c9e2cc52dee914c86813d660b4e1847a1f6aab9",
+  "evaluation_code_commit": "ba4617fb6837722422c0a9b85359336824b5444a",
+  "validation_lock_commit": "6e239d84025e502a2e09f493f0bf18a9bd631437",
+  "frozen_references_reproduced": true,
+  "development_winner": "P1",
+  "checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "candidate_checkpoints": {
+    "P0/42": "9b86056f54211a54678cbff189e6a8436fda2c0f11015f8ba3817793c3b62f44",
+    "P0/123": "bdc92708faeaaf59fee1d2775a5d1d40540bc06560ae7e712353529104b54c55",
+    "P0/2026": "5f54756f68bd66f3294f867f3bfe97f1ee34f2c7370482f30cbacc11e9efe835",
+    "P1/42": "5d492c33626b0ed9860be226021831b01123bd3dbf63f2fdda4f46c583c75fb0",
+    "P1/123": "11aa648e49ec7327b222241c1bcff7d6759b87914ded8cede6c289c5ad55b56c",
+    "P1/2026": "e27c774f3ce12c3928165344cf860a5a0c344ba4e8e49c351223bcc10a756ee2",
+    "P2/42": "42e8c00256b95534f19a260b4d4ef4c2b116f294238ea3625f57752b97b0b69f",
+    "P2/123": "c8f8573b781c6fd6a0d9d4ccf5dfe0c3401f0e5c4491963f1d4f763b48984e6e",
+    "P2/2026": "eb3c758b56c9195fbeeb7dacb81df3fe6aba9227bf6311b9acfa7feaa9393450",
+    "P3/42": "26906cba36bbc87ac3ebc6fb8c558fe31b6ca5ca38fb5f9aab193578eecdf888",
+    "P3/123": "87c0b9bc30b119656aa48c0f91de2319fafdbaba308718dc12a5c8824daa9a1d",
+    "P3/2026": "4f5865c60899f99f6ebd42df9f16b8c314151e1f9418671b576f54fb56b197e7",
+    "P4/42": "5833d88a2fcf80e1df71572308bf8cf9b1d5dd77a0db96589f2c64c3b4b9bb63",
+    "P4/123": "a75d6f66a599152f3175687c6e1a457a5543a9cf3ff412f1db2254446ae4cc7f",
+    "P4/2026": "bb5450dc125c91ee97cbf941cc8d1fa48888e625dc78f3221f34ac10f323fc86",
+    "P5/42": "f5e8ae1fd1fea99fdcf62750188b797d7bf028c4ae0b5c95edbfab0619a7afe2",
+    "P5/123": "303b559090d98616c2b5eb61f6687361d3e08aab5850fe391d07afaae424f815",
+    "P5/2026": "260d57d4d9501f9c36568ba83c3bb23b7a7baf9302bc15e0472dfeb69157b333",
+    "P6/42": "96aed4fa2e138de9cb9d41c25d9e7352cea6e2ce97723a0e61ceeae371b94dc2",
+    "P6/123": "62047bb15d8867c7a4709a49a1a80d856833ccfadeb5d1595d76420e934b7336",
+    "P6/2026": "33acd048fee506c23bd6c8257021808d0886b8d2937fc03610346b52531b0d93"
+  },
+  "parameter_personalization": "C4/A0 frozen multiplier on new tmax_g with original bounds",
+  "residual_personalization": "Frozen P15-G5 corrections from original A0+G2 ledger"
+}
