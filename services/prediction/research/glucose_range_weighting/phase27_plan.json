@@ -1,0 +1,78 @@
+{
+  "phase": 27,
+  "models": [
+    "A0",
+    "C4",
+    "S3",
+    "H2",
+    "F4+S3",
+    "F5+S3",
+    "P24-R6"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "windows": {
+    "validation": 10881,
+    "testing": 12882
+  },
+  "modes": [
+    "known_inputs",
+    "deployment_no_new_events"
+  ],
+  "protocol": "Frozen original Padova validation and six reserved testing patients only. The testing cohort was previously evaluated and H2 horizon choice was informed by earlier exploratory testing; this final comparison is exploratory retesting. F4/F5 and R6 have existing frozen development/validation configurations. No training, tuning, production change, new correction or integration. Use exact original window and target digests via the existing locked testing adapter. Preserve source checkpoint identities, research-only mismatch and causal historical personalization. Reproduce Phase24 validation metrics for all seven and archived Phase20/19.6/15.5/10.5 test references. Validation selection outputs are committed before testing is opened.",
+  "horizon_weights": {
+    "30": 0.2,
+    "60": 0.6,
+    "120": 0.2
+  },
+  "score_components": {
+    "balanced_accuracy": 0.65,
+    "overall_accuracy": 0.2,
+    "mean_event_f1": 0.15
+  },
+  "score_definition": "For each seed, split and mode compute 100 times weighted horizon average of 0.65 balanced low/normal/high threshold accuracy, 0.20 overall threshold accuracy and 0.15 mean low/high detection F1. Equal weights across the two modes, three seeds and validation/testing cohorts. Deterministic frozen models are repeated for matched three-seed comparison. Higher composite score is better; tie lower weighted MAE. This prespecified research score prioritizes 60-minute rare-range accuracy, accounts for normal/overall accuracy, recall and precision, and gives 20% weight to each other horizon. Also report accuracy and MAE winners separately for each horizon/range/split/mode with ties.",
+  "eligibility": "Original acceptance and low-detection recovery guardrails against A0 and archived A1 must pass for each evaluated seed/mode/cohort; no invalid physiological source state windows, and negative EGP window-rate increase vs A0 <=0.75 percentage points (Phase19.5 margin). A0 is the frozen fallback and does not undergo its own comparative guardrails. Research recommendation highest combined score among eligible models, including A0; R6 must additionally pass the incremental criterion below to justify its new correction. All raw scores and strict no-worsening objective comparisons are reported separately, without filtering any outcome.",
+  "r6_incremental": "R6's extra complexity is justified only if its combined score exceeds F5+S3 and its equal split/mode/seed mean 60-minute low, normal, high and overall accuracy and low/high recall are preserved, MAE and low/high false-positive rates do not worsen. Exact frozen F5+S3 120-minute endpoints and same physiological simulator are required by construction. If R6 fails this predeclared incremental rule, choose the highest-score remaining eligible research candidate. Report per-seed strict objectives and R6 paired deltas even when excluded from recommendation.",
+  "egp_margin_pp": 0.75,
+  "runtime_scope": "Time prepared-history CPU core inference per window for encoder, historical replay/filter, rollout and postprocessing (warm kernels). Share A0/C4/S3 computations for H2; count F5 proxy forecast for R6 known-input gate when additional. Measure full historical preparation separately, including earlier patient calibration/residual ledger, IO and other frozen preparation. Batch timings are research estimates, not end-to-end deployment latency.",
+  "files": {
+    "services/prediction/research/glucose_range_weighting/phase27_forecasts.py": "f5fc4616b89a1ca7e4ce359783a1d8774d4500959b42bd1fc37eb752e7ac1acc",
+    "services/prediction/research/glucose_range_weighting/run_phase27.py": "7ebd74067c20a103a21f0f4ae4d7927fd8b7d048e3e8fad215aa6d38716f2f8f",
+    "services/prediction/research/glucose_range_weighting/phase20_plan.json": "b68b66add32c2de3d911a7de744435554005bf21ee491b0ecb4d5504fd566d82",
+    "services/prediction/research/glucose_range_weighting/phase20/evaluation_lock.json": "5e6fccd28a462ed341554abef3203652255b9ae532b9bf3743a5acc3ef133415",
+    "services/prediction/research/glucose_range_weighting/phase19_6_lock.json": "c8b9d91e0987dd21f3cfbc885ef73ead5f3fa597cdcc5fc17545264fedba758c",
+    "services/prediction/research/glucose_range_weighting/run_phase19_6.py": "8ba057db13a75fa91233e4330ea0e5da31aca59548fe8cf3ccbc5b6c82a2fa5e",
+    "services/prediction/research/glucose_range_weighting/run_phase20.py": "f6d565a5118cce130f31d52c0e1b5125eb38b0a578f3453af3c628148a48271e",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_lock.json": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_metrics.csv": "e00531483789c460419de1f2687f410453c601d573be99b74bc34c52ec5ab6c3",
+    "services/prediction/research/glucose_range_weighting/phase22_plan.json": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+    "services/prediction/research/glucose_range_weighting/phase22/validation_audit.json": "431dd367dc808435715b4fe6d9a1232c867427cb42048484eb4fd7540b0d9799",
+    "services/prediction/research/glucose_range_weighting/phase22_forecasts.py": "e75a2e4708d99f2c39a8b38dad2768f7776ad0b53eddb765694878085d164ef8",
+    "services/prediction/research/glucose_range_weighting/phase24_plan.json": "967a59eac64c78dcfd821c78238e5a04c5f27a0863a286ed0978a333c01e6810",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_lock.json": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_metrics.csv": "ebbee3ea57f9c7c339ec70dced53d58bbee1d09d4f1af1715d742f02884a427c",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_audit.json": "c3c5e89dead64474fbffc5514a349619d472ae198e094ff4b956add5e82ca5d5",
+    "services/prediction/research/glucose_range_weighting/phase25_forecasts.py": "d4320a248073d4f6815bd4d6c10454098ae7abc05b4e7581e71478b14d9501e3",
+    "services/prediction/research/glucose_range_weighting/evaluate_phase21.py": "06015a2b9332682b7d43895af5d253966303a5d487642abc0a1723403039b3e2",
+    "services/prediction/research/glucose_range_weighting/evaluate_phase19_4.py": "31f0e6b0cb13e21589751d2a8cb321e54965da469d353c57d73c2a0c0c19cabd",
+    "services/prediction/research/glucose_range_weighting/train_phase19_4.py": "097e18e2fe9d6e408dbf02a61f5b2f879874945aa51a2d9876822fd5e034fac4",
+    "services/prediction/research/glucose_range_weighting/rapid_trend_correction.py": "ae6bff3fbfb330e185c3cf8edd952ae9e38307c287d99a1b41ccdbca2378f6ef",
+    "services/prediction/research/glucose_range_weighting/adaptive_selection.py": "5d9e2266d2a9676efa5dba829bbd704c4c08680474f54c2ea81bee9dea14b0f6",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/phase6_reporting.py": "9cdea540992f7fbc95bf9fb7f5a70b560a8cd7d171985b57debfad9a8ca3155c",
+    "services/prediction/research/glucose_range_weighting/phase7_reporting.py": "d6155bf9beb7d1ee0ca1d8599c1b04a9d31f73ce67f3ec1bcea7fb08f1eac98b",
+    "services/prediction/research/glucose_range_weighting/run_phase10.py": "8cf86c3de951d3d85844712257bcc872b84d57d4dd6f07abc12cb9603f8e1344",
+    "services/prediction/research/glucose_range_weighting/run_phase6.py": "c605521b4ace96d2a516cf177397fb4f797a7fd352dd06be2c1707d2b3a816f7",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_lock.json": "c2eabd754ed04a48753d61b11bcb139d50ada802469b54f8c134e57d46903c5e",
+    "services/prediction/research/glucose_range_weighting/phase19_2/validation_lock.json": "79a49272882254a3fd7dbaa27faa02bab9bc55667263a22a3d9e2559c13348a6",
+    "services/prediction/research/glucose_range_weighting/phase20/testing_metrics.csv": "c9031e7c0977e6ab8d1ef6dc2ae52061098b95862b6362dce15c98be30d6c749",
+    "services/prediction/research/glucose_range_weighting/phase19_6/testing_metrics.csv": "6e591fc3feaba65c872397fa0b1bf34d42de976baa97e5f6a77903733b61a301",
+    "services/prediction/research/glucose_range_weighting/phase15_5/pooled_metrics.csv": "1de5e879d5961520882cc1da9e499f059eb32c73f25f34b967d30e6821de231c",
+    "services/prediction/research/glucose_range_weighting/phase15_5/per_patient_metrics.csv": "1b5ad9aeaa64832700b64aa2dcaab524a514851acaf59c49224aa9e077526f65",
+    "services/prediction/research/glucose_range_weighting/phase10_5/forecast_by_seed.csv": "5e78715a9fcb105834df80a870b12bc5afea821b202271e34cf2d122a082c66a",
+    "services/prediction/research/glucose_range_weighting/phase10_5/patient_by_seed.csv": "1a16ce4a7c09b87f637a42d61f4b27fda3a95c827e95a39d3d2f554801ddee79"
+  }
+}
