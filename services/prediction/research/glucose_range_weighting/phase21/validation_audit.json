@@ -1,0 +1,78 @@
+{
+  "loaded_split": "validation",
+  "windows_source_rows": 262999,
+  "patients": [
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adolescent#006",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#003",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "adult#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#003",
+      "windows": 146,
+      "excluded_windows": 0
+    },
+    {
+      "dataset": "PadovaBaseline",
+      "patient_id": "child#010",
+      "windows": 2147,
+      "excluded_windows": 0
+    }
+  ],
+  "testing_rows_loaded": false,
+  "window_count": 10881,
+  "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+  "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+  "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+  "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+  "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705",
+  "plan_commit": "22c7469ccaacf109fdb53102dc695b3ebbae8ada",
+  "evaluator_commit": "be6012b8be0da458ef0f064ad2cbd328e933e429",
+  "selection_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+  "frozen_references_reproduced": true,
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "a0_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "candidate_checkpoints": {
+    "F1/42": "12a7be41e76c80eb1a13904286861eeb29beb1fe0281b9b5b49f5ba88f262c2e",
+    "F1/123": "5c57c808c684cbfdd99f62a4a59d982c67fcc5a3abfd278822cd097fe7efeaf5",
+    "F1/2026": "d42cc70e432fadd789f99a1d595259c8db07c7f8d128eccb39ea9365cb1bb463",
+    "F2/42": "1334269f9a9a542f1d6aca62ac4e36d899ecfc0311a407f7acb40e954f50b923",
+    "F2/123": "82aa530b6e040561e435fa55f30ca97198b17e9c0df92a5e085f84932f6672a5",
+    "F2/2026": "0e5ba5f7b676a1a460c2fdbe784e0817f888d4b0b0969288d3561e79edaba204",
+    "F3/42": "a664bdfa5b88ad84757333b2eb0fa8d4de84facbf8a1269b71a53321c54716eb",
+    "F3/123": "0f692c7a4eec5cabf774b06bb60f95f2cdd0c060f585049ed7148073d29571b5",
+    "F3/2026": "2599ef6f34519dfdc39273e7459c06ccdd9de06b2025587a9da864cc9036b950",
+    "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+    "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+    "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+    "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+    "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+    "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+  },
+  "H2_exact_frozen_A0_120m": true,
+  "pipeline_candidates": [
+    "F4",
+    "F5"
+  ]
+}
