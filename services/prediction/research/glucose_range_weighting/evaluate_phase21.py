@@ -225,6 +225,9 @@ def validate():
     equal=(metrics[~metrics.patient_id.eq("all")].groupby(["experiment","stage","scenario","seed","scope","horizon_min"])
            [measures].mean().reset_index())
     changes,strict=paired(metrics,physiology)
+    equal_mean=aggregate_across_seeds(equal,["experiment","stage","scenario","scope","horizon_min"],measures)
+    change_mean=aggregate_across_seeds(changes,["experiment","reference","scenario","patient_id","scope","horizon_min"],
+                                       [column for column in changes if column.startswith("delta_")])
     # Verify the locked H2 endpoint by full per-patient outcome equality as well as exact path values.
     h=metrics[metrics.scope.eq("endpoint")&metrics.horizon_min.eq(120)]
     keys=["scenario","patient_id"]
@@ -234,7 +237,8 @@ def validate():
             selected=h[h.experiment.eq(f"{name}+H2")&h.seed.eq(seed)].set_index(keys)[measures].sort_index()
             pd.testing.assert_frame_equal(selected,base,rtol=0.,atol=0.,check_dtype=False)
     tables={"validation_metrics":metrics,"validation_mean_sd":aggregate,"validation_equal_patient":equal,
-            "validation_changes":changes,"validation_strict":strict,"validation_guardrails":guardrails(prepared,metrics,histories),
+            "validation_changes":changes,"validation_change_mean_sd":change_mean,
+            "validation_equal_patient_mean_sd":equal_mean,"validation_strict":strict,"validation_guardrails":guardrails(prepared,metrics,histories),
             "validation_cohorts":pd.DataFrame(result.conditions),"validation_peaks":pd.DataFrame(result.peaks),
             "validation_parameters":pd.DataFrame(result.params),"validation_physiology":physiology,"validation_runtime":pd.DataFrame(result.runtime)}
     for name,table in tables.items():
