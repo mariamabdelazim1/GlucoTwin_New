@@ -1,0 +1,208 @@
+{
+  "plan_sha256": "967a59eac64c78dcfd821c78238e5a04c5f27a0863a286ed0978a333c01e6810",
+  "plan_commit": "c44231482d6ad3dc4ed926f909fba02af363dcaa",
+  "rules": {
+    "P24-R6": {
+      "variant": "P24-R6",
+      "config": {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      "coefficients": [
+        -0.11010503307318807,
+        0.18039699016664326,
+        0.11121142577699693,
+        0.08647847670528913
+      ]
+    },
+    "P24-R5": {
+      "variant": "P24-R5",
+      "config": {
+        "advance_minutes": 5,
+        "min_confidence": 0.15
+      }
+    },
+    "P24-R4": {
+      "variant": "P24-R4",
+      "config": {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      "coefficients": [
+        -0.16737692491418077,
+        0.05039521819588497,
+        0.1381852696495319,
+        0.16693053665486562
+      ]
+    },
+    "P24-R2": {
+      "variant": "P24-R2",
+      "config": {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      "coefficients": [
+        0.06542218927127424,
+        -0.04130761999152363,
+        -0.048476758881496544,
+        0.13589150537424158
+      ]
+    },
+    "P24-R1": {
+      "variant": "P24-R1",
+      "config": {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      "coefficients": [
+        -0.08167741923907332,
+        0.02103584345673112,
+        0.04398074858528849,
+        0.07741736280550912
+      ]
+    },
+    "P24-R3": {
+      "variant": "P24-R3",
+      "config": {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      "coefficients": [
+        -0.00678014959504018,
+        0.14144699479698025,
+        0.0366492898811444,
+        0.13609036276707207
+      ]
+    },
+    "P24-R7": {
+      "variant": "P24-R7",
+      "config": {
+        "components": [
+          "P24-R6",
+          "P24-R5"
+        ],
+        "strength": 0.8
+      },
+      "components": [
+        {
+          "variant": "P24-R6",
+          "config": {
+            "peak": 30,
+            "tail": 0.0,
+            "excursion_weight": 1.0,
+            "strength": 0.5
+          },
+          "coefficients": [
+            -0.11010503307318807,
+            0.18039699016664326,
+            0.11121142577699693,
+            0.08647847670528913
+          ]
+        },
+        {
+          "variant": "P24-R5",
+          "config": {
+            "advance_minutes": 5,
+            "min_confidence": 0.15
+          }
+        }
+      ]
+    }
+  },
+  "selected_configs": {
+    "P24-R7": 1,
+    "P24-R6": 0,
+    "P24-R5": 0,
+    "P24-R4": 2,
+    "P24-R2": 2,
+    "P24-R1": 0,
+    "P24-R3": 0
+  },
+  "combined_grid": [
+    {
+      "components": [
+        "P24-R6",
+        "P24-R5"
+      ],
+      "strength": 0.5
+    },
+    {
+      "components": [
+        "P24-R6",
+        "P24-R5"
+      ],
+      "strength": 0.8
+    },
+    {
+      "components": [
+        "P24-R6",
+        "P24-R4"
+      ],
+      "strength": 0.5
+    },
+    {
+      "components": [
+        "P24-R6",
+        "P24-R4"
+      ],
+      "strength": 0.8
+    },
+    {
+      "components": [
+        "P24-R5",
+        "P24-R4"
+      ],
+      "strength": 0.5
+    },
+    {
+      "components": [
+        "P24-R5",
+        "P24-R4"
+      ],
+      "strength": 0.8
+    }
+  ],
+  "standalone_finalists": [
+    "P24-R6",
+    "P24-R5",
+    "P24-R4"
+  ],
+  "development_recommendation": "P24-R7",
+  "development_windows": 36499,
+  "large_step_mg_dl": 25.54731559753418,
+  "source_cache_identity": {
+    "split": "development",
+    "phase22_plan_sha256": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+    "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+    "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "checkpoints": {
+      "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+      "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+      "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+      "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+      "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+      "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+    }
+  },
+  "source_cache_files": {
+    "development_paths.npz": "c387d08b5233e0dd1891656aa1d2795d8737691d71fe50ba2c9a5e3aa4415cb4",
+    "development_records.parquet": "651f067a74f94150433a43fd5871c8a53c85a799417f83eefb6459319b8534d5"
+  },
+  "evidence": {
+    "development_error_audit": "6dbf5ca234b8f1bc8ea89d5e33165306bef34a61de35de61478693ef7a0e7960",
+    "development_peak_audit": "469bc0505e4cfa5fdf6837d0639c79158eef6b5b678d2d4d61397578d23b9afa",
+    "development_screen": "87251224ee838e6ae47e8b69de09a0cb882250d15e018bfe211fb2682ce2974a",
+    "development_ranking": "ab378486236f76360279e80405c72f97bae2fb72a8bf1ddf2ce600bb72c0c956",
+    "development_folds": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  }
+}
