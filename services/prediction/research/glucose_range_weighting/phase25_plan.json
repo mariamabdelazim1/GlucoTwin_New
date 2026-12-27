@@ -1,0 +1,171 @@
+{
+  "phase": 25,
+  "source": "P24-R6 on frozen F5+S3",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "correction_bound_log": 0.1,
+  "clock_bins": [
+    "00:00\u201305:59",
+    "06:00\u201311:59",
+    "12:00\u201317:59",
+    "18:00\u201323:59"
+  ],
+  "model_protocol": "Reuse hash-audited Phase 22 forecasts and frozen Phase 24 R6 rule. Reconstruct frozen F5+C4 parameters and verify original S3 forecasts and EGP before perturbed simulations. Circadian factors change only si1/si2/si3; hold each origin-specific corrected theta throughout the original historical replay and 120-minute forecast, repeat Q1 alignment and apply frozen S3 filter, frozen gastric/timing and R6 increments. Fallback exactly to R6 on insufficient evidence or invalid physiology. No combination with earlier insulin timing changes.",
+  "evidence": "Historical 120-minute responses qualify after completion if no recorded meals or boluses throughout, stable basal, >180 minutes since meal, COB80<8g, basal IOB>0.2. Stricter robustness subset >240 minutes since meal, COB80<2g and bolus IOB<0.2U. Actual future controls used only to qualify completed responses. Use exact +/-0.08 log sensitivity probes for each parameter and common [1,.75,.55] scale. Use 30/60/120 weights .20/.45/.35, robust clipped residuals for local sensitivity score, exact common-factor MAE gains for confidence. Average seeds. No claim of measured insulin sensitivity; scheduled carb/insulin confounding is explicitly audited.",
+  "population": "Within clean development fit patients, ridge regression of retrospective local sensitivity response score on clock terms with patient offsets, origin glucose, historical trend, basal/bolus IOB and COB as nuisance controls. Center clock profile across the day; support at least 40 clean and 20 strict responses and four patients per bin, directional robustness to strict subset. D3 is a bounded continuous sine/cosine profile and is disabled when robustness/support fails. D5 fits independent multivariate profile only with normalized Gram eigenvalue >=0.04 and condition <=50 in both clean and stricter subset with per-parameter direction agreement; fallback zero otherwise.",
+  "personalization": "Patient-specific D2 estimates 90-day completed same-bin sensitivity vs own all-hours profile with contextual adjustment and shrinkage, minimum six weighted bin and 20 total responses, no population fallback. D4 uses 28/56-day circular kernel profiles. D6 uses D4 and same-direction exact past probe improvement evidence, at least four completed observations, positive average gain and win fraction >=.55, confidence shrinkage; fallback to R6. Current origin-only exposure gate attenuates overlapping residual meal/insulin exposures. D7 blends top complementary population and personal configurations. No future responses included before response_end <= origin.",
+  "selection": "Evaluate actual bounded replay/filter simulations on three archived held-out development patient folds, population coefficients from other two folds. Same-patient personalization uses only strictly completed earlier responses. Rank risk-margin misses vs R6 including negative EGP increase >0.75 pp, strict misses, mean low/high gain, MAE, rapid change MAE, trajectory MAE; lock before validation.",
+  "grids": {
+    "P25-D1": [
+      {
+        "strength": 0.4
+      },
+      {
+        "strength": 0.8
+      }
+    ],
+    "P25-D3": [
+      {
+        "strength": 0.4
+      },
+      {
+        "strength": 0.8
+      }
+    ],
+    "P25-D5": [
+      {
+        "strength": 0.4
+      },
+      {
+        "strength": 0.8
+      }
+    ],
+    "P25-D2": [
+      {
+        "days": 90,
+        "strength": 0.4
+      },
+      {
+        "days": 90,
+        "strength": 0.8
+      }
+    ],
+    "P25-D4": [
+      {
+        "days": 28,
+        "strength": 0.5
+      },
+      {
+        "days": 56,
+        "strength": 0.5
+      }
+    ],
+    "P25-D6": [
+      {
+        "days": 28,
+        "strength": 0.5
+      },
+      {
+        "days": 56,
+        "strength": 0.5
+      }
+    ]
+  },
+  "egp_margin_pp": 0.75,
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_low_false_positive_rate",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_high_false_positive_rate",
+      "max",
+      0.35
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "files": {
+    "services/prediction/research/glucose_range_weighting/circadian_sensitivity.py": "bcbc2c50ba14e8c0437849827bd529d15cf9f7dd6d97799883e2bd23163738c5",
+    "services/prediction/research/glucose_range_weighting/phase25_forecasts.py": "d4320a248073d4f6815bd4d6c10454098ae7abc05b4e7581e71478b14d9501e3",
+    "services/prediction/research/glucose_range_weighting/run_phase25.py": "1884e937d42e4de02abf98b8f49c508762106bdd8e6106fc63a921342b16d402",
+    "services/prediction/research/glucose_range_weighting/phase24_plan.json": "967a59eac64c78dcfd821c78238e5a04c5f27a0863a286ed0978a333c01e6810",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_lock.json": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_metrics.csv": "ebbee3ea57f9c7c339ec70dced53d58bbee1d09d4f1af1715d742f02884a427c",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_audit.json": "c3c5e89dead64474fbffc5514a349619d472ae198e094ff4b956add5e82ca5d5",
+    "services/prediction/research/glucose_range_weighting/run_phase24.py": "4f72b6ad67a2b07c1f7bfda39f38d3d1dd5c8efe729e23cb628487b2c61b14ae",
+    "services/prediction/research/glucose_range_weighting/rapid_trend_correction.py": "ae6bff3fbfb330e185c3cf8edd952ae9e38307c287d99a1b41ccdbca2378f6ef",
+    "services/prediction/research/glucose_range_weighting/phase22_plan.json": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+    "services/prediction/research/glucose_range_weighting/phase22/validation_audit.json": "431dd367dc808435715b4fe6d9a1232c867427cb42048484eb4fd7540b0d9799",
+    "services/prediction/research/glucose_range_weighting/phase22/development_cache_audit.json": "30ee39fcbb7cacfa4f1a973940e320231d35c3345791c01da0578f3a1bf79fc1",
+    "services/prediction/research/glucose_range_weighting/phase22_forecasts.py": "e75a2e4708d99f2c39a8b38dad2768f7776ad0b53eddb765694878085d164ef8",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_lock.json": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "services/prediction/research/glucose_range_weighting/evaluate_phase21.py": "06015a2b9332682b7d43895af5d253966303a5d487642abc0a1723403039b3e2",
+    "services/prediction/research/glucose_range_weighting/evaluate_phase19_4.py": "31f0e6b0cb13e21589751d2a8cb321e54965da469d353c57d73c2a0c0c19cabd",
+    "services/prediction/research/glucose_range_weighting/insulin_dynamics.py": "7c027f7728e33213d875c744fd63aa7cb42db892ed214bae974e6e78795e64b7",
+    "services/prediction/research/glucose_range_weighting/phase19_3_plan.json": "c88a570c3da76b3483a0860fe31f9235924bef300552f23a8105f2bffa50840f",
+    "services/prediction/research/glucose_range_weighting/phase19_3/validation_lock.json": "c2eabd754ed04a48753d61b11bcb139d50ada802469b54f8c134e57d46903c5e",
+    "services/prediction/research/glucose_range_weighting/phase19_5_plan.json": "e7f9d3be2e126981796f42ee7ceca584ee0e3a2b776006fe17b7e3d216e076ab",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/timing_state_diagnostics.py": "564111d02deac2da7258c348c16bf4c601700eefdc9d3c0cad207cfdf02d3647",
+    "services/prediction/research/glucose_range_weighting/phase6_reporting.py": "9cdea540992f7fbc95bf9fb7f5a70b560a8cd7d171985b57debfad9a8ca3155c",
+    "services/prediction/research/glucose_range_weighting/phase7_reporting.py": "d6155bf9beb7d1ee0ca1d8599c1b04a9d31f73ce67f3ec1bcea7fb08f1eac98b",
+    "services/prediction/research/glucose_range_weighting/phase3_config.json": "f570b075b847b78efc9d0c9770ed62290305de5590fd507246a27829d333cd0f",
+    "services/prediction/research/glucose_range_weighting/run_phase22.py": "3497d3c713fc9d4a49b82fc4de09995707586d468290c3c5033a7cc0148a5949"
+  }
+}
