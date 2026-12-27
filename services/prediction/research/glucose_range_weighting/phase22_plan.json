@@ -1,0 +1,238 @@
+{
+  "phase": 22,
+  "source_models": [
+    "A0",
+    "C4",
+    "S3",
+    "H2",
+    "F4+S3",
+    "F5+S3"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "modes": [
+    "known_inputs",
+    "deployment_no_new_events"
+  ],
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "selector_training": "Pool all three frozen seeds and average risk across both forecast modes. Prediction indicators use only historical observations and deployment-proxy disagreement in both modes. Evaluate selector rules on three original patient-disjoint folds. Final fit all 17 development patients; frozen sources already saw development data. Retrospective min-error oracle only reports descriptive headroom, never supplies fitted labels, inputs or selector validation.",
+  "ranking": "Mean held-fold/seed/mode number of margin misses then strict misses, mean low/high accuracy gain, 60-minute MAE and trajectory MAE; choose once per family and refit all development. Strict checks and original guardrails separately on validation.",
+  "grids": {
+    "M1": [
+      {
+        "shrinkage": 600
+      },
+      {
+        "shrinkage": 1800
+      }
+    ],
+    "M2": [
+      {
+        "depth": 2,
+        "min_leaf": 1500
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500
+      }
+    ],
+    "M3": [
+      {
+        "depth": 2,
+        "min_leaf": 1500
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500
+      }
+    ],
+    "M4": [
+      {
+        "depth": 2,
+        "min_leaf": 1500
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500
+      }
+    ],
+    "M5": [
+      {
+        "depth": 2,
+        "min_leaf": 1500
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500
+      }
+    ],
+    "M6": [
+      {
+        "depth": 2,
+        "min_leaf": 1500,
+        "temperature": 0.1
+      },
+      {
+        "depth": 2,
+        "min_leaf": 1500,
+        "temperature": 0.3
+      },
+      {
+        "depth": 2,
+        "min_leaf": 1500,
+        "temperature": 0.6
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500,
+        "temperature": 0.1
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500,
+        "temperature": 0.3
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500,
+        "temperature": 0.6
+      }
+    ],
+    "M7": [
+      {
+        "depth": 2,
+        "min_leaf": 1500,
+        "temperature": 0.1
+      },
+      {
+        "depth": 2,
+        "min_leaf": 1500,
+        "temperature": 0.3
+      },
+      {
+        "depth": 2,
+        "min_leaf": 1500,
+        "temperature": 0.6
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500,
+        "temperature": 0.1
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500,
+        "temperature": 0.3
+      },
+      {
+        "depth": 3,
+        "min_leaf": 1500,
+        "temperature": 0.6
+      }
+    ]
+  },
+  "cost": {
+    "excursion_weight": 3.0,
+    "inaccuracy_weight": 1.0,
+    "false_alarm_weight": 1.5,
+    "missed_weight": 0.75,
+    "trajectory_weight": 0.15
+  },
+  "horizon_weights": [
+    0.25,
+    0.5,
+    0.25
+  ],
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_low_false_positive_rate",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_high_false_positive_rate",
+      "max",
+      0.35
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "blending": "M1\u2013M5 choose one entire frozen path. M6 uses one convex weight vector for the entire trajectory. M7 uses three convex weight vectors with cubic smoothstep interpolated weights between 30, 60 and 120 minute anchors. The observed origin is common. Retain current threshold accuracy 22/22/30.",
+  "files": {
+    "services/prediction/research/glucose_range_weighting/adaptive_selection.py": "5d9e2266d2a9676efa5dba829bbd704c4c08680474f54c2ea81bee9dea14b0f6",
+    "services/prediction/research/glucose_range_weighting/phase22_forecasts.py": "e75a2e4708d99f2c39a8b38dad2768f7776ad0b53eddb765694878085d164ef8",
+    "services/prediction/research/glucose_range_weighting/run_phase22.py": "3497d3c713fc9d4a49b82fc4de09995707586d468290c3c5033a7cc0148a5949",
+    "services/prediction/research/glucose_range_weighting/phase21_plan.json": "ddfb30fff26944525655606cff041ae4b61f3a78c464dc2d611657385421eac7",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_lock.json": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_metrics.csv": "e00531483789c460419de1f2687f410453c601d573be99b74bc34c52ec5ab6c3",
+    "services/prediction/research/glucose_range_weighting/phase20_plan.json": "b68b66add32c2de3d911a7de744435554005bf21ee491b0ecb4d5504fd566d82",
+    "services/prediction/research/glucose_range_weighting/phase20/evaluation_lock.json": "5e6fccd28a462ed341554abef3203652255b9ae532b9bf3743a5acc3ef133415",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/phase3_config.json": "f570b075b847b78efc9d0c9770ed62290305de5590fd507246a27829d333cd0f",
+    "services/prediction/research/glucose_range_weighting/phase5_5_config.json": "1aabbabd9884e96abdf4148685412f723ea57e500adc05136ccefffd892cb9cf",
+    "services/prediction/research/glucose_range_weighting/evaluate_phase21.py": "06015a2b9332682b7d43895af5d253966303a5d487642abc0a1723403039b3e2",
+    "services/prediction/research/glucose_range_weighting/train_phase21.py": "64a81dcaf9fe60cc04ae939929f720fa2935b2c1cd1c704f737d30ba3b0bb4b8",
+    "services/prediction/research/glucose_range_weighting/parameter_features.py": "4bd217d32b50d7e706a64f4f25a85012025d9cd50072d58db225bb8ca2b6166a",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/phase6_reporting.py": "9cdea540992f7fbc95bf9fb7f5a70b560a8cd7d171985b57debfad9a8ca3155c",
+    "services/prediction/research/glucose_range_weighting/timing_metric_rows.py": "78ddb183abcb4fcf9889b97c2de57069045a9f9f2becb4020aefbdda2445ece9",
+    "services/prediction/research/glucose_range_weighting/phase7_reporting.py": "d6155bf9beb7d1ee0ca1d8599c1b04a9d31f73ce67f3ec1bcea7fb08f1eac98b",
+    "services/prediction/research/glucose_range_weighting/phase2_reporting.py": "6a986fe3fed7414f45fffa7bda9bbc6407326829307f37af15d48f7cc85e3ffc",
+    "services/prediction/research/glucose_range_weighting/run_phase19_2.py": "aceca075c8204d3e421aa017220e615db296d69fc5c83d85a1382999c4d04852",
+    "services/prediction/research/glucose_range_weighting/run_phase19_3.py": "d6f04639b628b12e92635dddfbbbf4e6aed31febcd0d9a8094af61ab993f9a1d",
+    "services/prediction/research/glucose_range_weighting/run_phase20.py": "f6d565a5118cce130f31d52c0e1b5125eb38b0a578f3453af3c628148a48271e",
+    "services/prediction/research/glucose_range_weighting/run_phase8.py": "603fbe943ca989333578f940909cc5416628a8b4972d135771fa21aa21b5a49c"
+  }
+}
