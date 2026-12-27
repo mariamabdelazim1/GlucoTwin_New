@@ -1,0 +1,93 @@
+{
+  "a0_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "a0_config": {
+    "data": "model_ready_5min_cleaned.parquet",
+    "out": "results/weighted_2x",
+    "epochs": 15,
+    "min_epochs": 5,
+    "patience": 5,
+    "batch_size": 2048,
+    "lr": 0.00025,
+    "weight_kg": 70.0,
+    "substeps": 5,
+    "seed": 42,
+    "threads": 1,
+    "compile": true,
+    "resume": false,
+    "high_weight": 2.0,
+    "recent_raw": false,
+    "finetune_lr": 0.00025,
+    "finetune_max_epochs": 15,
+    "training_mode": "fine_tune"
+  },
+  "best_epoch": 15,
+  "parent_best_epoch": 22,
+  "parent_checkpoint_sha256": "23a2bbde9b576ed116ae69c1e08fe2877a9bbabcbd30b847c71f32858157d553",
+  "parent_summary_sha256": "cc2ed4c3fe89324be974ddc83c3c2f2b7ac9e73fe5399858eb5fe024c81fe75d",
+  "parent_summary": {
+    "config": {
+      "data": "/workspace/scratch/4ba8dbea4173/input/model_ready_5min_cleaned.parquet",
+      "out": "/mnt/data/hovorka_full/results",
+      "epochs": 60,
+      "min_epochs": 15,
+      "patience": 10,
+      "batch_size": 2048,
+      "lr": 0.001,
+      "weight_kg": 70.0,
+      "substeps": 5,
+      "seed": 42,
+      "threads": 2,
+      "compile": true,
+      "resume": false
+    },
+    "train_windows": 36499,
+    "validation_windows": 10881,
+    "actual_epochs": 32,
+    "best_epoch": 22,
+    "best_validation_mae": 16.305231500628008,
+    "nominal_validation_mae": 70.16133232526882,
+    "skipped_development": [],
+    "skipped_validation": [],
+    "scope": "All eligible 2h windows, all available days",
+    "assumptions": [
+      "common weight fallback",
+      "interval-start meal/bolus impulses",
+      "CGM on row grid",
+      "planned-input replay",
+      "history-only glucose correction"
+    ]
+  },
+  "normalization": {
+    "feature_order": [
+      "cgm_mg_dl",
+      "basal_rate_u_per_hour",
+      "bolus_u",
+      "carbs_g"
+    ],
+    "mean": [
+      116.0080795288086,
+      0.8596470355987549,
+      0.06934994459152222,
+      0.6724956631660461
+    ],
+    "scale": [
+      39.22925567626953,
+      0.3553018569946289,
+      0.6858758926391602,
+      6.4792585372924805
+    ]
+  },
+  "optimizer_provenance": "Verified AdamW, weight_decay=1e-5 and gradient clipping 2 in the archived parent source; exact A0 fine-tune script unavailable. The A0 learning rate and batch size are verified from its checkpoint.",
+  "objective_provenance": "Existing Phase 1 reconstruction: equal parts normalized squared and Smooth L1 forecasting error, target-range high weight 2, parameter prior coefficient 0.0001. Exact A0 fine-tune loss source unavailable.",
+  "phase21_budget": {
+    "fixed_epochs": 5,
+    "max_epochs": 15,
+    "learning_rate": 0.00025,
+    "batch_size": 2048,
+    "seeds": [
+      42,
+      123,
+      2026
+    ]
+  }
+}
