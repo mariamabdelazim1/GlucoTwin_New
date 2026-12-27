@@ -1,0 +1,112 @@
+{
+  "identity": {
+    "split": "development",
+    "phase22_plan_sha256": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+    "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+    "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "checkpoints": {
+      "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+      "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+      "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+      "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+      "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+      "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+    }
+  },
+  "files": {
+    "development_paths.npz": "c387d08b5233e0dd1891656aa1d2795d8737691d71fe50ba2c9a5e3aa4415cb4",
+    "development_records.parquet": "651f067a74f94150433a43fd5871c8a53c85a799417f83eefb6459319b8534d5"
+  },
+  "timings": [
+    {
+      "component": "shared_A0_C4_S3_preparation",
+      "seed": 42,
+      "seconds": 37.78072487504687,
+      "windows": 36499
+    },
+    {
+      "component": "F4+S3",
+      "seed": 42,
+      "seconds": 12.016995207988657,
+      "windows": 36499
+    },
+    {
+      "component": "F4+S3",
+      "seed": 123,
+      "seconds": 11.949709665961564,
+      "windows": 36499
+    },
+    {
+      "component": "F4+S3",
+      "seed": 2026,
+      "seconds": 11.835656499955803,
+      "windows": 36499
+    },
+    {
+      "component": "F5+S3",
+      "seed": 42,
+      "seconds": 11.687957040965557,
+      "windows": 36499
+    },
+    {
+      "component": "F5+S3",
+      "seed": 123,
+      "seconds": 11.684002915979363,
+      "windows": 36499
+    },
+    {
+      "component": "F5+S3",
+      "seed": 2026,
+      "seconds": 11.715229207999073,
+      "windows": 36499
+    },
+    {
+      "component": "causal_features_all_seeds",
+      "seed": 0,
+      "seconds": 1.0510609169723466,
+      "windows": 36499
+    }
+  ],
+  "fallbacks": [
+    {
+      "component": "F4+S3",
+      "seed": 42,
+      "fallback_windows": 0
+    },
+    {
+      "component": "F4+S3",
+      "seed": 123,
+      "fallback_windows": 0
+    },
+    {
+      "component": "F4+S3",
+      "seed": 2026,
+      "fallback_windows": 0
+    },
+    {
+      "component": "F5+S3",
+      "seed": 42,
+      "fallback_windows": 0
+    },
+    {
+      "component": "F5+S3",
+      "seed": 123,
+      "fallback_windows": 0
+    },
+    {
+      "component": "F5+S3",
+      "seed": 2026,
+      "fallback_windows": 0
+    }
+  ],
+  "dataset_compatibility": {
+    "loaded_split": "development",
+    "windows_source_rows": 881280,
+    "patients": 17,
+    "testing_rows_loaded": false
+  },
+  "window_identity": {
+    "window_count": 36499
+  },
+  "testing_rows_loaded": false
+}
