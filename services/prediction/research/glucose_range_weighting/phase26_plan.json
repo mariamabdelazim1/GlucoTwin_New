@@ -1,0 +1,132 @@
+{
+  "phase": 26,
+  "baseline": "P24-R6",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "forecasting_protocol": "Frozen original candidate trajectories and R6 from verified Phase 22/24 assets. U1-U5 estimate uncertainty only, U6 smoothly attenuates R6 correction toward F5+S3, U7 applies probability alerts and calibrated intervals to unchanged R6. No GRU, physiological model, or dose optimizer training. All point outcomes on identical full windows. No testing.",
+  "features": "At each origin use same-patient deployment proxy historical errors only after their specific 30/60/120-minute target timestamp, 24h/7d lookbacks; candidate/seed deployment disagreement; exact trailing historical CGM volatility, slopes/acceleration; recent meal/bolus and causal IOB/COB; combined indicators include clock and proxy level/change and frozen R6 increment. Same causal features in both modes. Calibration labels only on development fit patients or retrospective evaluation.",
+  "risk_grid": [
+    {
+      "depth": 3,
+      "min_leaf": 1000
+    },
+    {
+      "depth": 4,
+      "min_leaf": 800
+    }
+  ],
+  "risk_selection": "Fit positive shallow absolute-error regression separately for each mode and horizon and each family using two original patient-disjoint folds. All three seeds pooled. Rank mean held-fold exponential scale log score log(scale)+error/scale, scale MAE, threshold miss AUC. Refit selected per-family depth on all development. Completed error history features remain causal within held patients.",
+  "gate_grid": [
+    {
+      "gate": "risk",
+      "strength": 0.5
+    },
+    {
+      "gate": "risk",
+      "strength": 1.0
+    },
+    {
+      "gate": "utility",
+      "strength": 0.5
+    },
+    {
+      "gate": "utility",
+      "strength": 1.0
+    }
+  ],
+  "gate_selection": "Use only combined deployment scale model and fit-patient scale percentile 60/90. Optional shallow utility regression on active R6 increment predicts normalized absolute-error gain averaged across both modes, trained only fit patients. Attenuate the frozen delta with shared smoothstep horizon factors in [0,1], preserving 120-minute F5/R6 endpoint. Select configurations by existing margins and stricter objectives on held development folds, lock before validation.",
+  "calibration": "Empirical signed standardized residual quantiles from pooled patient-disjoint out-of-fold development scales; central 50/80/90/95% intervals and empirical CDF. Frozen references receive constant development mean absolute-error scale and empirical residual intervals. U1-U5 use global residual distribution, U6 uses corrected OOF residuals, U7 uses best OOF risk family and forecast-value bands (<70,70-99.99,100-139.99,140-179.99,>=180) with minimum pooled support 500 and shrinkage toward global quantiles. Assess empirical coverage, interval score, width, Brier/ECE and probability reliability; no guarantee of exchangeability. Confidence cutoffs development scale tertiles; all windows retained.",
+  "alert_protocol": "Strict low/high events <70 and >180. U7 selects highest development probability threshold achieving at least frozen R6 pooled development recall (ties may overcall), independently by mode/horizon/event. Freeze thresholds before validation. Report actual locked alert performance. Additionally compare retrospective validation probability rankings at exact reference TP counts using causal point-score tie breaking; these matched-recall diagnostics are not deployed thresholds. Point forecast accuracy remains independent of alert decisions.",
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_low_false_positive_rate",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_high_false_positive_rate",
+      "max",
+      0.35
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "files": {
+    "services/prediction/research/glucose_range_weighting/prediction_uncertainty.py": "dc7f6e6a3def26dcfa051c166f4a3156e3da1d5ddc48897657d641575cd38ec5",
+    "services/prediction/research/glucose_range_weighting/phase26_features.py": "d43b0fbbd0c45a077bb49fc0d78af34f53f46f6631c48998f9e8027428fc917c",
+    "services/prediction/research/glucose_range_weighting/run_phase26.py": "7d5273ce7b0ecb28ce47bf702072c83774c64a04a92a931fe9109ccf9845a1df",
+    "services/prediction/research/glucose_range_weighting/run_phase24.py": "4f72b6ad67a2b07c1f7bfda39f38d3d1dd5c8efe729e23cb628487b2c61b14ae",
+    "services/prediction/research/glucose_range_weighting/phase24_plan.json": "967a59eac64c78dcfd821c78238e5a04c5f27a0863a286ed0978a333c01e6810",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_lock.json": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_metrics.csv": "ebbee3ea57f9c7c339ec70dced53d58bbee1d09d4f1af1715d742f02884a427c",
+    "services/prediction/research/glucose_range_weighting/phase24/validation_audit.json": "c3c5e89dead64474fbffc5514a349619d472ae198e094ff4b956add5e82ca5d5",
+    "services/prediction/research/glucose_range_weighting/phase22_plan.json": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+    "services/prediction/research/glucose_range_weighting/phase22/validation_audit.json": "431dd367dc808435715b4fe6d9a1232c867427cb42048484eb4fd7540b0d9799",
+    "services/prediction/research/glucose_range_weighting/phase22/development_cache_audit.json": "30ee39fcbb7cacfa4f1a973940e320231d35c3345791c01da0578f3a1bf79fc1",
+    "services/prediction/research/glucose_range_weighting/phase22_forecasts.py": "e75a2e4708d99f2c39a8b38dad2768f7776ad0b53eddb765694878085d164ef8",
+    "services/prediction/research/glucose_range_weighting/phase25_forecasts.py": "d4320a248073d4f6815bd4d6c10454098ae7abc05b4e7581e71478b14d9501e3",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_metrics.csv": "e00531483789c460419de1f2687f410453c601d573be99b74bc34c52ec5ab6c3",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_lock.json": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "services/prediction/research/glucose_range_weighting/run_phase14.py": "ad70ea41f653ab065728ecb18a1817ba5ed8eae1ae19a384580020df7d1af8cb",
+    "services/prediction/research/glucose_range_weighting/run_phase22.py": "3497d3c713fc9d4a49b82fc4de09995707586d468290c3c5033a7cc0148a5949",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/phase6_reporting.py": "9cdea540992f7fbc95bf9fb7f5a70b560a8cd7d171985b57debfad9a8ca3155c",
+    "services/prediction/research/glucose_range_weighting/phase7_reporting.py": "d6155bf9beb7d1ee0ca1d8599c1b04a9d31f73ce67f3ec1bcea7fb08f1eac98b",
+    "services/prediction/research/glucose_range_weighting/phase3_config.json": "f570b075b847b78efc9d0c9770ed62290305de5590fd507246a27829d333cd0f",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/phase24/development_ranking.csv": "ab378486236f76360279e80405c72f97bae2fb72a8bf1ddf2ce600bb72c0c956"
+  }
+}
