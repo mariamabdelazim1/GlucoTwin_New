@@ -1,0 +1,12 @@
+{
+  "identity": {
+    "physiology_sha256": "d484418af718b2f9572396bf25facc80fdd246b7af9871924623c40738d7d09b",
+    "plan_sha256": "5b14a9aefff35c12d518aa6b18c7d98a891ba0dd0571f58cf23c0bcccd373528",
+    "epsilon": 0.08
+  },
+  "sha256": "f5c3cdc2fb75a18bc85c188aa67d6c0fe49223f75f48c127ca0fb5bdf10d6395",
+  "seconds": 40.50144016707782,
+  "clean_windows": 7738,
+  "valid_responses": 7738,
+  "probe_filter_fallbacks": 0
+}

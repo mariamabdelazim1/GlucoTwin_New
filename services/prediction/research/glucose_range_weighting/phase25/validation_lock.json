@@ -1,0 +1,296 @@
+{
+  "plan_sha256": "5b14a9aefff35c12d518aa6b18c7d98a891ba0dd0571f58cf23c0bcccd373528",
+  "plan_commit": "fe097440ee333dc7f157e4d4a9f00b2131f3985e",
+  "rules": {
+    "P25-D6": {
+      "days": 56,
+      "strength": 0.5
+    },
+    "P25-D3": {
+      "strength": 0.4
+    },
+    "P25-D4": {
+      "days": 28,
+      "strength": 0.5
+    },
+    "P25-D7": {
+      "components": [
+        "P25-D5",
+        "P25-D6"
+      ],
+      "population_fraction": 0.25
+    },
+    "P25-D5": {
+      "strength": 0.4
+    },
+    "P25-D2": {
+      "days": 90,
+      "strength": 0.4
+    },
+    "P25-D1": {
+      "strength": 0.4
+    }
+  },
+  "population": {
+    "bin": {
+      "kind": "bin",
+      "nuisance": [
+        0.08681066235577636,
+        0.026348018099094307,
+        -0.03987553405730164,
+        -0.04015563694728353,
+        0.003171638611134799
+      ],
+      "raw_clock": [
+        -0.11271667819557396,
+        -0.04625568938724107,
+        0.008170224521761239
+      ],
+      "strict_raw_clock": [
+        -0.1343849773873162,
+        0.0,
+        0.0
+      ],
+      "profile": [
+        0.03770053576526344,
+        -0.07501614243031052,
+        0.0,
+        0.0
+      ],
+      "support": [
+        {
+          "windows": 5999,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 341,
+          "patients": 17
+        },
+        {
+          "windows": 319,
+          "patients": 17
+        }
+      ],
+      "strict_support": [
+        {
+          "windows": 4049,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        }
+      ],
+      "reliable_periods": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "sin": {
+      "kind": "sin",
+      "nuisance": [
+        0.08980620499510976,
+        0.027176977262038382,
+        -0.040672085840189394,
+        -0.04075187887721081,
+        -0.017161888216922036
+      ],
+      "raw_clock": [
+        -0.05614453311241567,
+        0.0735388963639423
+      ],
+      "strict_raw_clock": [
+        -0.07002322894024543,
+        0.15584132300989786
+      ],
+      "profile": [
+        0.0,
+        0.0
+      ],
+      "support": [
+        {
+          "windows": 5999,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 341,
+          "patients": 17
+        },
+        {
+          "windows": 319,
+          "patients": 17
+        }
+      ],
+      "strict_support": [
+        {
+          "windows": 4049,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        }
+      ],
+      "reliable_periods": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "separate": {
+      "profile": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "identifiability": [
+        {
+          "period": "overnight",
+          "windows": 5999,
+          "strict_windows": 4049,
+          "min_eigen": 0.08478193509629847,
+          "condition": 31.733069970208273,
+          "strict_min_eigen": 0.04361416990881263,
+          "strict_condition": 64.00988463444605,
+          "rank_ok": false,
+          "direction_agreement": false,
+          "accepted": false
+        },
+        {
+          "period": "morning",
+          "windows": 1079,
+          "strict_windows": 1079,
+          "min_eigen": 0.026817867385383772,
+          "condition": 106.0713535013955,
+          "strict_min_eigen": 0.026817867385383772,
+          "strict_condition": 106.0713535013955,
+          "rank_ok": false,
+          "direction_agreement": true,
+          "accepted": false
+        },
+        {
+          "period": "afternoon",
+          "windows": 341,
+          "strict_windows": 0,
+          "min_eigen": 0.04453966911735121,
+          "condition": 62.70962716595851,
+          "strict_min_eigen": 0.0,
+          "strict_condition": 0.0,
+          "rank_ok": false,
+          "direction_agreement": false,
+          "accepted": false
+        },
+        {
+          "period": "evening",
+          "windows": 319,
+          "strict_windows": 0,
+          "min_eigen": 0.047027427117656735,
+          "condition": 59.30107925770775,
+          "strict_min_eigen": 0.0,
+          "strict_condition": 0.0,
+          "rank_ok": false,
+          "direction_agreement": false,
+          "accepted": false
+        }
+      ]
+    }
+  },
+  "development_recommendation": "P25-D6",
+  "source_identity": {
+    "phase25_plan_sha256": "5b14a9aefff35c12d518aa6b18c7d98a891ba0dd0571f58cf23c0bcccd373528",
+    "split": "development",
+    "source_cache": {
+      "split": "development",
+      "phase22_plan_sha256": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+      "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+      "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+      "checkpoints": {
+        "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+        "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+        "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+        "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+        "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+        "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+      }
+    },
+    "source_cache_files": {
+      "development_paths.npz": "c387d08b5233e0dd1891656aa1d2795d8737691d71fe50ba2c9a5e3aa4415cb4",
+      "development_records.parquet": "651f067a74f94150433a43fd5871c8a53c85a799417f83eefb6459319b8534d5"
+    },
+    "phase24_lock_commit": "b713cc8c8af653feb97c15a121c7a0330f335bf7",
+    "phase24_lock_sha256": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda",
+    "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+    "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "checkpoints": {
+      "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+      "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+      "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+      "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+      "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+      "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+    }
+  },
+  "probe_identity": {
+    "identity": {
+      "physiology_sha256": "d484418af718b2f9572396bf25facc80fdd246b7af9871924623c40738d7d09b",
+      "plan_sha256": "5b14a9aefff35c12d518aa6b18c7d98a891ba0dd0571f58cf23c0bcccd373528",
+      "epsilon": 0.08
+    },
+    "sha256": "f5c3cdc2fb75a18bc85c188aa67d6c0fe49223f75f48c127ca0fb5bdf10d6395",
+    "seconds": 40.50144016707782,
+    "clean_windows": 7738,
+    "valid_responses": 7738,
+    "probe_filter_fallbacks": 0
+  },
+  "evidence": {
+    "development_time_audit": "070890a17af75ac411d8b153527ed7ed98475937ee06f26b7763983acb6b5e07",
+    "development_screen": "844969fad2a5f4bde2e40e5775c8e28f3a582f97f166d5a91e89b83680fe42a0",
+    "development_ranking": "81547fe56c4ee3781add7bee36e498c3521d99359a164ed47db8a09b19e8fb73",
+    "development_folds": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d"
+  },
+  "population_diagnostics_sha256": "40137190d0ec73c0bc419c70b98ff11d397e40285579e6e7723d9604559a2f73"
+}

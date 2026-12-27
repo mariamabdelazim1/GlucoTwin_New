@@ -1,0 +1,836 @@
+{
+  "fit_by_fold": {
+    "1": {
+      "bin": {
+        "kind": "bin",
+        "nuisance": [
+          0.08352704479255388,
+          0.03565009578152011,
+          0.015408056630189395,
+          -0.10410628826815072,
+          -0.038701895910550455
+        ],
+        "raw_clock": [
+          -0.10025526993431129,
+          -0.03670177925184766,
+          0.010299988442754024
+        ],
+        "strict_raw_clock": [
+          -0.11387186008592813,
+          0.0,
+          0.0
+        ],
+        "profile": [
+          0.031664265185851234,
+          -0.06859100474846005,
+          0.0,
+          0.0
+        ],
+        "support": [
+          {
+            "windows": 3882,
+            "patients": 11
+          },
+          {
+            "windows": 689,
+            "patients": 11
+          },
+          {
+            "windows": 234,
+            "patients": 11
+          },
+          {
+            "windows": 207,
+            "patients": 11
+          }
+        ],
+        "strict_support": [
+          {
+            "windows": 2614,
+            "patients": 11
+          },
+          {
+            "windows": 689,
+            "patients": 11
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          }
+        ],
+        "reliable_periods": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "sin": {
+        "kind": "sin",
+        "nuisance": [
+          0.08469592502541966,
+          0.036867551369083915,
+          0.014892060186861228,
+          -0.10429246175084696,
+          -0.05561399095262071
+        ],
+        "raw_clock": [
+          -0.050838836362277894,
+          0.060535281606529344
+        ],
+        "strict_raw_clock": [
+          -0.02956910341974469,
+          0.122426656837385
+        ],
+        "profile": [
+          0.0,
+          0.0
+        ],
+        "support": [
+          {
+            "windows": 3882,
+            "patients": 11
+          },
+          {
+            "windows": 689,
+            "patients": 11
+          },
+          {
+            "windows": 234,
+            "patients": 11
+          },
+          {
+            "windows": 207,
+            "patients": 11
+          }
+        ],
+        "strict_support": [
+          {
+            "windows": 2614,
+            "patients": 11
+          },
+          {
+            "windows": 689,
+            "patients": 11
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          }
+        ],
+        "reliable_periods": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "separate": {
+        "profile": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "identifiability": [
+          {
+            "period": "overnight",
+            "windows": 3882,
+            "strict_windows": 2614,
+            "min_eigen": 0.07606312782178884,
+            "condition": 35.64463119417925,
+            "strict_min_eigen": 0.04216308487374627,
+            "strict_condition": 66.58562974297537,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "morning",
+            "windows": 689,
+            "strict_windows": 689,
+            "min_eigen": 0.025723149908686776,
+            "condition": 111.82427900168348,
+            "strict_min_eigen": 0.025723149908686776,
+            "strict_condition": 111.82427900168348,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "afternoon",
+            "windows": 234,
+            "strict_windows": 0,
+            "min_eigen": 0.0523299487999009,
+            "condition": 53.4933316833256,
+            "strict_min_eigen": 0.0,
+            "strict_condition": 0.0,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "evening",
+            "windows": 207,
+            "strict_windows": 0,
+            "min_eigen": 0.04629978640000255,
+            "condition": 60.54531217634599,
+            "strict_min_eigen": 0.0,
+            "strict_condition": 0.0,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    "2": {
+      "bin": {
+        "kind": "bin",
+        "nuisance": [
+          -0.02394776705133286,
+          0.008686069778523613,
+          0.03473303236220931,
+          -0.04262006361858602,
+          -0.012053921737654537
+        ],
+        "raw_clock": [
+          -0.17496612184517227,
+          -0.025208520874820083,
+          0.008843109175647486
+        ],
+        "strict_raw_clock": [
+          -0.20514497085420355,
+          0.0,
+          0.0
+        ],
+        "profile": [
+          0.04783288338608622,
+          -0.1,
+          0.0,
+          0.0
+        ],
+        "support": [
+          {
+            "windows": 3879,
+            "patients": 11
+          },
+          {
+            "windows": 702,
+            "patients": 11
+          },
+          {
+            "windows": 210,
+            "patients": 11
+          },
+          {
+            "windows": 209,
+            "patients": 11
+          }
+        ],
+        "strict_support": [
+          {
+            "windows": 2626,
+            "patients": 11
+          },
+          {
+            "windows": 702,
+            "patients": 11
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          }
+        ],
+        "reliable_periods": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "sin": {
+        "kind": "sin",
+        "nuisance": [
+          -0.019600757497379065,
+          0.007827086510017138,
+          0.034801462329852595,
+          -0.043703276931242686,
+          -0.0315409819565091
+        ],
+        "raw_clock": [
+          -0.07681881435147386,
+          0.07980704373860416
+        ],
+        "strict_raw_clock": [
+          -0.11245474023219136,
+          0.23516146123839635
+        ],
+        "profile": [
+          0.0,
+          0.0
+        ],
+        "support": [
+          {
+            "windows": 3879,
+            "patients": 11
+          },
+          {
+            "windows": 702,
+            "patients": 11
+          },
+          {
+            "windows": 210,
+            "patients": 11
+          },
+          {
+            "windows": 209,
+            "patients": 11
+          }
+        ],
+        "strict_support": [
+          {
+            "windows": 2626,
+            "patients": 11
+          },
+          {
+            "windows": 702,
+            "patients": 11
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          }
+        ],
+        "reliable_periods": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "separate": {
+        "profile": [
+          [
+            0.0336369642745252,
+            -0.005503611646916506,
+            0.1
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "identifiability": [
+          {
+            "period": "overnight",
+            "windows": 3879,
+            "strict_windows": 2626,
+            "min_eigen": 0.10458530384061175,
+            "condition": 25.75787959501283,
+            "strict_min_eigen": 0.06294725016531533,
+            "strict_condition": 44.10677199701255,
+            "rank_ok": true,
+            "direction_agreement": true,
+            "accepted": true
+          },
+          {
+            "period": "morning",
+            "windows": 702,
+            "strict_windows": 702,
+            "min_eigen": 0.034276590406769475,
+            "condition": 82.25167155120029,
+            "strict_min_eigen": 0.034276590406769475,
+            "strict_condition": 82.25167155120029,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "afternoon",
+            "windows": 210,
+            "strict_windows": 0,
+            "min_eigen": 0.04696421265828342,
+            "condition": 60.05515114665092,
+            "strict_min_eigen": 0.0,
+            "strict_condition": 0.0,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "evening",
+            "windows": 209,
+            "strict_windows": 0,
+            "min_eigen": 0.04656611919977372,
+            "condition": 60.40810285414167,
+            "strict_min_eigen": 0.0,
+            "strict_condition": 0.0,
+            "rank_ok": false,
+            "direction_agreement": true,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    "3": {
+      "bin": {
+        "kind": "bin",
+        "nuisance": [
+          0.1868987333837852,
+          0.03721047265725296,
+          -0.11260501683400553,
+          -0.002569792465180511,
+          0.061732615899690244
+        ],
+        "raw_clock": [
+          -0.09155197545070479,
+          -0.06967529806167767,
+          0.004787579994003217
+        ],
+        "strict_raw_clock": [
+          -0.11065104278777634,
+          0.0,
+          0.0
+        ],
+        "profile": [
+          0.03910992337959481,
+          -0.052442052071109975,
+          0.0,
+          0.0
+        ],
+        "support": [
+          {
+            "windows": 4237,
+            "patients": 12
+          },
+          {
+            "windows": 767,
+            "patients": 12
+          },
+          {
+            "windows": 238,
+            "patients": 12
+          },
+          {
+            "windows": 222,
+            "patients": 12
+          }
+        ],
+        "strict_support": [
+          {
+            "windows": 2858,
+            "patients": 12
+          },
+          {
+            "windows": 767,
+            "patients": 12
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          }
+        ],
+        "reliable_periods": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "sin": {
+        "kind": "sin",
+        "nuisance": [
+          0.1943645114241474,
+          0.03783991901189537,
+          -0.11452082903382087,
+          -0.0034814761424422232,
+          0.03798456168668378
+        ],
+        "raw_clock": [
+          -0.04732068914479551,
+          0.08412412979071635
+        ],
+        "strict_raw_clock": [
+          -0.07916344477577308,
+          0.13839282425527127
+        ],
+        "profile": [
+          0.0,
+          0.0
+        ],
+        "support": [
+          {
+            "windows": 4237,
+            "patients": 12
+          },
+          {
+            "windows": 767,
+            "patients": 12
+          },
+          {
+            "windows": 238,
+            "patients": 12
+          },
+          {
+            "windows": 222,
+            "patients": 12
+          }
+        ],
+        "strict_support": [
+          {
+            "windows": 2858,
+            "patients": 12
+          },
+          {
+            "windows": 767,
+            "patients": 12
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          },
+          {
+            "windows": 0,
+            "patients": 0
+          }
+        ],
+        "reliable_periods": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "separate": {
+        "profile": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "identifiability": [
+          {
+            "period": "overnight",
+            "windows": 4237,
+            "strict_windows": 2858,
+            "min_eigen": 0.07616040057796351,
+            "condition": 35.39799502394812,
+            "strict_min_eigen": 0.030615409077115473,
+            "strict_condition": 91.53437079755871,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "morning",
+            "windows": 767,
+            "strict_windows": 767,
+            "min_eigen": 0.02200869248732467,
+            "condition": 128.94241779527923,
+            "strict_min_eigen": 0.02200869248732467,
+            "strict_condition": 128.94241779527923,
+            "rank_ok": false,
+            "direction_agreement": true,
+            "accepted": false
+          },
+          {
+            "period": "afternoon",
+            "windows": 238,
+            "strict_windows": 0,
+            "min_eigen": 0.028998357609365588,
+            "condition": 95.98568280583764,
+            "strict_min_eigen": 0.0,
+            "strict_condition": 0.0,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          },
+          {
+            "period": "evening",
+            "windows": 222,
+            "strict_windows": 0,
+            "min_eigen": 0.04598541894541871,
+            "condition": 60.194091702935296,
+            "strict_min_eigen": 0.0,
+            "strict_condition": 0.0,
+            "rank_ok": false,
+            "direction_agreement": false,
+            "accepted": false
+          }
+        ]
+      }
+    }
+  },
+  "full": {
+    "bin": {
+      "kind": "bin",
+      "nuisance": [
+        0.08681066235577636,
+        0.026348018099094307,
+        -0.03987553405730164,
+        -0.04015563694728353,
+        0.003171638611134799
+      ],
+      "raw_clock": [
+        -0.11271667819557396,
+        -0.04625568938724107,
+        0.008170224521761239
+      ],
+      "strict_raw_clock": [
+        -0.1343849773873162,
+        0.0,
+        0.0
+      ],
+      "profile": [
+        0.03770053576526344,
+        -0.07501614243031052,
+        0.0,
+        0.0
+      ],
+      "support": [
+        {
+          "windows": 5999,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 341,
+          "patients": 17
+        },
+        {
+          "windows": 319,
+          "patients": 17
+        }
+      ],
+      "strict_support": [
+        {
+          "windows": 4049,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        }
+      ],
+      "reliable_periods": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "sin": {
+      "kind": "sin",
+      "nuisance": [
+        0.08980620499510976,
+        0.027176977262038382,
+        -0.040672085840189394,
+        -0.04075187887721081,
+        -0.017161888216922036
+      ],
+      "raw_clock": [
+        -0.05614453311241567,
+        0.0735388963639423
+      ],
+      "strict_raw_clock": [
+        -0.07002322894024543,
+        0.15584132300989786
+      ],
+      "profile": [
+        0.0,
+        0.0
+      ],
+      "support": [
+        {
+          "windows": 5999,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 341,
+          "patients": 17
+        },
+        {
+          "windows": 319,
+          "patients": 17
+        }
+      ],
+      "strict_support": [
+        {
+          "windows": 4049,
+          "patients": 17
+        },
+        {
+          "windows": 1079,
+          "patients": 17
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        },
+        {
+          "windows": 0,
+          "patients": 0
+        }
+      ],
+      "reliable_periods": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "separate": {
+      "profile": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "identifiability": [
+        {
+          "period": "overnight",
+          "windows": 5999,
+          "strict_windows": 4049,
+          "min_eigen": 0.08478193509629847,
+          "condition": 31.733069970208273,
+          "strict_min_eigen": 0.04361416990881263,
+          "strict_condition": 64.00988463444605,
+          "rank_ok": false,
+          "direction_agreement": false,
+          "accepted": false
+        },
+        {
+          "period": "morning",
+          "windows": 1079,
+          "strict_windows": 1079,
+          "min_eigen": 0.026817867385383772,
+          "condition": 106.0713535013955,
+          "strict_min_eigen": 0.026817867385383772,
+          "strict_condition": 106.0713535013955,
+          "rank_ok": false,
+          "direction_agreement": true,
+          "accepted": false
+        },
+        {
+          "period": "afternoon",
+          "windows": 341,
+          "strict_windows": 0,
+          "min_eigen": 0.04453966911735121,
+          "condition": 62.70962716595851,
+          "strict_min_eigen": 0.0,
+          "strict_condition": 0.0,
+          "rank_ok": false,
+          "direction_agreement": false,
+          "accepted": false
+        },
+        {
+          "period": "evening",
+          "windows": 319,
+          "strict_windows": 0,
+          "min_eigen": 0.047027427117656735,
+          "condition": 59.30107925770775,
+          "strict_min_eigen": 0.0,
+          "strict_condition": 0.0,
+          "rank_ok": false,
+          "direction_agreement": false,
+          "accepted": false
+        }
+      ]
+    }
+  }
+}
