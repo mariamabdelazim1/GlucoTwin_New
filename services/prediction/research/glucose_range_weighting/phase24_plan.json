@@ -1,0 +1,394 @@
+{
+  "phase": 24,
+  "baseline": "F5+S3",
+  "source_models": [
+    "A0",
+    "C4",
+    "S3",
+    "H2",
+    "F4+S3",
+    "F5+S3"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "development_windows": 36499,
+  "validation_windows": 10881,
+  "protocol": "Reuse verified Phase 22 local caches exactly; reference paths, source checkpoints and patient order verified. Forecast corrections are prediction-layer only. Origin-causal historical indicators and deployment proxy determine activation in both modes. Known-input paths may be time-warped only after the same causal peak gate. No realized future values, events or retrospective transition groups are used for forecasting. Development labels only calibrate ridge coefficients and choose settings. No testing and no GRU retraining.",
+  "calibration": "For every configuration and each of three patient folds fit directional residual amplitude coefficients on the other two folds only. Clip residuals to \u00b140 mg/dL; weighted endpoint ridge across both modes and all seeds at 30/60/120 with weights 0.25/0.60/0.15; apply range weight 1 or 2 for low/high training targets. Coefficients clipped to [-1,1], no intercept. Fixed peak warps require no fitted coefficients. Rank held-fold evidence and refit locked configuration on all development. OOF scores are configuration selection evidence, not independent estimates of a selected rule. R7 screens pairs among three strongest standalone families using their selected settings and the matched fold-fitted component coefficients.",
+  "ranking": "Mean margin misses against F5+S3, strict misses, mean low/high accuracy gain, 60-minute MAE, mean rapid-rise/fall MAE and trajectory MAE.",
+  "correction_bounds": {
+    "max_absolute_mg_dl": 20.0,
+    "peak_advance_max_minutes": 15,
+    "origin": 0.0,
+    "positive_forecast_floor_mg_dl": 1.0
+  },
+  "grids": {
+    "P24-R1": [
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      }
+    ],
+    "P24-R2": [
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      }
+    ],
+    "P24-R3": [
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      }
+    ],
+    "P24-R4": [
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      }
+    ],
+    "P24-R6": [
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 30,
+        "tail": 0.0,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 1.0,
+        "strength": 1.0
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 0.5
+      },
+      {
+        "peak": 60,
+        "tail": 0.15,
+        "excursion_weight": 2.0,
+        "strength": 1.0
+      }
+    ],
+    "P24-R5": [
+      {
+        "advance_minutes": 5,
+        "min_confidence": 0.15
+      },
+      {
+        "advance_minutes": 5,
+        "min_confidence": 0.4
+      },
+      {
+        "advance_minutes": 10,
+        "min_confidence": 0.15
+      },
+      {
+        "advance_minutes": 10,
+        "min_confidence": 0.4
+      },
+      {
+        "advance_minutes": 15,
+        "min_confidence": 0.15
+      },
+      {
+        "advance_minutes": 15,
+        "min_confidence": 0.4
+      }
+    ]
+  },
+  "combination_strengths": [
+    0.5,
+    0.8
+  ],
+  "selection_margins": [
+    [
+      60,
+      "delta_low_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_threshold_accuracy",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_normal_threshold_accuracy",
+      "min",
+      -0.5
+    ],
+    [
+      60,
+      "delta_low_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_high_recall",
+      "min",
+      -1.0
+    ],
+    [
+      60,
+      "delta_mae",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_low_false_positive_rate",
+      "max",
+      0.25
+    ],
+    [
+      60,
+      "delta_high_false_positive_rate",
+      "max",
+      0.35
+    ],
+    [
+      120,
+      "delta_mae",
+      "max",
+      0.3
+    ],
+    [
+      120,
+      "delta_threshold_accuracy",
+      "min",
+      -0.5
+    ]
+  ],
+  "files": {
+    "services/prediction/research/glucose_range_weighting/rapid_trend_correction.py": "ae6bff3fbfb330e185c3cf8edd952ae9e38307c287d99a1b41ccdbca2378f6ef",
+    "services/prediction/research/glucose_range_weighting/run_phase24.py": "4f72b6ad67a2b07c1f7bfda39f38d3d1dd5c8efe729e23cb628487b2c61b14ae",
+    "services/prediction/research/glucose_range_weighting/phase22_plan.json": "c8dc74ccf416fd857bf1881cbfbe96a924418ab12fdbf50b4fd7d0e7b9014b88",
+    "services/prediction/research/glucose_range_weighting/phase22/validation_lock.json": "d731d290948a47232a086dcc5d54bb5d92d9565abb84906addc01954207e01bb",
+    "services/prediction/research/glucose_range_weighting/phase22/development_cache_audit.json": "30ee39fcbb7cacfa4f1a973940e320231d35c3345791c01da0578f3a1bf79fc1",
+    "services/prediction/research/glucose_range_weighting/phase22/validation_audit.json": "431dd367dc808435715b4fe6d9a1232c867427cb42048484eb4fd7540b0d9799",
+    "services/prediction/research/glucose_range_weighting/phase22_forecasts.py": "e75a2e4708d99f2c39a8b38dad2768f7776ad0b53eddb765694878085d164ef8",
+    "services/prediction/research/glucose_range_weighting/adaptive_selection.py": "5d9e2266d2a9676efa5dba829bbd704c4c08680474f54c2ea81bee9dea14b0f6",
+    "services/prediction/research/glucose_range_weighting/run_phase22.py": "3497d3c713fc9d4a49b82fc4de09995707586d468290c3c5033a7cc0148a5949",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_lock.json": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_metrics.csv": "e00531483789c460419de1f2687f410453c601d573be99b74bc34c52ec5ab6c3",
+    "services/prediction/research/glucose_range_weighting/phase21/validation_peaks.csv": "194cd5f788729ebfbf371db691fb54710c5222ce9ea87890d31fa94bb2090f5e",
+    "services/prediction/research/glucose_range_weighting/phase8/fold_assignments.csv": "0cf127444d048f85a2dea08fdb674ac3e0b29403c81ce08debf75a6c593e1f3d",
+    "services/prediction/research/glucose_range_weighting/common.py": "35c5c2527ac2c087f2df782c4482ef0e785173fd6ae53a708f5fa57876fe6f48",
+    "services/prediction/research/glucose_range_weighting/run_phase14.py": "ad70ea41f653ab065728ecb18a1817ba5ed8eae1ae19a384580020df7d1af8cb",
+    "services/prediction/research/glucose_range_weighting/event_uncertainty.py": "3d237c7a69c1fd308047e4d84d0f70207ba93c9ecdd4e5bab0ce3efdd46035f2",
+    "services/prediction/research/glucose_range_weighting/phase3_config.json": "f570b075b847b78efc9d0c9770ed62290305de5590fd507246a27829d333cd0f",
+    "services/prediction/research/glucose_range_weighting/timing_metric_rows.py": "78ddb183abcb4fcf9889b97c2de57069045a9f9f2becb4020aefbdda2445ece9",
+    "services/prediction/research/glucose_range_weighting/phase6_reporting.py": "9cdea540992f7fbc95bf9fb7f5a70b560a8cd7d171985b57debfad9a8ca3155c",
+    "services/prediction/research/glucose_range_weighting/phase7_reporting.py": "d6155bf9beb7d1ee0ca1d8599c1b04a9d31f73ce67f3ec1bcea7fb08f1eac98b"
+  }
+}
