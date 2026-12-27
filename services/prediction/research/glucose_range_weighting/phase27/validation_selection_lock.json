@@ -1,0 +1,29 @@
+{
+  "plan_sha256": "6196cf847bbe156745f8f21e9ff1707c1f6d548df55a101a9cbbf024ab9c7b9c",
+  "plan_commit": "288c8feceb5a1c2f584c370ace1a6dab0990348b",
+  "files": {
+    "validation_metrics.csv": "1060022f56212103a42116c6b76261ae5779befd158065b442078776a4b3833b",
+    "validation_mean_sd.csv": "79f23d964cc3bc5620daddd544f8b6a81d40af7d295c1af593912c94567746fd",
+    "validation_equal_patient.csv": "92249bf0bda03abb5c7f13d0013c08dc1d2918468993d7ed0af5bfae16d1f19c",
+    "validation_physiology.csv": "a7fd342a078430576d581ce54106e552a5cea2c1722f1632fbe0f93c98e0ac02",
+    "validation_runtime.csv": "78e41311e59dc6fac1aa2ff7be2e0f50e2430c4624e0225a94ce3cfb74102ee2",
+    "validation_archive_reproduction.csv": "a63f36025dc376c762b73992f85277cfff44335c84b0d14056bea0716ffa23a5",
+    "validation_changes.csv": "9e0848edc9644c7aba48d6ad6ddbce5e7574fec162dacc1920546c4d2c6a4b71",
+    "validation_change_mean_sd.csv": "638c75313f33bd6d2d3ec38a96435487c3ee0f0fb04f22299c72b7d9b717396e",
+    "validation_guardrails.csv": "af304575045ab5b80ca86a36289017cc7e5c843b725dabda49e4bb3cbe0eccbb",
+    "validation_strict.csv": "982eac15abf29ee76889b45e0ae1ab573713e3ef58e0cd126770c3c0a5de2ee4",
+    "validation_score_by_seed.csv": "3b838a5e41853c92e075bdf9ad3fdedd00473266186d00009ccec51be84c647a",
+    "validation_ranking.csv": "1052673d092f14da3bee784ef8267e747a9cf5d706ebaecc058e0d7bd855e9a4",
+    "validation_winners.csv": "5bf0b1262786f160d4b248064abc84626e05b9c7753b979501bf03e363fd37b6",
+    "validation_audit.json": "59f8f8b2b513f6706bca8b19e44db0e17b2b0d6ad4066c5e3ae21844923bf6d6"
+  },
+  "validation_top_score": "P24-R6",
+  "validation_eligible_ranking": [
+    "P24-R6",
+    "F5+S3",
+    "S3",
+    "C4",
+    "H2",
+    "A0"
+  ]
+}

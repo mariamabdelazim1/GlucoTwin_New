@@ -1,0 +1,112 @@
+{
+  "split": "validation",
+  "window_count": 10881,
+  "cohort_identity": {
+    "patients": [
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adolescent#006",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#003",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "adult#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#003",
+        "windows": 146,
+        "excluded_windows": 0
+      },
+      {
+        "dataset": "PadovaBaseline",
+        "patient_id": "child#010",
+        "windows": 2147,
+        "excluded_windows": 0
+      }
+    ],
+    "window_count": 10881,
+    "origins_sha256": "f68d1703d800fa9dfd65138fbb2044688d37676c9bdfd801c1ce8aa43f97c7b0",
+    "history_sha256": "9719c6bd3317ca34284ffb38f499d9f53a12af2b3ef1090a59e2675ab4be0af3",
+    "targets_sha256": "dc177fda4be7a8e495e6a2c4a7c468cedb93258ef94b66bff9f86af74b7209ce",
+    "known_inputs_sha256": "2d0642d1f095bb517c08d263e5e369753d6033c8e3064485cc270bf7cc64704b",
+    "deployment_inputs_sha256": "a2d8498008272ea52adf4b94e0ee12fa30b593092b9dc28c7cec99347b39c705"
+  },
+  "checkpoint_identity": {
+    "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+    "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "checkpoints": {
+      "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+      "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+      "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+      "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+      "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+      "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+    }
+  },
+  "r6_lock_commit": "b713cc8c8af653feb97c15a121c7a0330f335bf7",
+  "historical_preparation_seconds": 18.098402875009924,
+  "filter_fallbacks": [
+    {
+      "experiment": "S3",
+      "seed": 42,
+      "fallback_windows": 0
+    },
+    {
+      "experiment": "F4+S3",
+      "seed": 42,
+      "fallback_windows": 0
+    },
+    {
+      "experiment": "F4+S3",
+      "seed": 123,
+      "fallback_windows": 0
+    },
+    {
+      "experiment": "F4+S3",
+      "seed": 2026,
+      "fallback_windows": 0
+    },
+    {
+      "experiment": "F5+S3",
+      "seed": 42,
+      "fallback_windows": 0
+    },
+    {
+      "experiment": "F5+S3",
+      "seed": 123,
+      "fallback_windows": 0
+    },
+    {
+      "experiment": "F5+S3",
+      "seed": 2026,
+      "fallback_windows": 0
+    }
+  ],
+  "tested_rows_loaded": false,
+  "testing_rows_loaded": false,
+  "exploratory_retest": false,
+  "plan_commit": "288c8feceb5a1c2f584c370ace1a6dab0990348b",
+  "validation_lock_commit": null,
+  "expected_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "actual_dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "archived_references_reproduced": true,
+  "identical_windows_all_models": true,
+  "R6_120_exact_F5": true,
+  "H2_120_exact_A0": true
+}
