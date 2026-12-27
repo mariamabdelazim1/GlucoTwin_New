@@ -1,0 +1,38 @@
+{
+  "plan_commit": "288c8feceb5a1c2f584c370ace1a6dab0990348b",
+  "best_overall_score": "P24-R6",
+  "recommended_graduation_research_model": "S3",
+  "eligible_ranked_models": [
+    "S3",
+    "C4",
+    "H2",
+    "A0"
+  ],
+  "R6_incremental_justification": {
+    "combined_score_improved": true,
+    "low_accuracy_preserved": true,
+    "high_accuracy_preserved": true,
+    "normal_accuracy_preserved": true,
+    "overall_accuracy_preserved": true,
+    "mae_preserved": true,
+    "low_recall_preserved": true,
+    "high_recall_preserved": true,
+    "false_low_rate_preserved": false,
+    "false_high_rate_preserved": true,
+    "justified": false,
+    "mean_60m_raw_deltas": {
+      "low_threshold_accuracy": 0.00798613975744574,
+      "normal_threshold_accuracy": 0.0015430648191764134,
+      "high_threshold_accuracy": 0.0008845061143055397,
+      "threshold_accuracy": 0.0016670549835105057,
+      "mae": -0.06506711370282714,
+      "low_recall": 0.00355168715452521,
+      "high_recall": 0.0023316964619445324,
+      "low_false_positive_rate": 0.0006978401214289333,
+      "high_false_positive_rate": -5.2386531028182984e-05
+    },
+    "combined_score_delta": 0.22082132885115868
+  },
+  "exploratory_retest": true,
+  "production_model": "A0"
+}
