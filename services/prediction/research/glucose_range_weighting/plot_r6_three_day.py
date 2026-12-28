@@ -47,7 +47,7 @@ STEPS = 864
 OUT = FIGURES / "r6_adolescent008"
 
 
-def verify_and_load():
+def verify_and_load(seed=SEED):
     frozen, phase21_lock, identity = verify_sources()
     phase24.verify_plan()
     r6_commit = phase11.checked_commit(phase24.LOCK)
@@ -73,8 +73,8 @@ def verify_and_load():
     assert (pd.to_datetime(frame.cgm_measurement_timestamp) <= frame.timestamp).all()
     values = frame[FEATURES].to_numpy(np.float32, copy=True)
     assert np.isfinite(values).all() and (values[:, 0] > 0).all() and (values[:, 1:] >= 0).all()
-    model = e21.load_model(SimpleNamespace(data=SimpleNamespace(final=final)), "F5", SEED,
-                           phase21_lock["checkpoints"][f"F5/{SEED}"])
+    model = e21.load_model(SimpleNamespace(data=SimpleNamespace(final=final)), "F5", seed,
+                           phase21_lock["checkpoints"][f"F5/{seed}"])
     audit = {**identity, "r6_lock_commit": r6_commit, "r6_lock_sha256": sha256(phase24.LOCK),
              "r6_rule": lock["rules"]["P24-R6"], "dataset_sha256": sha256(DATASET),
              "expected_checkpoint_dataset_sha256": EXPECTED_DATASET_SHA,
@@ -122,7 +122,7 @@ def free_run(model, history, controls, s3_plan, s3_rule, rule):
         "fixed_parameters": dict(zip(optimize.PARAM_NAMES, theta[0], strict=True))}
 
 
-def rolling_forecasts(frame, model, final, frozen, rule):
+def rolling_forecasts(frame, model, final, frozen, rule, mode=SCENARIOS[0]):
     """Use the exact frozen C4, G5, S3 and R6 operations at 5-minute origins."""
     _, s3_plan, s3_rule, cplan, prior, c4_lock = frozen
     windows = build_windows(frame, "testing", stride=1)
@@ -160,8 +160,8 @@ def rolling_forecasts(frame, model, final, frozen, rule):
              for mode, controls in prepared.futures.items()}
     origin = prepared.history[:, -1, 0]
     basis = rapid.signals(historical_indicators(prepared.history), origin, paths[SCENARIOS[1]])
-    known = rapid.apply_rule(rule, basis, paths[SCENARIOS[0]], origin)
-    return prepared, theta, known, fallbacks
+    forecast = rapid.apply_rule(rule, basis, paths[mode], origin)
+    return prepared, theta, forecast, fallbacks
 
 
 def plot(timestamps, actual, predicted, mae, mode):

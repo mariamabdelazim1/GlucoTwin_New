@@ -1,0 +1,13 @@
+patient_id,origin,local_index,reason
+adolescent#008,2027-06-29 18:00:00,51768,insufficient_remaining_360_min_target
+adolescent#008,2027-06-29 20:00:00,51792,insufficient_remaining_360_min_target
+adolescent#009,2027-06-29 18:00:00,51768,insufficient_remaining_360_min_target
+adolescent#009,2027-06-29 20:00:00,51792,insufficient_remaining_360_min_target
+adult#001,2027-06-29 18:00:00,51768,insufficient_remaining_360_min_target
+adult#001,2027-06-29 20:00:00,51792,insufficient_remaining_360_min_target
+adult#002,2027-06-29 18:00:00,51768,insufficient_remaining_360_min_target
+adult#002,2027-06-29 20:00:00,51792,insufficient_remaining_360_min_target
+child#001,2027-06-29 18:00:00,51768,insufficient_remaining_360_min_target
+child#001,2027-06-29 20:00:00,51792,insufficient_remaining_360_min_target
+child#006,2027-06-29 18:00:00,51768,insufficient_remaining_360_min_target
+child#006,2027-06-29 20:00:00,51792,insufficient_remaining_360_min_target

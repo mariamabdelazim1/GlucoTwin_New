@@ -59,7 +59,7 @@ def locked_sources():
     return archive, archive_commit
 
 
-def replay_proxy(*, return_states=False):
+def replay_proxy(*, return_states=False, seeds=SEEDS):
     archive, archive_commit = locked_sources()
     frozen, phase21_lock, identities = verify_sources()
     _, s3_plan, s3_rule, *_ = frozen
@@ -92,7 +92,7 @@ def replay_proxy(*, return_states=False):
         raise ValueError("Invalid A0 state")
     origin_states = {"A0": (anchor, prepared.theta["A0"])} if return_states else None
     r6 = []
-    for seed in SEEDS:
+    for seed in seeds:
         model = e21.load_model(prepared,"F5",seed,phase21_lock["checkpoints"][f"F5/{seed}"])
         raw = t194.parameters(model,histories)
         adjusted = e194.personalize(raw,prepared.theta["A0"],prepared.c4_theta)

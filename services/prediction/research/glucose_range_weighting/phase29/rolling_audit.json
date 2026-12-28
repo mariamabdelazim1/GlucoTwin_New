@@ -1,0 +1,16 @@
+{
+  "seed": 123,
+  "patient_id": "adolescent#008",
+  "scenario": "deployment_no_new_events",
+  "start": "2027-01-02 00:00:00",
+  "end": "2027-01-05 00:00:00",
+  "first_valid_target": "2027-01-02 01:00:00",
+  "last_valid_target": "2027-01-05 00:00:00",
+  "predictions": 853,
+  "origin_stride_minutes": 5,
+  "horizon_minutes": 60,
+  "A0_mae": 14.034257888793945,
+  "R6_mae": 13.860160651543165,
+  "s3_fallbacks": 0,
+  "note": "Initial 24-hour history starts Jan 1; first +60 target Jan 2 01:00. Five-minute completed ledger cadence for visualization versus 120-minute archive."
+}

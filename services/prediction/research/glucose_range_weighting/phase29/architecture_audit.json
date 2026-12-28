@@ -1,0 +1,141 @@
+{
+  "a0_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "f5_seed123_sha256": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+  "a0_config": {
+    "data": "model_ready_5min_cleaned.parquet",
+    "out": "results/weighted_2x",
+    "epochs": 15,
+    "min_epochs": 5,
+    "patience": 5,
+    "batch_size": 2048,
+    "lr": 0.00025,
+    "weight_kg": 70.0,
+    "substeps": 5,
+    "seed": 42,
+    "threads": 1,
+    "compile": true,
+    "resume": false,
+    "high_weight": 2.0,
+    "recent_raw": false,
+    "finetune_lr": 0.00025,
+    "finetune_max_epochs": 15,
+    "training_mode": "fine_tune"
+  },
+  "f5_recipe": {
+    "extras": [
+      "iob",
+      "cob"
+    ],
+    "physiology_loss": true
+  },
+  "f5_initialization": "frozen_A0_weights_zero_new_connections",
+  "f5_fixed_epochs": 5,
+  "f5_objective": {
+    "negative_egp_weight": 0.5,
+    "nonpositive_glucose_weight": 0.0
+  },
+  "f5_physiology_loss": {
+    "negative_egp_weight": 0.5,
+    "nonpositive_glucose_weight": 0.0
+  },
+  "a0_input_channels": 4,
+  "f5_input_channels": 8,
+  "hidden_size": 64,
+  "gru_layers": 2,
+  "dropout": 0.1,
+  "parameter_names": [
+    "si1",
+    "si2",
+    "si3",
+    "tmax_i",
+    "tmax_g",
+    "egp0",
+    "f01"
+  ],
+  "lower_bounds": [
+    0.0002,
+    5e-05,
+    0.001,
+    15.0,
+    10.0,
+    0.002,
+    0.001
+  ],
+  "upper_bounds": [
+    0.02,
+    0.005,
+    0.1,
+    180.0,
+    180.0,
+    0.05,
+    0.03
+  ],
+  "gastric_g2": {
+    "variant": "G2",
+    "rule_id": "G2_14d_scale0.25_cap0.5",
+    "days": 14,
+    "minimum_responses": 4,
+    "gain_scale": 0.25,
+    "strength_cap": 0.5,
+    "confidence_prior_responses": 8
+  },
+  "carbohydrate_c4": [
+    {
+      "id": "C4-28d",
+      "family": "C4",
+      "days": 28,
+      "blend": 0.5
+    }
+  ],
+  "s3_rule": {
+    "id": "S3-damped",
+    "family": "S3",
+    "method": "EKF",
+    "states": [
+      1,
+      8,
+      9
+    ],
+    "initial_sd": 0.35,
+    "process_sd": 0.05,
+    "observation_sd": 10.0,
+    "relative_cap": 0.25
+  },
+  "r4_rule": {
+    "family": "R4",
+    "methods": [
+      "R4"
+    ],
+    "recipe": "short",
+    "rule_id": "R4_R4_short"
+  },
+  "r4_recipe": {
+    "days": 7,
+    "half_life": 2.0,
+    "trend_threshold": 0.5,
+    "cap": 8.0
+  },
+  "g5_rule": {
+    "family": "P15-G5",
+    "rule_id": "P15-G5.G1+G2.v2",
+    "components": [
+      "P15-G1.v2",
+      "P15-G2.v2"
+    ]
+  },
+  "r6_rule": {
+    "variant": "P24-R6",
+    "config": {
+      "peak": 30,
+      "tail": 0.0,
+      "excursion_weight": 1.0,
+      "strength": 0.5
+    },
+    "coefficients": [
+      -0.11010503307318807,
+      0.18039699016664326,
+      0.11121142577699693,
+      0.08647847670528913
+    ]
+  }
+}

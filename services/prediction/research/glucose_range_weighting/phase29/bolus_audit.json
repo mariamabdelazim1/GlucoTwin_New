@@ -1,0 +1,18 @@
+{
+  "selection_commit": "1df77c7dc1795e7cae8254631874630fa633dd6a",
+  "seed": 123,
+  "episodes": 3949,
+  "patients": 23,
+  "source_commit": "87a4c473a7d173b008e7206d4dc15cf5b1f9f525",
+  "source": "Phase 28.1 selected individual cached physiological arms; per-episode metrics recalculated",
+  "max_abs_episode_metric_difference": 2.842170943040401e-14,
+  "f5_checkpoint_sha256": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+  "original_optimizer_policy_hash": "922771c2d9b096deeee19b9f0017929da2a98132809f4e46b7827d28a036d901",
+  "observation_targets": 1137290,
+  "missing_terminal_CGM": 22,
+  "numeric_outcome_failures": 0,
+  "example_patient": "adolescent#003",
+  "example_date": "2027-01-08",
+  "example_seed": 123,
+  "self_evaluation": true
+}

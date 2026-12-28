@@ -1,0 +1,5 @@
+arm,attempted_episodes,complete_episodes,numeric_failures,initial_filter_fallbacks,evaluations,numerical_rejections,hard_min_rejections,no_feasible,upper_boundary,filter_fallbacks,correction_changes_selection,candidate_negative_egp_steps,candidate_valid_steps
+A0_recorded,3949,3949,0,0,0,0,0,0,0,0,0,0,0
+A0_optimized,3949,3949,0,0,16032,89497,200147,133,236,0,0,11095642,29335570
+R6-123_recorded,3949,3949,0,0,0,0,0,0,0,0,0,0,0
+R6-123_optimized,3949,3949,0,0,15557,72571,180267,100,780,0,3751,8241857,28771788
