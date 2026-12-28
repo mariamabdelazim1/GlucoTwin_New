@@ -1,0 +1,76 @@
+{
+  "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+  "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+  "checkpoints": {
+    "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+    "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+    "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+    "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+    "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+    "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+  },
+  "r6_lock_commit": "b713cc8c8af653feb97c15a121c7a0330f335bf7",
+  "r6_lock_sha256": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda",
+  "r6_rule": {
+    "variant": "P24-R6",
+    "config": {
+      "peak": 30,
+      "tail": 0.0,
+      "excursion_weight": 1.0,
+      "strength": 0.5
+    },
+    "coefficients": [
+      -0.11010503307318807,
+      0.18039699016664326,
+      0.11121142577699693,
+      0.08647847670528913
+    ]
+  },
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "expected_checkpoint_dataset_sha256": "95b201c80404e692bffb3e7b7084ae2b868f849df70bbf9712f7402e747b3d1d",
+  "research_only_hash_override": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "a0_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "patient_id": "adolescent#008",
+  "split": "testing",
+  "exploratory_retest": true,
+  "start": "2027-01-02 00:00:00",
+  "end": "2027-01-05 00:00:00",
+  "seed": 42,
+  "steps": 864,
+  "weight_kg": 70,
+  "free_run_mae_mg_dl": 55.980003182899544,
+  "original_a0_reproduced_mae_mg_dl": 50.27513031803883,
+  "a0_minus_r6_mae_mg_dl": -5.704872864860711,
+  "rolling_mae_mg_dl": 13.935037599747321,
+  "rolling_predictions": 853,
+  "rolling_first_target": "2027-01-02 01:00:00",
+  "rolling_last_target": "2027-01-05 00:00:00",
+  "rolling_origin_stride_minutes": 5,
+  "phase27_origin_stride_minutes": 120,
+  "free_run_mae_on_rolling_targets_mg_dl": 56.64914959511479,
+  "rolling_s3_fallbacks": 0,
+  "first_origin_c4_multiplier": 1.0,
+  "first_origin_p15_g5_offset": 0.0,
+  "free_run_details": {
+    "gru_forward_calls": 1,
+    "s3_fallbacks": 0,
+    "negative_egp_steps": 0,
+    "first_120m_max_abs_r6_offset_mg_dl": 0.0,
+    "fixed_parameters": {
+      "si1": 0.0015106028877198696,
+      "si2": 0.00012956235150340945,
+      "si3": 0.010835358873009682,
+      "tmax_i": 140.2455291748047,
+      "tmax_g": 65.09172821044922,
+      "egp0": 0.0055726440623402596,
+      "f01": 0.002732116961851716
+    }
+  },
+  "source_actual_and_control_rows": "verified original dataset, no imputation",
+  "output_files": [
+    "r6_free_run.png",
+    "r6_free_run.pdf",
+    "r6_rolling_60m.png",
+    "r6_rolling_60m.pdf"
+  ]
+}
