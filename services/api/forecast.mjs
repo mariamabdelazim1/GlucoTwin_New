@@ -1,5 +1,5 @@
 import { withTransaction } from './db.mjs';
-import { buildForecastInput, historyDurationMs, horizonSteps, intervalMinutes, intervalMs } from './forecast_input.mjs';
+import { buildPersonalizedForecastInput, personalizationDurationMs, horizonSteps, intervalMinutes, intervalMs } from './forecast_input.mjs';
 import { ApiError, contentHash } from './lib.mjs';
 import { audit } from './store.mjs';
 
@@ -25,12 +25,12 @@ async function patientInput(pool, patientId) {
     const current = new Date(now);
     const glucose = (await db.query(`SELECT measured_at AS at, glucose_mg_dl AS value FROM glucose_readings
       WHERE patient_id=$1 AND source='cgm' AND measured_at BETWEEN $2 AND $3 ORDER BY measured_at, id`,
-    [patientId, new Date(now - historyDurationMs - 2 * intervalMs), current])).rows;
+    [patientId, new Date(now - personalizationDurationMs - 2 * intervalMs), current])).rows;
     const origin = glucose.at(-1)?.at;
     if (!origin || now - origin.getTime() > intervalMs) {
       throw new ApiError(422, 'A CGM reading from the last five minutes is required.');
     }
-    const start = new Date(origin.getTime() - historyDurationMs);
+    const start = new Date(origin.getTime() - personalizationDurationMs);
     const doses = (await db.query(`SELECT administered_at AS at, administered_units AS units FROM insulin_doses
       WHERE patient_id=$1 AND administered_at BETWEEN $2 AND $3 ORDER BY administered_at, id`, [patientId, start, current])).rows;
     const meals = (await db.query(`SELECT actual_eating_at AS at, announced_carbs_g AS announced,
@@ -39,16 +39,21 @@ async function patientInput(pool, patientId) {
     const basal = (await db.query(`SELECT effective_from AS start, effective_to AS end, rate_u_per_hour AS rate
       FROM basal_schedule_entries WHERE patient_id=$1 AND schedule_kind='confirmed_delivery'
       AND effective_from <= $3 AND (effective_to IS NULL OR effective_to > $2) ORDER BY effective_from`, [patientId, start, origin])).rows;
-    return buildForecastInput({ glucose, doses, meals, basal }, now);
+    return buildPersonalizedForecastInput({ glucose, doses, meals, basal }, now);
   });
 }
+
+const checkpointVersions = {
+  'gru-hovorka-final-v1': '0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac',
+  'gru-hovorka-r6-seed123-v1': '2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9',
+};
 
 const serviceUnavailable = () => new ApiError(503, 'Glucose forecasting is temporarily unavailable.');
 
 export async function runForecast(pool, config, patientId, fetchForecast = fetch) {
   if (!config) throw new ApiError(503, 'Glucose forecasting is not configured.');
-  const { origin, history, consumed, future, glucoseTimes } = await patientInput(pool, patientId);
-  const modelInput = { history, consumed, future };
+  const { origin, history, consumed, future, glucoseTimes, personalizationHistory } = await patientInput(pool, patientId);
+  const modelInput = { originAt: new Date(origin).toISOString(), history, consumed, future, ...(personalizationHistory ? { personalizationHistory } : {}) };
   let result;
   try {
     const response = await fetchForecast(config.url, {
@@ -65,7 +70,7 @@ export async function runForecast(pool, config, patientId, fetchForecast = fetch
   }
   const { modelVersion, checkpointVersion, values } = result ?? {};
   if (typeof modelVersion !== 'string' || !modelVersion || modelVersion.length > 100 ||
-      typeof checkpointVersion !== 'string' || !/^[a-f0-9]{64}$/.test(checkpointVersion) ||
+      typeof checkpointVersion !== 'string' || checkpointVersions[modelVersion] !== checkpointVersion ||
       !Array.isArray(values) || values.length !== horizonSteps || values.some((value) => !Number.isFinite(value) || value <= 0)) {
     throw serviceUnavailable();
   }
@@ -76,11 +81,15 @@ export async function runForecast(pool, config, patientId, fetchForecast = fetch
     predictedAt: new Date(origin + (index + 1) * intervalMs).toISOString(),
     glucoseMgDl: value,
   }));
-  const input = { originAt, ...modelInput, glucoseTimes };
+  const input = { originAt, history, consumed, future, glucoseTimes,
+    ...(personalizationHistory ? { personalizationHistorySha256: contentHash(personalizationHistory),
+      personalizationHistoryRows: personalizationHistory.length } : {}) };
   const hash = contentHash(input);
   const id = `forecast_${contentHash([patientId, hash, modelVersion, checkpointVersion])}`;
   const assumptions = { basal: 'continue_latest_confirmed_rate', newMeals: 'none', newBoluses: 'none' };
   const warnings = ['Experimental glucose forecast. Fixed 70 kg model weight.'];
+  if (result.fallbackReason === 'r6_numerical_failure') warnings.push('A0 fallback used after an R6 numerical failure.');
+  if (result.personalization?.s3Fallback === true) warnings.push('R6 used the original aligned state replay after a filter failure.');
   const savedPoints = await withTransaction(pool, async (db) => {
     const inserted = await db.query(`INSERT INTO predictions
       (id, patient_id, requested_by_user_id, forecast_origin_at, generated_at, model_version, checkpoint_version,
@@ -103,5 +112,5 @@ export async function runForecast(pool, config, patientId, fetchForecast = fetch
     await audit(db, patientId, 'glucose_forecast.generated', 'prediction', id);
     return points;
   });
-  return { id, originAt, points: savedPoints, assumptions, warnings };
+  return { id, originAt, points: savedPoints, assumptions, warnings, modelVersion, checkpointVersion };
 }

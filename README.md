@@ -101,7 +101,7 @@ Set `LINX_UPLOAD_BASE_URL` in `.env` to the full HTTPS origin ngrok prints, then
 
 ### Run forecasts or stop the stack
 
-For **Generate forecast**, start the optional [Python forecast service](services/prediction/README.md#private-glucose-forecast-service) and set `PREDICTION_SERVICE_URL` and `PREDICTION_SERVICE_TOKEN` in the API’s `.env` before starting the API. The Python process needs the same token. Forecasts require eligible CGM and confirmed basal history. See the [forecast requirements](services/api/README.md#experimental-glucose-forecasts).
+For **Generate forecast**, start the optional [Python forecast service](services/prediction/README.md#private-glucose-forecast-service) and set `PREDICTION_SERVICE_URL` and `PREDICTION_SERVICE_TOKEN` in the API’s `.env` before starting the API. The Python process needs the same token. Forecasts default to the frozen R6 seed-123 pipeline and require eligible CGM and confirmed basal history. Set `PREDICTION_MODEL=a0` on the Python service and restart to roll back forecasting. See the [forecast requirements](services/api/README.md#experimental-glucose-forecasts).
 
 To stop local development, press **Ctrl+C** in the running service terminals and run `docker compose stop postgres` from the repository root. The PostgreSQL volume is retained for your next run.
 

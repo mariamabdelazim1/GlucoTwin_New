@@ -1,0 +1,72 @@
+{
+  "workspace": [
+    {
+      "label": "51 days",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "roundTripMs": 333.322083,
+      "inference_ms": 310.24,
+      "peak_rss_mib": 520.56,
+      "fallback": "none"
+    },
+    {
+      "label": "24 hours",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "roundTripMs": 96.55008300000009,
+      "inference_ms": 94.47,
+      "peak_rss_mib": 520.56,
+      "fallback": "none"
+    },
+    {
+      "label": "restart",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "roundTripMs": 333.790125,
+      "inference_ms": 316.49,
+      "peak_rss_mib": 524.89,
+      "fallback": "none"
+    },
+    {
+      "label": "A0 rollback",
+      "model": "gru-hovorka-final-v1",
+      "roundTripMs": 111.69379200000003,
+      "inference_ms": 94.09,
+      "peak_rss_mib": 341.62,
+      "fallback": "none"
+    }
+  ],
+  "clean_snapshot": [
+    {
+      "label": "51 days",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "roundTripMs": 1239.9470000000001,
+      "inference_ms": 1209.06,
+      "peak_rss_mib": 712.2,
+      "fallback": "none"
+    },
+    {
+      "label": "24 hours",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "roundTripMs": 95.70895799999926,
+      "inference_ms": 93.59,
+      "peak_rss_mib": 712.2,
+      "fallback": "none"
+    },
+    {
+      "label": "restart",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "roundTripMs": 330.97391700000117,
+      "inference_ms": 312.94,
+      "peak_rss_mib": 523.48,
+      "fallback": "none"
+    },
+    {
+      "label": "A0 rollback",
+      "model": "gru-hovorka-final-v1",
+      "roundTripMs": 107.59674999999879,
+      "inference_ms": 92.7,
+      "peak_rss_mib": 341.36,
+      "fallback": "none"
+    }
+  ],
+  "storage": "fixture; actual Node runForecast and authenticated Python HTTP service",
+  "postgres_e2e": "blocked: local PostgreSQL offline; isolated initdb shmget denied by sandbox"
+}

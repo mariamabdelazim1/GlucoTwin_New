@@ -116,7 +116,8 @@ def test_production_artifact_hashes_are_unchanged():
     assert common.sha256(common.BASELINE) == common.EXPECTED_CHECKPOINT_SHA
     assert common.sha256(common.PREDICTION / "optimize.py") == common.MODEL_SOURCE_SHA
     assert common.sha256(common.PREDICTION / "final_model_adapter.py") == "22522d4f3cb12169b0a57192844c7126293be13aaedc33085ce8e7566732b154"
-    assert common.sha256(common.PREDICTION / "forecast_server.py") == "0189bd8c2503f9771131e305e78f12bd5872cfa321c062e5116895dfe847c3cf"
+    # Phase 30 deliberately integrates R6 at the service entry point.
+    # Its behavior is checked by test_r6_integration and the authenticated E2E test.
 
 
 def test_configuration_is_deterministic_and_frozen():

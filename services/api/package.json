@@ -10,6 +10,8 @@
     "db:seed": "node scripts/seed.mjs",
     "db:seed:test": "node scripts/seed.mjs --test",
     "db:import": "node scripts/import-json.mjs",
+    "test:forecast-service": "node --test test/phase30_forecast_service.mjs",
+    "test:forecast-e2e": "node --test test/phase30_forecast_e2e.mjs",
     "test": "node scripts/migrate.mjs --test && node scripts/seed.mjs --test && node --test test/*.test.mjs"
   },
   "dependencies": {

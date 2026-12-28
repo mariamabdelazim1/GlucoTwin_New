@@ -44,6 +44,27 @@ class _LinxTestApi extends _ProfileTestApi {
   }
 }
 
+class _ForecastTestApi extends _ProfileTestApi {
+  @override
+  Future<JsonMap> request(String path,
+      {String method = 'GET', JsonMap? data, String? bearerToken}) async {
+    expect(path, 'prediction/glucose');
+    expect(method, 'POST');
+    return {
+      'forecast': {
+        'originAt': '2026-11-19T11:00:00Z',
+        'modelVersion': 'gru-hovorka-r6-seed123-v1',
+        'points': [
+          {'minutes': 30, 'glucoseMgDl': 145.0},
+          {'minutes': 60, 'glucoseMgDl': 146.0},
+          {'minutes': 120, 'glucoseMgDl': 147.0},
+        ],
+        'warnings': ['Experimental glucose forecast.'],
+      }
+    };
+  }
+}
+
 class _ProfileHarness extends StatefulWidget {
   const _ProfileHarness({required this.api});
   final _ProfileTestApi api;
@@ -220,6 +241,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('test-only-upload-secret'), findsNothing);
     expect(refreshed, isTrue);
+  });
+
+  testWidgets('Live forecast displays the model version returned by the API',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(home: PatientPortal(
+      api: _ForecastTestApi(),
+      account: const {'id': 'p1', 'patientProfile': {'fullName': 'Patient'}},
+      snapshot: const {'glucoseForecastEnabled': true},
+      error: null,
+      onRefresh: () async {},
+      onLocalChange: () async {},
+      onAccountUpdated: (_) async {},
+      onSignOut: () async {},
+    )));
+    await tester.pumpAndSettle();
+    final button = find.text('Generate forecast');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Model: gru-hovorka-r6-seed123-v1'), findsOneWidget);
+    expect(find.text('146 mg/dL'), findsOneWidget);
+    expect(find.text('Experimental glucose forecast.'), findsOneWidget);
   });
 
   testWidgets('Shared demo renders CGM and forecast at phone size',

@@ -73,7 +73,7 @@ Each authenticated upload can contain up to 32,768 entries or 16 MiB. The LinX r
 
 ## Experimental glucose forecasts
 
-Start the [private Python forecast service](../prediction/README.md#private-glucose-forecast-service). Set `PREDICTION_SERVICE_URL` and the matching `PREDICTION_SERVICE_TOKEN` in the Node API environment, then restart the API. The signed-in patient can select **Generate forecast** in Flutter or send `POST /api/prediction/glucose` with their GlucoTwin bearer token. The account is derived from the token.
+Start the [private Python forecast service](../prediction/README.md#private-glucose-forecast-service). Set `PREDICTION_SERVICE_URL` and the matching `PREDICTION_SERVICE_TOKEN` in the Node API environment, then restart the API. The signed-in patient can select **Generate forecast** on the website or in Flutter, or send `POST /api/prediction/glucose` with their GlucoTwin bearer token. The account is derived from the token.
 
 The API needs a CGM reading no more than five minutes old and a reading in every preceding five-minute window through 24 hours before that reading. It uses the most recent reading in each window, actual insulin administrations, confirmed eaten meals, and `confirmed_delivery` basal entries covering the entire 24 hours. If any required coverage is missing, the API returns HTTP 422. The basal table has no patient-facing entry screen in the active app. The pilot requires confirmed basal data loaded into `basal_schedule_entries` for that patient before generation can succeed.
 
@@ -264,3 +264,9 @@ cd apps/mobile
 flutter analyze lib/patient_app.dart lib/data/sync_api.dart
 flutter test
 ```
+
+### Phase 30 forecasting
+
+The configured private forecast service defaults to verified R6 seed 123. The API keeps the existing 24-hour eligibility requirements, reads the patient's contiguous confirmed history up to 51 days for personalization, and records the actual model version and checkpoint digest with each forecast. The existing response fields remain available with additive `modelVersion` and `checkpointVersion` fields. Extended history is represented in the saved input snapshot by its row count and digest. The model service receives no patient identifier. To roll back the forecast, set `PREDICTION_MODEL=a0` in the Python service environment and restart it.
+
+Run `PREDICTION_TEST_PYTHON=/path/to/python npm --workspace services/api run test:forecast-service` for the real HTTP service test with the storage fixture. After migrating and seeding a dedicated `TEST_DATABASE_URL`, run `PREDICTION_TEST_PYTHON=/path/to/python npm --workspace services/api run test:forecast-e2e` for the authenticated PostgreSQL flow.

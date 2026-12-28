@@ -5,3 +5,5 @@ pyarrow
 scikit-learn
 threadpoolctl
 torch
+numba
+scipy

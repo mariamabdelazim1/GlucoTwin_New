@@ -45,7 +45,7 @@ function RoleOnly({ role, allowed, children }: { role: Role; allowed: Role[]; ch
   return allowed.includes(role) ? <>{children}</> : <Navigate to={fallback} replace />;
 }
 
-function Shell({ session, account, accounts, assignments, assignmentActions, onAssignmentDecision, onRequestDoctor, ratings, setRatings, allPatients, patientProfiles, messages, setMessages, foodEntries, setFoodEntries, bolusEntries, setBolusEntries, glucoseEntries, setGlucoseEntries, syncError, onUpdateAccount, onSignOut, directoryError }: {
+function Shell({ session, account, accounts, assignments, assignmentActions, onAssignmentDecision, onRequestDoctor, ratings, setRatings, allPatients, patientProfiles, messages, setMessages, foodEntries, setFoodEntries, bolusEntries, setBolusEntries, glucoseEntries, setGlucoseEntries, syncError, onUpdateAccount, onSignOut, directoryError, forecastEnabled }: {
   session: Session;
   account?: Account;
   accounts: Account[];
@@ -69,6 +69,7 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
   onUpdateAccount: (account: Account) => Promise<string | null>;
   onSignOut: () => void;
   directoryError: string | null;
+  forecastEnabled: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -92,7 +93,7 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
       <TopHeader title={title} role={role} account={account} />
       <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-6">{syncError && role !== 'admin' ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{syncError}</div> : null}{directoryError ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{directoryError}</div> : null}<Routes>
         <Route path="/dashboard" element={<RoleOnly role={role} allowed={['doctor']}><Dashboard doctorId={session.id} doctorName={account?.doctorProfile?.fullName || 'Doctor'} patientRecords={allPatients} foodEntries={foodEntries} bolusEntries={bolusEntries} messages={messages} acceptedPatientSlugs={acceptedPatientSlugs} patientRequests={patientRequests} assignmentActions={assignmentActions} onAcceptPatient={(id) => onAssignmentDecision(id, 'accepted')} onDeclinePatient={(id) => onAssignmentDecision(id, 'declined')} /></RoleOnly>} />
-        <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
+        <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard forecastEnabled={forecastEnabled} patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
         <Route path="/patient/food" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard focusFood patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
         <Route path="/patient/doctors" element={<RoleOnly role={role} allowed={['patient']}><Doctors accounts={accounts} ratings={ratings} patientAccount={account} assignmentStatus={currentAssignment?.status} onChoose={onRequestDoctor} onRate={(score) => {
           if (!account?.patientProfile) return;
@@ -125,6 +126,7 @@ export default function App() {
   const [foodEntries, setFoodEntries] = useStoredState('ddt.food.v1', foodLog);
   const [bolusEntries, setBolusEntries] = useStoredState('ddt.bolus.v1', bolusHistory);
   const [glucoseEntries, setGlucoseEntries] = useStoredState<GlucoseEntry[]>('ddt.glucose.v1', []);
+  const [forecastEnabledPatient, setForecastEnabledPatient] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [directoryError, setDirectoryError] = useState<string | null>(null);
   const [assignmentActions, setAssignmentActions] = useState<Record<string, AssignmentAction>>({});
@@ -148,6 +150,7 @@ export default function App() {
       try {
         const snapshot = await getSnapshot();
         if (!active) return;
+        setForecastEnabledPatient(session.role === 'patient' && snapshot.glucoseForecastEnabled === true ? session.id : null);
         const remoteAccounts = [...snapshot.doctors, ...snapshot.patients];
         setAccounts((current) => {
           let changed = false;
@@ -345,12 +348,12 @@ export default function App() {
     <Route path="/login/doctor" element={session ? <Navigate to={home} replace /> : <Login mode="doctor" {...loginProps} />} />
     <Route path="/login/patient" element={session ? <Navigate to={home} replace /> : <Login mode="patient" {...loginProps} />} />
     <Route path="/login/admin" element={<Navigate to="/login" replace />} />
-    <Route path="/*" element={session && (session.role === 'admin' || account) ? <Shell session={session} account={account} accounts={accounts} assignments={assignments} assignmentActions={assignmentActions} onAssignmentDecision={decideAssignment} onRequestDoctor={chooseDoctor} ratings={ratings} setRatings={setRatings} allPatients={allPatients} patientProfiles={patientProfiles} messages={visibleMessages} setMessages={setMessages} foodEntries={visibleFood} setFoodEntries={setFoodEntries} bolusEntries={visibleBolus} setBolusEntries={setBolusEntries} glucoseEntries={glucoseEntries} setGlucoseEntries={setGlucoseEntries} syncError={displayedSyncError} directoryError={directoryError} onUpdateAccount={async (updated) => {
+    <Route path="/*" element={session && (session.role === 'admin' || account) ? <Shell forecastEnabled={forecastEnabledPatient === session.id} session={session} account={account} accounts={accounts} assignments={assignments} assignmentActions={assignmentActions} onAssignmentDecision={decideAssignment} onRequestDoctor={chooseDoctor} ratings={ratings} setRatings={setRatings} allPatients={allPatients} patientProfiles={patientProfiles} messages={visibleMessages} setMessages={setMessages} foodEntries={visibleFood} setFoodEntries={setFoodEntries} bolusEntries={visibleBolus} setBolusEntries={setBolusEntries} glucoseEntries={glucoseEntries} setGlucoseEntries={setGlucoseEntries} syncError={displayedSyncError} directoryError={directoryError} onUpdateAccount={async (updated) => {
       try {
         const result = await updateAccountProfile(updated);
         setAccounts((current) => current.map((item) => item.id === updated.id ? result.account : item));
         return null;
       } catch (error) { return error instanceof Error ? error.message : 'Could not save the profile.'; }
-    }} onSignOut={() => { sessionStorage.removeItem('ddt.sync.token'); setSession(null); }} /> : <Navigate to="/login" replace />} />
+    }} onSignOut={() => { sessionStorage.removeItem('ddt.sync.token'); setForecastEnabledPatient(null); setSession(null); }} /> : <Navigate to="/login" replace />} />
   </Routes>;
 }

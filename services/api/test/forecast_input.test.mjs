@@ -43,3 +43,22 @@ test('forecast input refuses missing CGM, uncovered basal and events newer than 
   newer.doses.push({ at: at(origin + 60_000), units: 1 });
   assert.throws(() => buildForecastInput(newer, origin + 60_000), /after the latest medical log/);
 });
+
+test('personalization gets only the contiguous confirmed suffix ending at the current origin', async () => {
+  const { buildPersonalizedForecastInput } = await import('../forecast_input.mjs');
+  const input = events();
+  const older = Array.from({ length: 288 }, (_, index) => ({
+    at: at(start - (288-index)*intervalMs), value: 120
+  }));
+  input.glucose.unshift(...older);
+  input.basal.unshift({ start: older[0].at, end: at(start), rate: 1 });
+  const extended = buildPersonalizedForecastInput(input, origin);
+  assert.equal(extended.personalizationHistory.length, 577);
+  assert.deepEqual(extended.personalizationHistory.slice(-289).map(row => row.slice(0,4)), extended.history);
+  assert.deepEqual(extended.personalizationHistory.slice(-289).map(row => row[4]), extended.consumed);
+  assert.deepEqual(extended.future, buildForecastInput(input, origin).future);
+  input.glucose.splice(285, 1);
+  assert.equal(buildPersonalizedForecastInput(input, origin).personalizationHistory.length, 291);
+  input.glucose.splice(287, 1);
+  assert.throws(() => buildPersonalizedForecastInput(input, origin), /complete 24-hour CGM/);
+});

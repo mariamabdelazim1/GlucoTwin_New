@@ -5,6 +5,7 @@ export const horizonSteps = 24;
 export const intervalMs = intervalMinutes * 60_000;
 const historySteps = 288;
 export const historyDurationMs = historySteps * intervalMs;
+export const personalizationDurationMs = 51 * historyDurationMs;
 
 const unavailable = (message) => new ApiError(422, message);
 const millis = (value) => new Date(value).getTime();
@@ -16,19 +17,19 @@ function number(value, label) {
   return Number(value);
 }
 
-export function buildForecastInput({ glucose, meals, doses, basal }, now) {
+export function buildForecastInput({ glucose, meals, doses, basal }, now, steps = historySteps) {
   const origin = millis(glucose.at(-1)?.at);
   if (!Number.isFinite(origin) || origin > now || now - origin > intervalMs) {
     throw unavailable('A CGM reading from the last five minutes is required.');
   }
-  const start = origin - historyDurationMs;
-  const history = Array.from({ length: historySteps + 1 }, () => [0, 0, 0, 0]);
-  const consumed = Array(historySteps + 1).fill(0);
-  const glucoseTimes = Array(historySteps + 1);
+  const start = origin - steps * intervalMs;
+  const history = Array.from({ length: steps + 1 }, () => [0, 0, 0, 0]);
+  const consumed = Array(steps + 1).fill(0);
+  const glucoseTimes = Array(steps + 1);
   for (const reading of glucose) {
     const at = millis(reading.at);
     const bin = Math.ceil((at - start) / intervalMs);
-    if (bin < 0 || bin > historySteps) continue;
+    if (bin < 0 || bin > steps) continue;
     const value = number(reading.value, 'CGM reading');
     if (!value) throw unavailable('The recorded CGM reading is invalid for forecasting.');
     history[bin][0] = value;
@@ -40,7 +41,7 @@ export function buildForecastInput({ glucose, meals, doses, basal }, now) {
 
   let segmentIndex = 0;
   let lastRate;
-  for (let bin = 0; bin < historySteps; bin++) {
+  for (let bin = 0; bin < steps; bin++) {
     let cursor = start + bin * intervalMs;
     const end = cursor + intervalMs;
     let total = 0;
@@ -60,7 +61,7 @@ export function buildForecastInput({ glucose, meals, doses, basal }, now) {
   const activeBasal = basal.find((segment) => millis(segment.start) <= origin &&
     (segment.end == null || millis(segment.end) > origin));
   if (activeBasal) lastRate = number(activeBasal.rate, 'basal rate');
-  history[historySteps][1] = lastRate;
+  history[steps][1] = lastRate;
 
   for (const dose of doses) {
     const at = millis(dose.at);
@@ -79,7 +80,37 @@ export function buildForecastInput({ glucose, meals, doses, basal }, now) {
     }
   }
   const future = Array.from({ length: horizonSteps }, () => [lastRate, 0, 0]);
-  future[0][1] = history[historySteps][2];
-  future[0][2] = consumed[historySteps];
+  future[0][1] = history[steps][2];
+  future[0][2] = consumed[steps];
   return { origin, history, consumed, future, glucoseTimes };
+}
+
+
+// Older gaps disable only the affected personalization history. The original
+// complete 24-hour input is still mandatory and validated first.
+export function buildPersonalizedForecastInput(events, now) {
+  const base = buildForecastInput(events, now);
+  const maxSteps = personalizationDurationMs / intervalMs;
+  const bins = new Set(events.glucose.map(reading => Math.ceil((millis(reading.at)-base.origin) / intervalMs)));
+  let steps = historySteps;
+  while (steps < maxSteps && bins.has(-steps-1)) steps++;
+  // Limit the suffix to continuous confirmed basal coverage.
+  let basalStart = base.origin - historyDurationMs;
+  for (const segment of [...events.basal].reverse()) {
+    const end = segment.end == null ? base.origin : millis(segment.end);
+    if (end < basalStart) break;
+    basalStart = Math.min(basalStart, millis(segment.start));
+  }
+  steps = Math.min(steps, Math.floor((base.origin-basalStart)/intervalMs));
+  if (steps <= historySteps) return base;
+  let extended;
+  try {
+    extended = buildForecastInput(events, now, steps);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    // Missing/invalid older logs do not remove an eligible current forecast.
+    return base;
+  }
+  const personalizationHistory = extended.history.map((row, index) => [...row, extended.consumed[index]]);
+  return { ...base, personalizationHistory };
 }

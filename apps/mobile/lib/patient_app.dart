@@ -1529,6 +1529,10 @@ class _PatientPortalState extends State<PatientPortal>
         if (forecastError != null) _empty(forecastError!),
         if (forecast != null) ...[
           _empty('Forecast from ${formatClinicalDateTime(forecast['originAt'])}'),
+          if (forecast['modelVersion'] != null)
+            _empty('Model: ${forecast['modelVersion']}'),
+          for (final warning in (forecast['warnings'] as List? ?? const []))
+            _empty(warning.toString()),
           for (final point in forecast['points'] as List)
             if (const {30, 60, 120}.contains(point['minutes']))
               _detail('After ${point['minutes']} min',

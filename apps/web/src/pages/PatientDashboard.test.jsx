@@ -12,11 +12,11 @@ const meals = [
   { id: 'legacy-meal', patientSlug: 'p1', patient: 'Synthetic Patient', time: '18:00', meal: 'Snack', items: 'Fruit', carbs: '12g', impact: 'Recorded', status: 'Reviewed' },
 ];
 
-function Harness({ initialFood = meals, initialBolus = [], focusFood = false, activePatient = patient }) {
+function Harness({ initialFood = meals, initialBolus = [], focusFood = false, activePatient = patient, forecastEnabled = false }) {
   const [bolus, setBolus] = useState(initialBolus);
   const [food, setFood] = useState(initialFood);
   return <MemoryRouter>
-    <PatientDashboard focusFood={focusFood} patient={activePatient} doctorName="Doctor" assignmentStatus="accepted" foodEntries={food} setFoodEntries={setFood} bolusEntries={bolus} setBolusEntries={setBolus} />
+    <PatientDashboard forecastEnabled={forecastEnabled} focusFood={focusFood} patient={activePatient} doctorName="Doctor" assignmentStatus="accepted" foodEntries={food} setFoodEntries={setFood} bolusEntries={bolus} setBolusEntries={setBolus} />
     <output data-testid="bolus-state">{JSON.stringify(bolus)}</output>
     <output data-testid="food-state">{JSON.stringify(food)}</output>
   </MemoryRouter>;
@@ -157,4 +157,29 @@ test('Food Log route renders only the two log sections before and after new entr
   expect(screen.getByText('3 U')).toBeTruthy();
   expect(document.querySelectorAll('.patient-log-region .surface')).toHaveLength(2);
   expect(screen.queryByText('Predicted Glucose')).toBeNull();
+});
+
+test('live forecast requests the signed-in patient API, displays R6, and clears when the patient changes', async () => {
+  const originalFetch = globalThis.fetch;
+  sessionStorage.setItem('ddt.sync.token', 'phase30-test-token');
+  const response = { forecast: {
+    id: 'forecast-test', modelVersion: 'gru-hovorka-r6-seed123-v1',
+    originAt: '2026-11-19T11:00:00Z',
+    points: [30, 60, 120].map((minutes, i) => ({ minutes, predictedAt: '2026-11-19T12:00:00Z', glucoseMgDl: 145+i })),
+    warnings: [],
+  } };
+  globalThis.fetch = vi.fn(async () => ({ok:true,json:async()=>response}));
+  try {
+    const view = render(<Harness forecastEnabled />);
+    fireEvent.click(screen.getByRole('button', {name:'Generate forecast'}));
+    expect(await screen.findByText(/gru-hovorka-r6-seed123-v1/)).toBeTruthy();
+    expect(screen.getByText('146 mg/dL')).toBeTruthy();
+    expect(globalThis.fetch).toHaveBeenCalledWith('/api/prediction/glucose',
+      expect.objectContaining({method:'POST',headers:expect.objectContaining({Authorization:'Bearer phase30-test-token'})}));
+    view.rerender(<Harness forecastEnabled activePatient={{...patient, id:'p2',slug:'p2',name:'Second Patient'}} />);
+    expect(screen.queryByText(/gru-hovorka-r6-seed123-v1/)).toBeNull();
+  } finally {
+    globalThis.fetch = originalFetch;
+    sessionStorage.removeItem('ddt.sync.token');
+  }
 });

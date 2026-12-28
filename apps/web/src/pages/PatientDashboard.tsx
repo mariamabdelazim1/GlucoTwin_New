@@ -10,7 +10,8 @@ import { TrendIndicator } from '../components/clinical/TrendIndicator';
 import { MetricCard } from '../components/ui/MetricCard';
 import { PageHeader } from '../components/ui/PageHeader';
 import type { BolusEntry, FoodEntry, Patient } from '../types';
-import { updateMeal } from '../utils/sync';
+import { generateGlucoseForecast, updateMeal } from '../utils/sync';
+import type { GlucoseForecast } from '../utils/sync';
 
 const timestampValue = (instant?: string | null) => {
   if (!instant) return null;
@@ -65,8 +66,55 @@ const currentLocalTime = (instant: string) => {
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 };
 
+function LiveGlucoseForecast() {
+  const [forecast, setForecast] = useState<GlucoseForecast | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const generate = async () => {
+    setForecast(null);
+    setError('');
+    setLoading(true);
+    try {
+      setForecast(await generateGlucoseForecast());
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Glucose forecasting is temporarily unavailable.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className="surface min-w-0 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-xl font-semibold"><TrendingUp size={20} /> Experimental glucose forecast</h2>
+        <button type="button" onClick={() => void generate()} disabled={loading}
+          className="focus-ring rounded-md bg-clinical-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+          {loading ? 'Generating…' : 'Generate forecast'}
+        </button>
+      </div>
+      {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+      {forecast && <>
+        <p className="mt-3 text-sm text-clinical-muted">Forecast from {formatLocalDateTime(forecast.originAt)} · {forecast.modelVersion || 'Glucose model'}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {forecast.points.filter(point => [30, 60, 120].includes(point.minutes)).map(point =>
+            <article key={point.minutes} className="rounded-lg border border-clinical-border p-4">
+              <p className="text-sm text-clinical-muted">After {point.minutes} min</p>
+              <p className="mt-2 text-xl font-bold">{Math.round(point.glucoseMgDl)} mg/dL</p>
+            </article>
+          )}
+        </div>
+        <DigitalTwinChart blue live data={forecast.points.map(point => ({ time: `${point.minutes}m`, predicted: point.glucoseMgDl }))} />
+        <p className="mt-3 text-sm text-clinical-muted">Assumes the last confirmed basal rate continues and no new meals or boluses.</p>
+        {forecast.warnings.map(warning => <p key={warning} className="mt-1 text-xs text-clinical-muted">{warning}</p>)}
+      </>}
+    </section>
+  );
+}
+
 export function PatientDashboard({
   focusFood = false,
+  forecastEnabled = false,
   patient,
   doctorName,
   assignmentStatus,
@@ -76,6 +124,7 @@ export function PatientDashboard({
   setBolusEntries,
 }: {
   focusFood?: boolean;
+  forecastEnabled?: boolean;
   patient: Patient;
   doctorName: string;
   assignmentStatus: 'pending' | 'accepted' | 'declined';
@@ -178,7 +227,7 @@ export function PatientDashboard({
           <MetricCard blue label="Time in Range" value={`${patient.timeInRange}%`} sub="Today" />
           <MetricCard blue label="Last CGM Reading" value={patient.lastReading} sub="Sample sensor data" />
         </div>
-        ) : <section className="surface p-5"><h2 className="font-semibold">No CGM connected yet</h2><p className="mt-1 text-sm text-clinical-muted">Glucose charts and forecasts will appear when CGM data is available.</p></section>}
+        ) : forecastEnabled ? <section className="surface p-5"><h2 className="font-semibold">Glucose forecasting is enabled</h2><p className="mt-1 text-sm text-clinical-muted">Generate a forecast using eligible recorded CGM and confirmed basal history.</p></section> : <section className="surface p-5"><h2 className="font-semibold">No CGM connected yet</h2><p className="mt-1 text-sm text-clinical-muted">Glucose charts and forecasts will appear when CGM data is available.</p></section>}
       </> : null}
 
       <div className={focusFood ? 'patient-log-region mt-6' : 'mt-6 grid gap-6 xl:grid-cols-[340px_1fr]'}>
@@ -220,6 +269,7 @@ export function PatientDashboard({
         </aside>
 
         <div className={focusFood ? 'patient-log-items' : 'space-y-6'}>
+          {!focusFood && forecastEnabled && patient.slug !== 'omar-hassan' ? <LiveGlucoseForecast key={patient.slug} /> : null}
           {!focusFood ? <div className="patient-log-recommendation"><BolusSuggestionCard /></div> : null}
           <section className="patient-log-bolus surface min-w-0 overflow-hidden p-5">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Syringe size={20} /> Manual bolus log</h2>
@@ -237,7 +287,7 @@ export function PatientDashboard({
               ))}
             </div>
           </section>
-          {!focusFood && patient.usesCgm ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
+          {!focusFood && patient.usesCgm && patient.slug === 'omar-hassan' ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-xl font-semibold"><TrendingUp size={20} /> Predicted Glucose</h2>
               <span className="text-sm font-semibold text-clinical-muted">Simulated digital twin</span>
@@ -253,14 +303,14 @@ export function PatientDashboard({
               ))}
             </div>
           </section> : null}
-          {!focusFood && patient.usesCgm ? <section className="patient-log-monitoring surface p-5">
+          {!focusFood && patient.usesCgm && patient.slug === 'omar-hassan' ? <section className="patient-log-monitoring surface p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-xl font-semibold"><Activity size={20} /> CGM Graph</h2>
               <div className="text-sm"><GlucoseValue value={patient.currentGlucose} /> <span className="ml-2"><TrendIndicator trend={patient.trend} /></span></div>
             </div>
             <CGMChart blue data={cgmReadings} />
           </section> : null}
-          {!focusFood && patient.usesCgm ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
+          {!focusFood && patient.usesCgm && patient.slug === 'omar-hassan' ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
             <h2 className="text-xl font-semibold">Digital Twin Forecast Graph</h2>
             <DigitalTwinChart blue data={digitalTwinForecast} />
           </section> : null}

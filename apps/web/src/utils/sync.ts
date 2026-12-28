@@ -40,6 +40,7 @@ const authenticationMessages = {
 } as const;
 
 export interface SyncSnapshot {
+  glucoseForecastEnabled?: boolean;
   account: Account;
   doctors: Account[];
   patients: Account[];
@@ -118,6 +119,20 @@ export async function loginAccount(request: LoginRequest) {
   persistAuthenticationToken(authentication.token);
   return authentication.account;
 }
+
+export interface GlucoseForecast {
+  id: string;
+  originAt: string;
+  points: { minutes: number; predictedAt: string; glucoseMgDl: number }[];
+  modelVersion?: string;
+  checkpointVersion?: string;
+  warnings: string[];
+}
+
+export const generateGlucoseForecast = async () => {
+  const result = await api<{ forecast: GlucoseForecast }>('prediction/glucose', 'POST');
+  return result.forecast;
+};
 
 export const getSnapshot = async () => {
   const result = await api<SyncSnapshot>('snapshot');

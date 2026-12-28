@@ -1,6 +1,6 @@
 # Prediction service
 
-This directory contains the protected GRU–Hovorka inference runtime and experimental bolus optimization package. The checkpoint is loaded from `baseline/model.pt`.
+This directory contains the protected GRU–Hovorka runtime and experimental bolus optimization package. The default rolling forecast is frozen R6 seed 123, packaged at `r6_assets/F5_seed123_best.pt`. The original A0 checkpoint remains at `baseline/model.pt` for rollback, the historical optimizer and basal research.
 
 The current model contract requires 288 completed five-minute history rows plus the current boundary row. The feature order is:
 
@@ -56,7 +56,18 @@ python forecast_server.py
 
 The service binds to `127.0.0.1:8790` by default. For a separate host, put it behind private HTTPS and configure `PREDICTION_HOST`, `PREDICTION_PORT`, and the API's `PREDICTION_SERVICE_URL` for that deployment. Only `services/api` should call `POST /internal/forecast`. The request contains normalized arrays and the service token. Patient identifiers remain in the Node API.
 
-The endpoint loads the integrity-checked checkpoint once. It takes 289 five-minute GRU rows, the corresponding confirmed-consumption series, and 24 future basal/bolus/carbohydrate rows. It returns 24 glucose values at five-minute intervals from the existing GRU–Hovorka simulator. The model uses its fixed 70 kg physiology. This endpoint serves experimental glucose forecasts and is independent of the research optimization entry points.
+The endpoint loads and verifies the exact F5 seed-123 weights and every locked R6 inference asset before listening. It reuses the original A0 anchor, IOB/COB features, G2/C4 historical carbohydrate timing, S3 constrained replay, R4/P15-G5 and Phase 24 R6 readout. The original request shape (289 five-minute GRU rows, confirmed-consumption series and 24 future controls) remains supported. The Node API supplies optional contiguous history up to 51 days to reconstruct released patient-specific evidence. With only 24 hours of history, the frozen personalization fallbacks use neutral corrections. Missing current CGM or confirmed basal coverage still prevents a forecast. No new meals or boluses are assumed and the latest confirmed basal rate is held.
+
+The response retains the 24 five-minute predictions and reports the exact model and checkpoint version. The website and mobile clients use the same patient-authenticated API. The sample demo graphs remain separate. The service uses fixed 70 kg physiology and experimental predictions. R6 is research-derived and independently validated clinical safety has not been established.
+
+### Configuration and rollback
+
+- Default `PREDICTION_MODEL=r6` (or unset). The selected checkpoint is 200,592 bytes and is versioned directly with Git. No dataset, extra checkpoint or ignored research output is needed for ordinary inference.
+- `PREDICTION_MODEL=a0` explicitly restores the original frozen forecast model after a service restart. Invalid/missing R6 assets fail startup, and numerical inference failure can fall back to verified A0 with a logged and returned model identity.
+- Run `pip install -r requirements.txt` before restarting. The first R6 startup compiles the numerical kernels. Allow the service to finish startup before initiating forecasts.
+- The live optimizer and basal research keep their existing behavior. Experimental R6 bolus simulation is invoked separately from the research directory with `python r6_bolus_simulation.py`. It uses its own simulated history, the unchanged 0–20 U candidate grid and 240-minute scoring, with learned readout corrections through 120 minutes only.
+
+The Phase 30 verification commands and unrounded results are in [PHASE_30_INTEGRATION_REPORT.md](research/glucose_range_weighting/PHASE_30_INTEGRATION_REPORT.md).
 
 ## Retrospective basal preparation
 

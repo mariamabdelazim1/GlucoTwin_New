@@ -1,0 +1,10 @@
+{
+  "seed": 123,
+  "episodes": 3949,
+  "patients": 23,
+  "policy_sha256": "922771c2d9b096deeee19b9f0017929da2a98132809f4e46b7827d28a036d901",
+  "elapsed_seconds": 68.86236600007396,
+  "max_episode_metric_delta": 1.867666163946069e-06,
+  "max_summary_metric_delta": 4.5364956235971476e-10,
+  "numeric_failures": 0
+}
