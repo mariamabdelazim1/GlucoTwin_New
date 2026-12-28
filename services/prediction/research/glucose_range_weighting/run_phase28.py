@@ -91,7 +91,7 @@ def load_episodes():
 
 
 def metrics(records, glucose, deliveries, egp, fail, counters, name):
-    valid = fail < 0
+    valid = fail == -1
     g = glucose[valid]
     values = records.loc[valid, ["episode_id", "dataset", "patient_id", "split"]].copy()
     values["model"] = name
@@ -157,10 +157,26 @@ def replay_inputs(history):
     return np.ascontiguousarray(history[:, -73:, [0, 1, 2, 4]])
 
 
-def run_arm(name, records, previous, events, base_model, selection_model, policy, doses, evidence, s3_plan, s3_rule, r6_rule, gateplan=None, residualplan=None):
+def run_arm(name, records, previous, events, base_model, selection_model, policy, doses, evidence,
+            s3_plan, s3_rule, r6_rule, gateplan=None, residualplan=None, *,
+            model_kind=None, recorded_arm=None, own_outcome=False, work=WORK):
+    """Run the original episode protocol with either A0 or a model-specific outcome.
+
+    Defaults reproduce Phase 28. In Phase 28.1 the physiological outcome
+    uses the selected model's own initialization and scheduled parameters.
+    Prediction-layer offsets remain exclusively in candidate scoring.
+    """
+    if model_kind is None:
+        model_kind = "R6" if name.startswith("R6") else "S3" if name == "S3" else "A0"
+    if recorded_arm is None:
+        recorded_arm = name == "recorded"
+    if model_kind not in ("A0", "S3", "R6"):
+        raise ValueError(f"Unknown frozen physiological model {model_kind}")
+    advanced = model_kind != "A0"
+    use_r6 = model_kind == "R6"
     start = perf_counter()
     n = len(records)
-    if name != "recorded":
+    if not recorded_arm:
         # The optimizer needs no access to the recorded future insulin action.
         events = events.copy()
         events[:, :, 1] = 0.
@@ -170,12 +186,42 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
     history[:, 288, 2] = 0.
     initial = history[:, :289]
     theta = infer(base_model, initial)
+    selection_theta = theta.copy()
+    gastric_theta = theta.copy()
+    meal_category = contexts(np.concatenate((previous[:, :288, 3], events[:, :, 2]), axis=1),
+                             records.patient_start_row.to_numpy()-288)[:,288:]
+
+    def refresh_selection(indexes, h, step):
+        selection_theta[indexes] = infer(selection_model, h) if use_r6 else theta[indexes]
+        gastric_theta[indexes] = theta[indexes]
+        gastric_theta[indexes,TG] = np.clip(theta[indexes,TG]*evidence["g2"][indexes],
+                                            optimize.LOWER[TG],optimize.UPPER[TG])
+        multiplier = evidence["c4"][indexes,meal_category[indexes,step]]
+        selection_theta[indexes,TG] = np.clip(selection_theta[indexes,TG]*multiplier,
+                                               optimize.LOWER[TG],optimize.UPPER[TG])
+
     replay = replay_inputs(initial)
-    initialized = initialize_state(torch.from_numpy(replay[:, :, 0].copy()), torch.from_numpy(replay[:, :-1, 1:].copy()), torch.from_numpy(theta))
-    states = initialized.state.numpy().copy()
-    if not bool(initialized.validity.valid_mask.all()):
-        raise ValueError("Original initial state failed")
+    initial_fallback = np.zeros(n, dtype=bool)
     fail = np.full(n, -1, dtype=int)
+    if own_outcome and advanced:
+        refresh_selection(np.arange(n), initial, 0)
+        anchor = replay_batch(replay, selection_theta)[0]
+        states, _, fallback = e194.apply_s3(replay, selection_theta, anchor, s3_plan, s3_rule)
+        if fallback:
+            initial_fallback = np.all(states == anchor, axis=1)
+        states = states.astype(np.float32)
+        valid = np.isfinite(states).all(axis=1) & (states[:, 0] > 0.) & (states >= 0.).all(axis=1)
+        fail[~valid] = -2
+    else:
+        initialized = initialize_state(torch.from_numpy(replay[:, :, 0].copy()),
+                                       torch.from_numpy(replay[:, :-1, 1:].copy()), torch.from_numpy(theta))
+        states = initialized.state.numpy().copy()
+        if not bool(initialized.validity.valid_mask.all()):
+            raise ValueError("Original initial state failed")
+    initial_states = states.copy()
+    initial_parameters = (selection_theta if own_outcome and advanced else theta).copy()
+    refresh_count = np.zeros(n,dtype=np.int16)
+    failing_substep = np.zeros(n,dtype=np.int8)
     glucose = np.full((n, 288), np.nan, np.float32)
     delivered = np.zeros((n, 288), np.float32)
     egp = np.zeros((n, 288), bool)
@@ -188,12 +234,9 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
     outstanding = historical_outstanding(np.concatenate((previous[:, :288, 3], events[:, :, 2]), axis=1),
                                          np.concatenate((previous[:, :288, 4], events[:, :, 3]), axis=1))[:, 288:]
     fractions = np.array(policy.consumption.interval_fractions, np.float32)
-    selection_theta = theta.copy()
-    gastric_theta = theta.copy()
-    meal_category = contexts(np.concatenate((previous[:, :288, 3], events[:, :, 2]), axis=1), records.patient_start_row.to_numpy()-288)[:,288:]
     for step in range(288):
         j = 288+step
-        active = np.flatnonzero(fail < 0)
+        active = np.flatnonzero(fail == -1)
         if not len(active):
             break
         h = history[active, j-288:j+1]
@@ -205,14 +248,11 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
             h = history[active, j-288:j+1]
             if step:
                 theta[active] = infer(base_model, h)
-            if name not in ("recorded", "A0"):
-                selection_theta[active] = infer(selection_model, h) if name.startswith("R6") else theta[active]
-                gastric_theta[active] = theta[active]
-                gastric_theta[active,TG] = np.clip(theta[active,TG]*evidence["g2"][active],optimize.LOWER[TG],optimize.UPPER[TG])
-                multiplier=evidence["c4"][active,meal_category[active,step]]
-                selection_theta[active, TG] = np.clip(selection_theta[active, TG]*multiplier, optimize.LOWER[TG], optimize.UPPER[TG])
+                refresh_count[active] += 1
+            if advanced and (step or not own_outcome):
+                refresh_selection(active, h, step)
         action = np.zeros(n, dtype=np.float32)
-        if name == "recorded":
+        if recorded_arm:
             action[active] = events[active, step, 1]
         else:
             high = (high_run >= (policy.trigger.high_glucose_persistence_minutes//5+1)) & (step-last_high >= policy.trigger.high_glucose_reassessment_minutes//5)
@@ -220,12 +260,12 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
             last_high[triggered[high[triggered]]] = step
             if len(triggered):
                 counters["evaluations"][triggered] += 1
-                if name == "A0":
+                if not advanced:
                     candidate_states, candidate_theta = states[triggered], theta[triggered]
                 else:
                     # The candidate twin estimates hidden state from the
-                    # common evaluator's completed observations; that replay
-                    # never mutates the outcome state or refreshes parameters.
+                    # arm's completed observations; that replay never
+                    # mutates the continuing outcome state or parameters.
                     ch = history[triggered, j-288:j+1]
                     rep = replay_inputs(ch)
                     candidate_theta = selection_theta[triggered]
@@ -238,7 +278,7 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
                 paths, neg = candidate_paths(candidate_states, candidate_theta, events[triggered, step, 0],
                                              outstanding[triggered, step], doses, fractions)
                 raw_result = select(paths, policy.scoring, doses)
-                if name not in ("recorded", "A0"):
+                if advanced:
                     initial = paths[:, :, :24].copy()
                     # Apply the frozen R4 trend-specific residual and G5
                     # gates from completed recorded evidence, using each
@@ -249,7 +289,7 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
                     offset=gated_offsets(evidence,triggered,ch,proxy,gateplan,residualplan)
                     corrected = initial + offset
                     paths[:, :, :24] = np.where(corrected > 0, corrected, initial)
-                    if name.startswith("R6"):
+                    if use_r6:
                         # R6 needs a complete positive 120-minute proxy. Work
                         # only on candidate paths with a valid first horizon.
                         m, k = paths.shape[:2]
@@ -273,9 +313,11 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
                 counters["candidate_negative_egp_steps"][triggered] += neg.sum(axis=1)
                 counters["candidate_valid_steps"][triggered] += np.isfinite(paths).sum(axis=(1,2))
         inputs = np.column_stack((events[active, step, 0], action[active], events[active, step, 3]))
-        updated, failed = advance_many(states[active], theta[active], inputs)
+        outcome_theta = selection_theta if own_outcome and advanced else theta
+        updated, failed = advance_many(states[active], outcome_theta[active], inputs)
         bad = active[failed > 0]
         fail[bad] = step
+        failing_substep[bad] = failed[failed > 0]
         good = active[failed == 0]
         states[good] = updated[failed == 0]
         history[good, j, 2] = action[good]
@@ -286,10 +328,13 @@ def run_arm(name, records, previous, events, base_model, selection_model, policy
         egp[good, step] = states[good, 7] > 1.
         high_run[good] = np.where(current >= policy.trigger.high_glucose_threshold_mg_dl, high_run[good]+1, 0)
         if (step+1)%48 == 0:
-            print(f"{name}: {step+1}/288, failures={int((fail>=0).sum())}, elapsed={perf_counter()-start:.1f}s", flush=True)
-    np.savez(WORK / f"{name}.npz", glucose=glucose, deliveries=delivered, negative=egp, fail=fail, **counters)
+            print(f"{name}: {step+1}/288, failures={int((fail!=-1).sum())}, elapsed={perf_counter()-start:.1f}s", flush=True)
+    np.savez(work / f"{name}.npz", glucose=glucose, deliveries=delivered, negative=egp, fail=fail,
+             initial_states=initial_states, initial_parameters=initial_parameters,
+             initial_filter_fallback=initial_fallback, refresh_count=refresh_count,
+             failing_substep=failing_substep, episode_ids=records.episode_id.to_numpy(str), **counters)
     values = metrics(records, glucose, delivered, egp, fail, counters, name)
-    values.to_csv(WORK / f"{name}_episodes.csv", index=False)
+    values.to_csv(work / f"{name}_episodes.csv", index=False)
     print(name, values[list(METRICS)].mean().to_dict(), flush=True)
 
 

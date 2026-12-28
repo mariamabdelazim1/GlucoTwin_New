@@ -1,0 +1,21 @@
+{
+  "pytest_command": "python -m pytest -q tests ../../tests",
+  "tests_passed": 295,
+  "tests_failed": 0,
+  "elapsed_seconds": 43.31,
+  "original_matched_episodes": 3949,
+  "common_complete_episodes": 3949,
+  "patients": 23,
+  "model_arm_combinations": 10,
+  "episode_arm_simulations": 39490,
+  "numerical_arm_failures": 0,
+  "observed_target_timestamps": 1137290,
+  "missing_final_cgm_points": 22,
+  "a0_archive_interval_bolus_exact": true,
+  "a0_archive_range_metrics_exact_per_episode": true,
+  "max_a0_pointwise_glucose_difference_mg_dl": 0.00041366959300148665,
+  "initial_state_and_active_parameters_equal_within_pairs": true,
+  "refreshes_per_complete_episode": 11,
+  "testing_patients_used": false,
+  "prior_commit": "105cef9df43ee3fa547a27302a9fca546f83d86a"
+}

@@ -1,0 +1,6 @@
+model,identical_start_state_and_parameters,observed_origin_q1_max_abs_difference_mg_dl,scheduled_refreshes_per_complete_episode,initializations,initial_filter_fallbacks
+A0,True,3.0143031494844763e-05,11,3949,0
+S3,True,2.3544586667867407e-05,11,3949,0
+R6-42,True,2.3544586667867407e-05,11,3949,0
+R6-123,True,2.3544586667867407e-05,11,3949,0
+R6-2026,True,2.3544586667867407e-05,11,3949,0

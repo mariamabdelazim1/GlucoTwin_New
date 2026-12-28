@@ -1,0 +1,99 @@
+{
+  "trigger": {
+    "configuration_version": "step13-expanded_grid_v1",
+    "high_glucose_threshold_mg_dl": 180.0,
+    "high_glucose_persistence_minutes": 15,
+    "high_glucose_reassessment_minutes": 120,
+    "intended_use": "Migrated unchanged for renewed experimental validation."
+  },
+  "search": {
+    "configuration_version": "expanded_20u_no_insulin_penalty_v1",
+    "maximum_bolus_u": 20.0,
+    "bolus_increment_u": 0.5,
+    "maximum_candidate_count": 41,
+    "candidate_batch_size": 4,
+    "intended_use": "Default research-only Hovorka simulation grid. The 20 U ceiling is an experimental search bound, not a validated safe-dose limit."
+  },
+  "scoring": {
+    "configuration_version": "scoring-v1",
+    "target_lower_mg_dl": 70.0,
+    "target_upper_mg_dl": 180.0,
+    "severe_low_threshold_mg_dl": 54.0,
+    "hard_minimum_mg_dl": 54.0,
+    "low_weight": 4.0,
+    "high_weight": 1.0,
+    "severe_low_weight": 10.0,
+    "insulin_weight": 0.0,
+    "terminal_weight": 1.0,
+    "glucose_scale_mg_dl": 50.0,
+    "insulin_scale_u": 2.0,
+    "terminal_window_minutes": 30,
+    "absolute_tie_tolerance": 1e-09,
+    "relative_tie_tolerance": 1e-09,
+    "intended_use": "Default research-only raw Hovorka trajectory score with zero insulin penalty; low-glucose penalties and feasibility rejection remain active."
+  },
+  "consumption": {
+    "configuration_version": "consumption-profile-v1",
+    "profile_name": "uniform_15_minute_assumption",
+    "interval_fractions": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "sum_tolerance": 1e-09,
+    "intended_use": "Experimental assumption: spread each known outstanding meal uniformly over three five-minute forecast intervals; this is not observed future consumption."
+  },
+  "refresh": {
+    "parameter_refresh_minutes": 120,
+    "episode_minutes": 1440
+  },
+  "simulator": {
+    "weight_kg": 70.0,
+    "substeps": 5,
+    "dtype": "torch.float32",
+    "candidate_horizon_minutes": 240
+  },
+  "candidate_doses_u": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0,
+    18.5,
+    19.0,
+    19.5,
+    20.0
+  ]
+}

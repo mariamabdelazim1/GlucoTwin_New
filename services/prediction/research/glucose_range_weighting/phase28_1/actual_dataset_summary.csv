@@ -1,0 +1,15 @@
+,actual_dataset
+time_in_range_pct,83.80909169745831
+below_70_pct,9.453641426694725
+below_54_pct,4.15222499220334
+above_180_pct,6.737266875846963
+above_250_pct,0.7221707288697682
+mean_glucose_mg_dl,119.38063950137996
+total_bolus_u,19.912229850770622
+glucose_sd_mg_dl,31.04950874286927
+glucose_cv_pct,26.120074968886094
+negative_egp_pct,
+trajectory_mae_mg_dl,
+trajectory_rmse_mg_dl,
+trajectory_bias_mg_dl,
+episodes,3949.0

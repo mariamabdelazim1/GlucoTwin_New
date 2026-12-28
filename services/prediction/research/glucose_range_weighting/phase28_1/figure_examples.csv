@@ -1,0 +1,4 @@
+patient_id,episode_id,start_timestamp,r6_seed,file_stem
+adolescent#003,episode_000364,2027-01-08,42,adolescent_003_20270108
+adult#003,episode_001438,2027-01-08,42,adult_003_20270108
+child#003,episode_003049,2027-01-08,42,child_003_20270108
