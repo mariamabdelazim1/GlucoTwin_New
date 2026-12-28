@@ -1,0 +1,73 @@
+{
+  "research_model": "P24-R6",
+  "seed": 123,
+  "encoder": "F5+S3 with C4, G5 and frozen P24-R6 readout",
+  "f5_checkpoint_sha256": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+  "a0_checkpoint_sha256": "0b27f4da9cf6f5f9f9e038708c4878ae6e04a6d9347085d6d860dbbefec1a8ac",
+  "phase27_plan_commit": "288c8feceb5a1c2f584c370ace1a6dab0990348b",
+  "validation_only_selection": [
+    {
+      "scenario": "deployment_no_new_events",
+      "composite_score": 64.9066382290734,
+      "validation_rank_among_r6_seeds": 1,
+      "eligible": true,
+      "windows": 10881,
+      "metrics_at_60": {
+        "A0": {
+          "mae": 19.973752553887408,
+          "low_threshold_accuracy": 0.6313725490196078,
+          "normal_threshold_accuracy": 0.7149748537411474,
+          "high_threshold_accuracy": 0.4144960362400906,
+          "threshold_accuracy": 0.6886315595993016,
+          "low_recall": 0.2549019607843137,
+          "high_recall": 0.3737259343148358
+        },
+        "P24-R6": {
+          "mae": 18.094392228502624,
+          "low_threshold_accuracy": 0.7803921568627451,
+          "normal_threshold_accuracy": 0.739710561428718,
+          "high_threshold_accuracy": 0.4983012457531144,
+          "threshold_accuracy": 0.7210734307508501,
+          "low_recall": 0.4313725490196078,
+          "high_recall": 0.5775764439411099
+        }
+      }
+    },
+    {
+      "scenario": "known_inputs",
+      "composite_score": 69.50765416585536,
+      "validation_rank_among_r6_seeds": 1,
+      "eligible": true,
+      "windows": 10881,
+      "metrics_at_60": {
+        "A0": {
+          "mae": 17.859697666383823,
+          "low_threshold_accuracy": 0.6235294117647059,
+          "normal_threshold_accuracy": 0.7515139074207123,
+          "high_threshold_accuracy": 0.4654586636466591,
+          "threshold_accuracy": 0.7253009833654995,
+          "low_recall": 0.2509803921568627,
+          "high_recall": 0.3952434881087203
+        },
+        "P24-R6": {
+          "mae": 15.870260359266682,
+          "low_threshold_accuracy": 0.7647058823529411,
+          "normal_threshold_accuracy": 0.7764548906907524,
+          "high_threshold_accuracy": 0.5685164212910532,
+          "threshold_accuracy": 0.7593052109181141,
+          "low_recall": 0.4235294117647059,
+          "high_recall": 0.6489241223103058
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "phase27/validation_score_by_seed.csv": "3b838a5e41853c92e075bdf9ad3fdedd00473266186d00009ccec51be84c647a",
+    "phase27/validation_metrics.csv": "1060022f56212103a42116c6b76261ae5779befd158065b442078776a4b3833b",
+    "phase27/validation_selection_lock.json": "fc86ab16295483d66dec0fbfd61c24b9565a17505ea63ebdf048d1646a6afd1d",
+    "phase21/validation_lock.json": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+    "phase24/validation_lock.json": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda"
+  },
+  "selection_reason": "Seed 123 has rank 1 in both original Phase 27 validation modes and passed eligibility in both. Single frozen checkpoint requested; no tuning or seed averaging.",
+  "previous_testing_exposure_disclosed": true
+}
