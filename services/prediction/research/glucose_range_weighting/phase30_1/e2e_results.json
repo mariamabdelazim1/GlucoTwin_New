@@ -1,0 +1,217 @@
+{
+  "databaseRestarted": true,
+  "mobileClientVerified": true,
+  "measurements": [
+    {
+      "label": "51-day history",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 391.04050000000007,
+      "historyRows": 14689,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 143.53543090820312
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 144.58624267578125
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 136.49046325683594
+        }
+      ],
+      "maxDirectDelta": 0,
+      "personalization": {
+        "s3Fallback": false,
+        "gastricResponses": 42,
+        "contextMeals": 84,
+        "residualResponses": 84
+      }
+    },
+    {
+      "label": "24-hour history",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 114.52624999999989,
+      "historyRows": 289,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 198.36167907714844
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 203.5106658935547
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 190.6189422607422
+        }
+      ],
+      "maxDirectDelta": 0,
+      "personalization": {
+        "s3Fallback": false,
+        "gastricResponses": 0,
+        "contextMeals": 0,
+        "residualResponses": 0
+      }
+    },
+    {
+      "label": "ignored other-patient request body",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 362.07341599999927,
+      "historyRows": 14689,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 143.53543090820312
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 144.58624267578125
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 136.49046325683594
+        }
+      ],
+      "maxDirectDelta": null,
+      "personalization": null
+    },
+    {
+      "label": "after service restart",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 383.25845800000025,
+      "historyRows": 14689,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 143.53543090820312
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 144.58624267578125
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 136.49046325683594
+        }
+      ],
+      "maxDirectDelta": null,
+      "personalization": null
+    },
+    {
+      "label": "configured A0 rollback",
+      "model": "gru-hovorka-final-v1",
+      "latencyMs": 164.86683300000004,
+      "historyRows": 14689,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 144.91552734375
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 146.4136962890625
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 136.18116760253906
+        }
+      ],
+      "maxDirectDelta": null,
+      "personalization": null
+    },
+    {
+      "label": "restored default R6",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 421.06574999999975,
+      "historyRows": 14689,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 143.53543090820312
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 144.58624267578125
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 136.49046325683594
+        }
+      ],
+      "maxDirectDelta": null,
+      "personalization": null
+    },
+    {
+      "label": "after actual LinX CGM upload",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 366.44266699999935,
+      "historyRows": 14689,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 159.6802978515625
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 154.90338134765625
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 135.99510192871094
+        }
+      ],
+      "maxDirectDelta": 0,
+      "personalization": {
+        "s3Fallback": false,
+        "gastricResponses": 41,
+        "contextMeals": 83,
+        "residualResponses": 0
+      }
+    },
+    {
+      "label": "other patient unchanged after upload",
+      "model": "gru-hovorka-r6-seed123-v1",
+      "latencyMs": 120.98433300000033,
+      "historyRows": 289,
+      "endpoints": [
+        {
+          "minutes": 30,
+          "glucoseMgDl": 198.36167907714844
+        },
+        {
+          "minutes": 60,
+          "glucoseMgDl": 203.5106658935547
+        },
+        {
+          "minutes": 120,
+          "glucoseMgDl": 190.6189422607422
+        }
+      ],
+      "maxDirectDelta": null,
+      "personalization": null
+    }
+  ],
+  "postgresql": "17.12",
+  "native_docker_image": "postgres:17-alpine",
+  "database": "glucotwin_phase301_test",
+  "migrations": 6,
+  "synthetic_only": true,
+  "hosted_database_accessed": false,
+  "checkpoints_changed": false,
+  "direct_comparisons": 3,
+  "forecast_points_compared": 72,
+  "max_direct_delta_mg_dl": 0,
+  "tests": {
+    "python_research_prediction": 307,
+    "node_api_postgresql": 17,
+    "web_utility": 21,
+    "web_journey": 38,
+    "web_postgresql_integration": 2,
+    "flutter_existing": 32,
+    "flutter_live_api": 1,
+    "forecast_postgresql_e2e": 1
+  }
+}

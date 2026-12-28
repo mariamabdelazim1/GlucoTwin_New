@@ -97,7 +97,7 @@ Representative measured latency and process peak resident memory, on this Mac CP
 
 Actual Node-to-service round trips include input assembly, HTTP and fixture persistence; warmed 51-day requests took about 333 ms. The first request in the clean snapshot also exercised cold meal-feature kernels. These are single-request local performance measurements; concurrent production traffic and database latency have not been measured. [HTTP audit](phase30/http_verification.json).
 
-Full PostgreSQL end-to-end verification is pending. The configured local PostgreSQL server was offline (connection refused); initializing an isolated temporary test cluster was blocked by sandbox denial of shared-memory allocation. The dedicated authenticated E2E test is included and must run against a migrated and seeded test database. The real Node-to-Python path, patient-isolated fixture queries, web UI interaction and Flutter UI interaction were verified separately. No production database was used.
+Full PostgreSQL end-to-end verification is pending. The configured local PostgreSQL server was offline (connection refused); initializing an isolated temporary test cluster was blocked by sandbox denial of shared-memory allocation. The dedicated authenticated E2E test is included and must run against a migrated and seeded test database. The real Node-to-Python path, patient-isolated fixture queries, web UI interaction and Flutter UI interaction were verified separately. No production database was used. The pending native PostgreSQL test was subsequently completed successfully in [Phase 30.1](PHASE_30_1_E2E_REPORT.md).
 
 ## Configuration, reproducibility and rollback
 
