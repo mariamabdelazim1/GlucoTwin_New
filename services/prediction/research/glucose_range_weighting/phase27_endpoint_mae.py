@@ -59,7 +59,7 @@ def locked_sources():
     return archive, archive_commit
 
 
-def replay_proxy():
+def replay_proxy(*, return_states=False):
     archive, archive_commit = locked_sources()
     frozen, phase21_lock, identities = verify_sources()
     _, s3_plan, s3_rule, *_ = frozen
@@ -90,6 +90,7 @@ def replay_proxy():
     np.testing.assert_allclose(a0_check,a0,atol=.003,rtol=0.)
     if bad.any():
         raise ValueError("Invalid A0 state")
+    origin_states = {"A0": (anchor, prepared.theta["A0"])} if return_states else None
     r6 = []
     for seed in SEEDS:
         model = e21.load_model(prepared,"F5",seed,phase21_lock["checkpoints"][f"F5/{seed}"])
@@ -106,8 +107,11 @@ def replay_proxy():
         corrected = rapid.apply_rule(lock["rules"][R6],basis,base,origin)
         np.testing.assert_array_equal(corrected[:,-1],base[:,-1])
         r6.append(corrected)
+        if return_states:
+            origin_states[seed] = (filtered, adjusted)
         print(f"Replayed frozen deployment-proxy seed {seed} on 12,882 windows.",flush=True)
-    return prepared, a0, np.stack(r6), archive, archive_commit
+    result = (prepared, a0, np.stack(r6), archive, archive_commit)
+    return (*result, origin_states) if return_states else result
 
 
 def verify_archive(by_patient):
