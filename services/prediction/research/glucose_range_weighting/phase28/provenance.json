@@ -1,0 +1,33 @@
+{
+  "phase21_lock_commit": "2be14d9b6bbad96f08657563f4569893734e76e1",
+  "phase21_lock_sha256": "03ad104d3e9dfc7521c303049ff666a04dda0d2f4c1539549611ee7629a3ab57",
+  "checkpoints": {
+    "F4/42": "13efede4934135c194482f34dcd7e449070f932f6d2616eb1cc324dfb6a74980",
+    "F4/123": "357cff17c51d20b7fad79d71935b2659684b8fcea1e57ef64ccc521c1d27b3ae",
+    "F4/2026": "4bd17018e13bdac51e1a720a0c651ee921ae95a8977f35f03f05b134a004282d",
+    "F5/42": "50eae0e68ea94e96fc6c0f2793d43feed56ad805601fbf26a347159808724e3f",
+    "F5/123": "2565a0fee59e6b4ded313dbbab63630fe7c47bf401b3e08744ef7476915138a9",
+    "F5/2026": "bd857df7561c8628cfe30aa75a596277bb1f6beb422e85fe785ddc3cd8ae511b"
+  },
+  "dataset_sha256": "21e9fd901fb60d9cca01dd6561d82cc9927ff0b03882ef42cac55868790f4017",
+  "r6_lock_sha256": "7055970ff8737ca349beead228b171e72eee82cddccc9fe8521592d1f27ccfda",
+  "r6_rule": {
+    "variant": "P24-R6",
+    "config": {
+      "peak": 30,
+      "tail": 0.0,
+      "excursion_weight": 1.0,
+      "strength": 0.5
+    },
+    "coefficients": [
+      -0.11010503307318807,
+      0.18039699016664326,
+      0.11121142577699693,
+      0.08647847670528913
+    ]
+  },
+  "population": 3950,
+  "common_evaluator": "A0",
+  "historical_only_priors": true,
+  "bolus_policy_sha256": "922771c2d9b096deeee19b9f0017929da2a98132809f4e46b7827d28a036d901"
+}

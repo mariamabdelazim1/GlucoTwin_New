@@ -1,0 +1,15 @@
+model,metric,max_abs_episode_delta,mean_patient_delta
+recorded,time_in_range_pct,0.0,0.0
+recorded,below_70_pct,0.0,0.0
+recorded,below_54_pct,0.0,0.0
+recorded,above_180_pct,0.0,0.0
+recorded,above_250_pct,0.0,0.0
+recorded,mean_glucose_mg_dl,0.00012869012087435294,1.4809677206064732e-05
+recorded,total_bolus_u,1.8074035637027919e-06,1.5474113993919895e-09
+A0,time_in_range_pct,0.0,0.0
+A0,below_70_pct,0.0,0.0
+A0,below_54_pct,0.0,0.0
+A0,above_180_pct,0.0,0.0
+A0,above_250_pct,0.0,0.0
+A0,mean_glucose_mg_dl,0.0001488398048934414,1.5010288143345762e-05
+A0,total_bolus_u,0.0,0.0

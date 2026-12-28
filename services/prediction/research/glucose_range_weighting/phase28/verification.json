@@ -1,0 +1,24 @@
+{
+  "pytest_command": "python -m pytest -q tests ../../tests",
+  "tests_passed": 293,
+  "tests_failed": 0,
+  "elapsed_seconds": 44.11,
+  "full_a0_matched_pairs": 3949,
+  "archive_metric_reproduction": "all 5 range percentages and total optimized bolus exactly match each of 3949 archived pairs",
+  "source_commit_at_execution": "83bbd703736af9888f1a3ff665ba8b73621cd8f4",
+  "exploratory_only": true,
+  "archive_interval_parity": {
+    "recorded": {
+      "complete_episodes": 3949,
+      "interval_dose_exact_match_float32": true,
+      "glucose_max_abs_difference_mg_dl": 0.000371787766084708,
+      "glucose_mean_abs_difference_mg_dl": 2.827427903238707e-05
+    },
+    "A0": {
+      "complete_episodes": 3950,
+      "interval_dose_exact_match_float32": true,
+      "glucose_max_abs_difference_mg_dl": 0.00041366959300148665,
+      "glucose_mean_abs_difference_mg_dl": 3.013590523233174e-05
+    }
+  }
+}
