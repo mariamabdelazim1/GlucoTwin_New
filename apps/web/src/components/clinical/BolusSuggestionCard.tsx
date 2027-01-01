@@ -32,10 +32,21 @@ const suggestionStates = {
   },
 } as const;
 
-export function BolusSuggestionCard({ initialState = 'meal' }: { initialState?: BolusSuggestionDemoState }) {
+export function BolusSuggestionCard({ initialState = 'meal', preview = false }: { initialState?: BolusSuggestionDemoState; preview?: boolean }) {
   const [demoState, setDemoState] = useState<BolusSuggestionDemoState>(initialState);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const suggestion = suggestionStates[demoState];
+
+  if (!preview) return (
+    <section className="surface min-w-0 overflow-hidden p-5" aria-labelledby="bolus-recommendation-title">
+      <h2 id="bolus-recommendation-title" className="flex items-center gap-2 text-xl font-semibold">
+        <Calculator size={20} aria-hidden="true" /> Bolus Recommendation
+      </h2>
+      <p className="mt-4 text-lg font-semibold text-clinical-muted" role="status">Recommendations unavailable</p>
+      <p className="mt-2 text-sm text-clinical-muted">Automatic bolus recommendations are not connected to the live service. No insulin dose has been calculated.</p>
+      <p className="mt-2 text-sm text-clinical-muted">You can still view sensor readings and record insulin that has already been administered.</p>
+    </section>
+  );
 
   return (
     <section className="surface min-w-0 overflow-hidden p-5" aria-labelledby="bolus-recommendation-title">

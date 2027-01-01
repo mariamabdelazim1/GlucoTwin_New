@@ -30,6 +30,7 @@ import type { GlucoseEntry } from './utils/sync';
 import { retryDecision } from './utils/syncState';
 import { mergePublicDoctors, sanitizeStoredAccounts } from './utils/accountState';
 import { AssignmentDecisionError, confirmAssignmentDecision } from './utils/assignmentState';
+import { withSensorReading } from './utils/sensorReadings';
 
 type Session = { id: string; role: Role };
 type AssignmentAction = { state: 'pending' | 'success' | 'error'; message: string };
@@ -81,7 +82,7 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
   }, [location.pathname]);
   const acceptedPatientSlugs = assignments.filter((item) => item.doctorId === session.id && item.status === 'accepted').map((item) => item.patientId);
   const patientRequests = assignments.filter((item) => item.doctorId === session.id && item.status === 'pending').map((item) => item.patientId);
-  const currentPatient = account?.role === 'patient' ? patientRecord(account.id, account.patientProfile) : undefined;
+  const currentPatient = account?.role === 'patient' ? allPatients.find(patient => patient.slug === account.id) ?? patientRecord(account.id, account.patientProfile) : undefined;
   const currentAssignment = assignments.find((item) => item.patientId === account?.id && item.doctorId === account?.patientProfile?.selectedDoctorId);
   const selectedDoctor = accounts.find((item) => item.id === account?.patientProfile?.selectedDoctorId);
   const doctorName = selectedDoctor?.doctorProfile?.fullName || 'your doctor';
@@ -93,8 +94,8 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
       <TopHeader title={title} role={role} account={account} />
       <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-6">{syncError && role !== 'admin' ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{syncError}</div> : null}{directoryError ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{directoryError}</div> : null}<Routes>
         <Route path="/dashboard" element={<RoleOnly role={role} allowed={['doctor']}><Dashboard doctorId={session.id} doctorName={account?.doctorProfile?.fullName || 'Doctor'} patientRecords={allPatients} foodEntries={foodEntries} bolusEntries={bolusEntries} messages={messages} acceptedPatientSlugs={acceptedPatientSlugs} patientRequests={patientRequests} assignmentActions={assignmentActions} onAcceptPatient={(id) => onAssignmentDecision(id, 'accepted')} onDeclinePatient={(id) => onAssignmentDecision(id, 'declined')} /></RoleOnly>} />
-        <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard forecastEnabled={forecastEnabled} patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
-        <Route path="/patient/food" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard focusFood patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
+        <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard forecastEnabled={forecastEnabled} patient={currentPatient} glucoseEntries={glucoseEntries} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
+        <Route path="/patient/food" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard focusFood patient={currentPatient} glucoseEntries={glucoseEntries} doctorName={doctorName} assignmentStatus={currentAssignment?.status || 'pending'} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
         <Route path="/patient/doctors" element={<RoleOnly role={role} allowed={['patient']}><Doctors accounts={accounts} ratings={ratings} patientAccount={account} assignmentStatus={currentAssignment?.status} onChoose={onRequestDoctor} onRate={(score) => {
           if (!account?.patientProfile) return;
           const patientId = account.id;
@@ -261,7 +262,7 @@ export default function App() {
   const allPatients = [
     ...patients.map((patient) => { const matching = accounts.find((item) => item.id === patient.slug && item.role === 'patient'); return matching ? patientRecord(matching.id, matching.patientProfile) : patient; }),
     ...accounts.filter((item) => item.role === 'patient' && !patients.some((patient) => patient.slug === item.id)).map((item) => patientRecord(item.id, item.patientProfile)),
-  ];
+  ].map(patient => withSensorReading(patient, glucoseEntries));
   const patientProfiles = Object.fromEntries(accounts.filter((item) => item.patientProfile).map((item) => [item.id, item.patientProfile!])) as Record<string, PatientProfile>;
   const visibleMessages = messages.filter((message) => !['m1', 'm2'].includes(message.id)).map((message) => message.doctorId ? message : { ...message, doctorId: patientProfiles[message.patientSlug]?.selectedDoctorId || 'DR-001' });
   const visibleFood = foodEntries;

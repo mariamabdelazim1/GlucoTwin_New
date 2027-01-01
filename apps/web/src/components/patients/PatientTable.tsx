@@ -3,6 +3,7 @@ import type { Patient } from '../../types';
 import { GlucoseValue } from '../clinical/GlucoseValue';
 import { PatientStatusBadge } from '../clinical/PatientStatusBadge';
 import { TrendIndicator } from '../clinical/TrendIndicator';
+import { formatSensorTimestamp, sensorStaleAfterMs } from '../../utils/sensorReadings';
 
 export function PatientTable({ patients, compact = false, showDiabetesType = true }: { patients: Patient[]; compact?: boolean; showDiabetesType?: boolean }) {
   return (
@@ -28,12 +29,12 @@ export function PatientTable({ patients, compact = false, showDiabetesType = tru
                 <Link className="focus-ring rounded-sm hover:text-clinical-primary" to={`/patients/${patient.slug}`}>{patient.name}</Link>
               </td>
               {!compact && showDiabetesType ? <td className="px-4 py-3 text-clinical-muted">{patient.diabetesType}</td> : null}
-              <td className="px-4 py-3">{patient.usesCgm ? <GlucoseValue value={patient.currentGlucose} /> : <span className="text-clinical-muted">No CGM</span>}</td>
-              <td className="px-4 py-3">{patient.usesCgm ? <TrendIndicator trend={patient.trend} /> : <span className="text-clinical-muted">--</span>}</td>
-              <td className="px-4 py-3">{patient.usesCgm ? `${patient.timeInRange}%` : '--'}</td>
-              {!compact ? <td className="px-4 py-3">{patient.usesCgm ? `${patient.averageGlucose} mg/dL` : '--'}</td> : null}
-              <td className="px-4 py-3 text-clinical-muted">{patient.lastReading}</td>
-              <td className="px-4 py-3"><PatientStatusBadge status={patient.status} /></td>
+              <td className="px-4 py-3">{patient.sensorReading ? <GlucoseValue value={patient.sensorReading.value} /> : patient.usesCgm ? <GlucoseValue value={patient.currentGlucose} /> : <span className="text-clinical-muted">No CGM</span>}</td>
+              <td className="px-4 py-3">{!patient.sensorReading && patient.usesCgm ? <TrendIndicator trend={patient.trend} /> : <span className="text-clinical-muted">--</span>}</td>
+              <td className="px-4 py-3">{!patient.sensorReading && patient.usesCgm ? `${patient.timeInRange}%` : '--'}</td>
+              {!compact ? <td className="px-4 py-3">{!patient.sensorReading && patient.usesCgm ? `${patient.averageGlucose} mg/dL` : '--'}</td> : null}
+              <td className="px-4 py-3 text-clinical-muted">{patient.sensorReading ? formatSensorTimestamp(patient.sensorReading.recordedAt) : patient.lastReading}</td>
+              <td className="px-4 py-3">{patient.sensorReading ? <span>{Date.now() - Date.parse(patient.sensorReading.recordedAt) >= sensorStaleAfterMs ? 'Stale reading' : 'Sensor reading'}</span> : <PatientStatusBadge status={patient.status} />}</td>
               <td className="px-4 py-3">
                 <Link className="focus-ring rounded-md border border-clinical-border px-3 py-1.5 text-xs font-semibold text-clinical-primary hover:bg-clinical-secondary" to={`/patients/${patient.slug}`}>
                   View Patient

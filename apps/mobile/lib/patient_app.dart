@@ -2279,6 +2279,7 @@ class _PatientPortalState extends State<PatientPortal>
 
   Widget _linxConnectionPanel(Map? connection) {
     final lastUpload = connection?['lastUploadAt'];
+    final uploadUrl = widget.snapshot['linxUpload']?['uploadUrl'] as String?;
     return _panel('LinX CGM', Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (connection == null)
         _empty('Connect LinX to import your sensor readings.')
@@ -2286,6 +2287,8 @@ class _PatientPortalState extends State<PatientPortal>
         _empty('Waiting for the first upload from LinX.')
       else
         _empty('Last upload ${formatClinicalDateTime(lastUpload)}'),
+      if (connection != null && uploadUrl != null && uploadUrl.isNotEmpty)
+        _copyLinxField(context, 'URL', uploadUrl),
       if (linxError != null) _empty(linxError!),
       Wrap(spacing: 8, children: [
         OutlinedButton(

@@ -32,11 +32,14 @@ class _ProfileTestApi extends SyncApi {
 }
 
 class _LinxTestApi extends _ProfileTestApi {
+  int connectionRequests = 0;
+
   @override
   Future<JsonMap> request(String path,
       {String method = 'GET', JsonMap? data, String? bearerToken}) async {
     expect(path, 'cgm/linx');
     expect(method, 'POST');
+    connectionRequests++;
     return {
       'uploadUrl': 'https://linx.example.test',
       'apiSecret': 'test-only-upload-secret',
@@ -241,6 +244,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('test-only-upload-secret'), findsNothing);
     expect(refreshed, isTrue);
+  });
+
+  testWidgets('Existing LinX connection shows its URL without replacing the secret',
+      (tester) async {
+    final api = _LinxTestApi();
+    await tester.pumpWidget(MaterialApp(
+      home: PatientPortal(
+        api: api,
+        account: const {'id': 'p1', 'patientProfile': {'fullName': 'Patient'}},
+        snapshot: const {
+          'linxUpload': {
+            'enabled': true,
+            'uploadUrl': 'https://hosted-upload.example.test',
+            'connection': {'createdAt': '2026-12-31T12:00:00Z'},
+          },
+        },
+        error: null,
+        onRefresh: () async {},
+        onLocalChange: () async {},
+        onAccountUpdated: (_) async {},
+        onSignOut: () async {},
+      ),
+    ));
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('https://hosted-upload.example.test'), findsOneWidget);
+    expect(find.byTooltip('Copy URL'), findsOneWidget);
+    expect(find.text('Replace upload secret'), findsOneWidget);
+    expect(find.textContaining('test-only-upload-secret'), findsNothing);
+    expect(api.connectionRequests, 0);
   });
 
   testWidgets('Live forecast displays the model version returned by the API',

@@ -14,6 +14,8 @@ import { CGMChart } from '../components/charts/CGMChart';
 import { DigitalTwinChart } from '../components/charts/DigitalTwinChart';
 import type { BolusEntry, FoodEntry, Patient, PatientProfile } from '../types';
 import type { GlucoseEntry } from '../utils/sync';
+import { LiveCgmPanel } from '../components/clinical/LiveCgmPanel';
+import { sensorReadings } from '../utils/sensorReadings';
 
 export function PatientDetails({ foodEntries, bolusEntries, glucoseEntries, acceptedPatientSlugs, patientRecords, patientProfiles }: { foodEntries: FoodEntry[]; bolusEntries: BolusEntry[]; glucoseEntries: GlucoseEntry[]; acceptedPatientSlugs: string[]; patientRecords: Patient[]; patientProfiles: Record<string, PatientProfile> }) {
   const { slug } = useParams();
@@ -21,7 +23,8 @@ export function PatientDetails({ foodEntries, bolusEntries, glucoseEntries, acce
   const profile = patientProfiles[patient.slug];
   const patientFood = foodEntries.filter((entry) => entry.patientSlug === patient.slug);
   const patientBolus = bolusEntries.filter((entry) => entry.patientSlug === patient.slug);
-  const patientGlucose = glucoseEntries.filter((entry) => entry.patientSlug === patient.slug).sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
+  const readings = sensorReadings(glucoseEntries, patient.slug);
+  const patientGlucose = glucoseEntries.filter((entry) => entry.patientSlug === patient.slug && entry.source !== 'cgm' && entry.sourceProvider !== 'nightscout').sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
   const [range, setRange] = useState('24H');
   const [tab, setTab] = useState<'Basal' | 'Bolus'>('Basal');
   const [notes, setNotes] = useState(['Reviewed lunch-time elevation; asked patient to confirm carbohydrate estimate.', 'Nocturnal glucose stable across previous three nights.']);
@@ -37,13 +40,14 @@ export function PatientDetails({ foodEntries, bolusEntries, glucoseEntries, acce
     { icon: CalendarDays, text: 'Digital twin prediction generated', time: '4 hr ago' },
   ];
   if (!slug || !acceptedPatientSlugs.includes(slug)) return <Navigate to="/patients" replace />;
-  if (!patient.usesCgm) return <>
+  if (!patient.usesCgm || readings.length > 0) return <>
     <Link to="/patients" className="focus-ring mb-5 inline-flex items-center gap-2 text-sm font-semibold text-clinical-primary"><ChevronLeft size={17} /> Back to patients</Link>
-    <PageHeader title={patient.name} subtitle="Patient registration and manually entered records." />
+    <PageHeader title={patient.name} subtitle={readings.length ? 'Patient records and sensor glucose readings.' : 'Patient registration and manually entered records.'} />
+    {readings.length ? <div className="mb-6"><LiveCgmPanel readings={readings} /></div> : null}
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="surface p-5"><h2 className="text-lg font-semibold">Health information</h2><dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         {([['Age', profile?.age], ['Weight', profile?.weight ? `${profile.weight} kg` : ''], ['Height', profile?.height ? `${profile.height} cm` : ''], ['Diabetes type', profile?.diabetesType], ['Diagnosis year', profile?.diagnosisYear], ['Insulin plan', profile?.insulinPlan], ['Medications', profile?.medications], ['Allergies', profile?.allergies], ['Emergency contact', profile?.emergencyContact]] as const).map(([label, value]) => <div key={label}><dt className="text-clinical-muted">{label}</dt><dd className="font-semibold">{value || 'Not provided'}</dd></div>)}
-      </dl><p className="mt-5 text-sm text-clinical-muted">No CGM readings are connected for this patient.</p><Link to={`/messages?patient=${patient.slug}`} className="focus-ring mt-4 inline-flex items-center gap-2 rounded-md bg-clinical-primary px-4 py-2 text-sm font-semibold text-white"><MessageSquare size={17} /> Message patient</Link></section>
+      </dl>{!readings.length ? <p className="mt-5 text-sm text-clinical-muted">No CGM readings are connected for this patient.</p> : null}<Link to={`/messages?patient=${patient.slug}`} className="focus-ring mt-4 inline-flex items-center gap-2 rounded-md bg-clinical-primary px-4 py-2 text-sm font-semibold text-white"><MessageSquare size={17} /> Message patient</Link></section>
       <section className="surface p-5"><h2 className="text-lg font-semibold">Food log</h2><div className="mt-4 space-y-3 text-sm">{patientFood.length ? patientFood.map((entry) => <div key={entry.id} className="border-b border-clinical-border pb-3"><strong>{entry.meal}</strong> · {entry.time}<p>{entry.items} · {entry.carbs} carbs</p></div>) : <p className="text-clinical-muted">No food logged yet.</p>}</div></section>
       <section className="surface p-5 lg:col-span-2"><h2 className="text-lg font-semibold">Manual bolus log</h2><div className="mt-4 space-y-3 text-sm">{patientBolus.length ? patientBolus.map((entry) => <div key={entry.id} className="border-b border-clinical-border pb-3"><strong>{entry.meal}</strong> · {entry.time}<p>{entry.recorded} · Carbs: {entry.carbs || 'Not provided'}</p></div>) : <p className="text-clinical-muted">No bolus logged yet.</p>}</div></section>
       <section className="surface p-5 lg:col-span-2"><h2 className="text-lg font-semibold">Manual glucose readings</h2><div className="mt-4 flex flex-wrap gap-3 text-sm">{patientGlucose.length ? patientGlucose.map((entry) => <div key={entry.id} className="rounded-md border border-clinical-border px-3 py-2"><strong>{entry.value} mg/dL</strong><span className="ml-2 text-clinical-muted">{entry.time}</span></div>) : <p className="text-clinical-muted">No manual readings yet.</p>}</div></section>

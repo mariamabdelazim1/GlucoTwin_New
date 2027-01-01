@@ -19,6 +19,11 @@ export interface Patient {
   doctor: string;
   cgmStatus: 'Connected' | 'Intermittent' | 'Offline';
   lastActive: string;
+  sensorReading?: {
+    value: number;
+    recordedAt: string;
+    provider: 'LinX' | 'Nightscout' | 'CGM';
+  };
 }
 
 export interface PatientProfile {

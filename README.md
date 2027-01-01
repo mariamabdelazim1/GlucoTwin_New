@@ -83,7 +83,16 @@ To open the React website as well, start Vite in another terminal at the reposit
 npm --workspace apps/web run dev -- --host 127.0.0.1 --port 5174
 ```
 
-Open [the React website](http://127.0.0.1:5174). Its Vite server proxies API requests to port `8787`.
+Open [the React website](http://127.0.0.1:5174). Its Vite development and preview
+servers proxy `/api` requests to the hosted Oracle backend at
+`https://api.92-6-26-54.sslip.io`. Sign in again when switching from a local API
+session to Oracle. To use the local development API instead, explicitly override
+the proxy target when starting Vite:
+
+```bash
+GLUCOTWIN_API_PROXY_TARGET=http://127.0.0.1:8787 \
+  npm --workspace apps/web run dev -- --host 127.0.0.1 --port 5174
+```
 
 ### Start the LinX upload connection
 

@@ -1,0 +1,13 @@
+[Unit]
+Description=Allow GlucoTwin HTTP and HTTPS on the host firewall
+After=network-online.target netfilter-persistent.service
+Wants=network-online.target
+Before=glucotwin-stack.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/glucotwin/deploy/firewall.sh
+
+[Install]
+WantedBy=multi-user.target

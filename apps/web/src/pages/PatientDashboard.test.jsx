@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import React, { useState } from 'react';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, test, vi } from 'vitest';
 import { formatLocalDateTime, PatientDashboard } from './PatientDashboard';
@@ -12,11 +12,11 @@ const meals = [
   { id: 'legacy-meal', patientSlug: 'p1', patient: 'Synthetic Patient', time: '18:00', meal: 'Snack', items: 'Fruit', carbs: '12g', impact: 'Recorded', status: 'Reviewed' },
 ];
 
-function Harness({ initialFood = meals, initialBolus = [], focusFood = false, activePatient = patient, forecastEnabled = false }) {
+function Harness({ initialFood = meals, initialBolus = [], focusFood = false, activePatient = patient, forecastEnabled = false, glucoseEntries = [] }) {
   const [bolus, setBolus] = useState(initialBolus);
   const [food, setFood] = useState(initialFood);
   return <MemoryRouter>
-    <PatientDashboard forecastEnabled={forecastEnabled} focusFood={focusFood} patient={activePatient} doctorName="Doctor" assignmentStatus="accepted" foodEntries={food} setFoodEntries={setFood} bolusEntries={bolus} setBolusEntries={setBolus} />
+    <PatientDashboard forecastEnabled={forecastEnabled} focusFood={focusFood} patient={activePatient} glucoseEntries={glucoseEntries} doctorName="Doctor" assignmentStatus="accepted" foodEntries={food} setFoodEntries={setFood} bolusEntries={bolus} setBolusEntries={setBolus} />
     <output data-testid="bolus-state">{JSON.stringify(bolus)}</output>
     <output data-testid="food-state">{JSON.stringify(food)}</output>
   </MemoryRouter>;
@@ -104,8 +104,43 @@ test('no-CGM and previously removed dashboard sections remain unchanged', () => 
   expect(screen.queryByText('Care-team messages')).toBeNull();
 });
 
+test('real LinX readings appear for a non-demo patient and update with a new snapshot', () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2027-01-01T12:00:00Z'));
+  const readings = [
+    { id: 'sensor-1', patientSlug: 'p1', source: 'cgm', sourceProvider: 'nightscout', uploadSource: 'linx', recordedAt: '2027-01-01T11:59:00Z', value: 157 },
+    { id: 'manual', patientSlug: 'p1', source: 'manual', recordedAt: '2027-01-01T12:00:00Z', value: 299 },
+    { id: 'other', patientSlug: 'p2', source: 'cgm', recordedAt: '2027-01-01T12:00:00Z', value: 399 },
+  ];
+  const view = render(<Harness glucoseEntries={readings} />);
+  expect(screen.getByRole('heading', { name: 'CGM readings · LinX' })).toBeTruthy();
+  expect(screen.getByText('157 mg/dL')).toBeTruthy();
+  expect(screen.queryByText('No CGM connected yet')).toBeNull();
+  expect(screen.queryByText('299 mg/dL')).toBeNull();
+  expect(screen.queryByText('399 mg/dL')).toBeNull();
+  expect(screen.queryByText('Last reading is at least 15 minutes old.')).toBeNull();
+  expect(document.querySelector('time[datetime="2027-01-01T11:59:00Z"]')).toBeTruthy();
+  view.rerender(<Harness glucoseEntries={[...readings, { ...readings[0], id: 'sensor-2', recordedAt: '2027-01-01T12:00:00Z', value: 163 }]} />);
+  expect(screen.getByText('163 mg/dL')).toBeTruthy();
+  expect(screen.queryByText('157 mg/dL')).toBeNull();
+  act(() => vi.advanceTimersByTime(15 * 60_000));
+  expect(screen.getByText('Last reading is at least 15 minutes old.')).toBeTruthy();
+});
+
+test('historical sensor values stay visible with their timestamp and stale warning', () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2027-01-01T12:00:00Z'));
+  render(<Harness glucoseEntries={[
+    { id: 'old', patientSlug: 'p1', source: 'cgm', uploadSource: 'linx', recordedAt: '2026-12-31T12:00:00Z', value: 171 },
+  ]} />);
+  expect(screen.getByText('171 mg/dL')).toBeTruthy();
+  expect(screen.getByText('Last reading is at least 15 minutes old.')).toBeTruthy();
+  expect(document.querySelector('time[datetime="2026-12-31T12:00:00Z"]')).toBeTruthy();
+  expect(screen.queryByText(/Sensor readings over the last 3 hours/)).toBeNull();
+});
+
 test('bolus recommendation prototype switches demo states and reveals matching sample inputs', () => {
-  render(<Harness />);
+  render(<Harness activePatient={{ ...patient, slug: 'omar-hassan' }} />);
 
   expect(screen.getByRole('heading', { name: 'Bolus Recommendation' })).toBeTruthy();
   expect(screen.getByText('Meal bolus estimate')).toBeTruthy();
@@ -122,6 +157,20 @@ test('bolus recommendation prototype switches demo states and reveals matching s
   expect(screen.getByText('214 mg/dL · Sample reading at 23:00')).toBeTruthy();
   expect(screen.getByText('70–180 mg/dL')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'High glucose' }).getAttribute('aria-pressed')).toBe('true');
+});
+
+test('high live glucose does not show fabricated bolus recommendations or sample inputs', () => {
+  render(<Harness glucoseEntries={[
+    { id: 'sensor-high', patientSlug: 'p1', source: 'cgm', uploadSource: 'linx', recordedAt: new Date().toISOString(), value: 225 },
+  ]} />);
+  expect(screen.getByText('225 mg/dL')).toBeTruthy();
+  expect(screen.getByText('Recommendations unavailable')).toBeTruthy();
+  expect(screen.getByText(/No insulin dose has been calculated/)).toBeTruthy();
+  expect(screen.queryByText('Lunch · 45 g carbs')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'High glucose' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Review details' })).toBeNull();
+  expect(screen.queryByLabelText('Dose unavailable')).toBeNull();
+  expect(screen.getByRole('heading', { name: 'Manual bolus log' })).toBeTruthy();
 });
 
 test('Food Log route renders only the two log sections before and after new entries', () => {

@@ -194,7 +194,7 @@ const server = createServer(async (req, res) => {
         result.nightscout = nightscout.sync.status;
       }
       if (linxUrl && user.role === 'patient') {
-        result.linxUpload = { enabled: true, connection: await linxConnection(pool, user.id) };
+        result.linxUpload = { enabled: true, uploadUrl: linxUrl, connection: await linxConnection(pool, user.id) };
       }
       result.demo = user.role === 'patient' && user.id === demoPatient.patientId
         ? { synthetic: true, summary: demoPatient.summary, cgm: demoPatient.cgm, forecast: demoPatient.forecast, forecastSnapshots: demoPatient.forecastSnapshots }

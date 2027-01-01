@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up GlucoTwin PostgreSQL
+Requires=glucotwin-stack.service
+After=glucotwin-stack.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/glucotwin/deploy/backup.sh
+UMask=0077

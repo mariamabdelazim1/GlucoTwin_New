@@ -9,6 +9,9 @@ export interface GlucoseEntry {
   value: number;
   time: string;
   recordedAt: string;
+  source?: 'manual' | 'cgm' | 'demo' | 'imported';
+  sourceProvider?: string | null;
+  uploadSource?: string;
   syncState?: 'pending' | 'synced' | 'conflict' | 'failed';
   syncAttempts?: number;
   syncNextAttemptAt?: number;

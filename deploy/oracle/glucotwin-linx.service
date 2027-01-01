@@ -1,0 +1,26 @@
+[Unit]
+Description=GlucoTwin restricted LinX upload receiver
+Requires=glucotwin-api.service
+After=glucotwin-api.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=glucotwin
+Group=glucotwin
+WorkingDirectory=/opt/glucotwin/source
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/glucotwin/api.env
+ExecStart=/usr/local/bin/node services/api/scripts/linx-tunnel-proxy.mjs
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -225,6 +225,9 @@ describe.skipIf(!enabled)('React synchronization against PostgreSQL', () => {
     const baselineId = `initial-snapshot-${patient.id}`;
     await pool.query(`INSERT INTO insulin_doses(id,patient_id,administered_at,administered_units,decision_source,legacy_payload)
       VALUES($1,$2,$3,1.1,'user_decided','{}')`, [baselineId, patient.id, new Date().toISOString()]);
+    const sensorOrigin = Date.now() - 60_000;
+    await pool.query(`INSERT INTO glucose_readings(id,patient_id,measured_at,glucose_mg_dl,source,legacy_payload)
+      VALUES($1,$2,$3,157,'cgm',$4)`, [`initial-cgm-${patient.id}`, patient.id, new Date(sensorOrigin).toISOString(), JSON.stringify({ uploadSource: 'linx' })]);
     window.history.pushState({}, '', '/login/patient');
     render(<BrowserRouter><App /></BrowserRouter>);
 
@@ -250,6 +253,9 @@ describe.skipIf(!enabled)('React synchronization against PostgreSQL', () => {
     await eventually('the initial snapshot response to return successfully', () => expect(phases.snapshotResponseStatus).toBe(200));
     await eventually('the initial snapshot response JSON to be consumed', () => expect(phases.snapshotResponsesParsed).toBe(1));
     await eventually('React to render the initial snapshot reading', () => expect(screen.getByText('1.1 U')).toBeTruthy());
+    await eventually('React to render the actual CGM reading for a non-demo patient', () => expect(screen.getByText('157 mg/dL')).toBeTruthy());
+    expect(screen.getByRole('heading', { name: 'CGM readings · LinX' })).toBeTruthy();
+    expect(screen.queryByText('No CGM connected yet')).toBeNull();
     await eventually('the polling interval to be registered', () => expect(typeof pollingInterval).toBe('function'));
     expect(phases.bolusPosts).toBe(0);
 
@@ -266,11 +272,15 @@ describe.skipIf(!enabled)('React synchronization against PostgreSQL', () => {
       const markerId = `poll-${poll}-${patient.id}`;
       await pool.query(`INSERT INTO insulin_doses(id,patient_id,administered_at,administered_units,decision_source,legacy_payload)
         VALUES($1,$2,$3,$4,'user_decided','{}')`, [markerId, patient.id, new Date(Date.now() + (poll + 1) * 1000).toISOString(), markerValue]);
+      const sensorValue = 161 + poll;
+      await pool.query(`INSERT INTO glucose_readings(id,patient_id,measured_at,glucose_mg_dl,source,legacy_payload)
+        VALUES($1,$2,$3,$4,'cgm',$5)`, [`cgm-${markerId}`, patient.id, new Date(sensorOrigin + (poll + 1) * 1000).toISOString(), sensorValue, JSON.stringify({ uploadSource: 'linx' })]);
       const expectedSnapshots = poll + 2;
       await act(async () => { await pollingInterval(); });
       await eventually(`poll ${poll + 1} snapshot request to start`, () => expect(phases.snapshotRequestsStarted).toBe(expectedSnapshots));
       await eventually(`poll ${poll + 1} snapshot response JSON to be consumed`, () => expect(phases.snapshotResponsesParsed).toBe(expectedSnapshots));
       await eventually(`React to apply poll ${poll + 1}`, () => expect(screen.getByText(`${markerValue} U`)).toBeTruthy());
+      await eventually(`React to refresh CGM after poll ${poll + 1}`, () => expect(screen.getByText(`${sensorValue} mg/dL`)).toBeTruthy());
       await eventually(`poll ${poll + 1} to leave the acknowledged upload out of the pending queue`, () => {
         const stored = JSON.parse(localStorage.getItem('ddt.bolus.v1')).find((item) => item.id === uploadedId);
         expect(stored).toBeTruthy();

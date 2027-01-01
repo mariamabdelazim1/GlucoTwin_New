@@ -7,11 +7,13 @@ import { DigitalTwinChart } from '../components/charts/DigitalTwinChart';
 import { BolusSuggestionCard } from '../components/clinical/BolusSuggestionCard';
 import { GlucoseValue } from '../components/clinical/GlucoseValue';
 import { TrendIndicator } from '../components/clinical/TrendIndicator';
+import { LiveCgmPanel } from '../components/clinical/LiveCgmPanel';
 import { MetricCard } from '../components/ui/MetricCard';
 import { PageHeader } from '../components/ui/PageHeader';
 import type { BolusEntry, FoodEntry, Patient } from '../types';
 import { generateGlucoseForecast, updateMeal } from '../utils/sync';
-import type { GlucoseForecast } from '../utils/sync';
+import type { GlucoseEntry, GlucoseForecast } from '../utils/sync';
+import { sensorReadings } from '../utils/sensorReadings';
 
 const timestampValue = (instant?: string | null) => {
   if (!instant) return null;
@@ -116,6 +118,7 @@ export function PatientDashboard({
   focusFood = false,
   forecastEnabled = false,
   patient,
+  glucoseEntries = [],
   doctorName,
   assignmentStatus,
   foodEntries,
@@ -126,6 +129,7 @@ export function PatientDashboard({
   focusFood?: boolean;
   forecastEnabled?: boolean;
   patient: Patient;
+  glucoseEntries?: GlucoseEntry[];
   doctorName: string;
   assignmentStatus: 'pending' | 'accepted' | 'declined';
   foodEntries: FoodEntry[];
@@ -133,6 +137,9 @@ export function PatientDashboard({
   bolusEntries: BolusEntry[];
   setBolusEntries: Dispatch<SetStateAction<BolusEntry[]>>;
 }) {
+  const readings = sensorReadings(glucoseEntries, patient.slug);
+  const hasSensorReadings = readings.length > 0;
+  const showDemo = patient.slug === 'omar-hassan' && !hasSensorReadings;
   const patientFood = foodEntries
     .filter((entry) => entry.patientSlug === patient.slug)
     .sort((left, right) => descendingTimestamp(foodInstant(left), foodInstant(right)));
@@ -217,10 +224,10 @@ export function PatientDashboard({
   return (
     <div className="patient-dashboard-content">
       {!focusFood ? <>
-        <PageHeader title={`Welcome, ${patient.name}`} subtitle={patient.usesCgm ? 'Your glucose, forecast, food, and insulin records in one place.' : 'Your food and insulin records in one place.'} />
-        {patient.slug === 'omar-hassan' ? <div role="status" className="mb-5 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Demo patient: sample CGM readings, forecasts, and historical logs. This is not a live sensor feed.</div> : null}
+        <PageHeader title={`Welcome, ${patient.name}`} subtitle={patient.usesCgm || hasSensorReadings ? 'Your glucose, forecast, food, and insulin records in one place.' : 'Your food and insulin records in one place.'} />
+        {showDemo ? <div role="status" className="mb-5 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Demo patient: sample CGM readings, forecasts, and historical logs. This is not a live sensor feed.</div> : null}
         {assignmentStatus !== 'accepted' ? <div className="surface mb-6 p-4 text-sm"><strong>Doctor request {assignmentStatus}</strong><p className="mt-1 text-clinical-muted">{doctorName} will appear here after accepting your request. You can still record food and insulin.</p></div> : null}
-        {patient.usesCgm ? (
+        {hasSensorReadings ? <LiveCgmPanel readings={readings} /> : patient.usesCgm ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard blue label="Current Glucose" value={`${patient.currentGlucose} mg/dL`} sub={patient.status} />
           <MetricCard blue label="Trend" value={patient.trend} sub="Latest CGM direction" />
@@ -269,8 +276,8 @@ export function PatientDashboard({
         </aside>
 
         <div className={focusFood ? 'patient-log-items' : 'space-y-6'}>
-          {!focusFood && forecastEnabled && patient.slug !== 'omar-hassan' ? <LiveGlucoseForecast key={patient.slug} /> : null}
-          {!focusFood ? <div className="patient-log-recommendation"><BolusSuggestionCard /></div> : null}
+          {!focusFood && forecastEnabled && !showDemo ? <LiveGlucoseForecast key={patient.slug} /> : null}
+          {!focusFood ? <div className="patient-log-recommendation"><BolusSuggestionCard preview={showDemo} /></div> : null}
           <section className="patient-log-bolus surface min-w-0 overflow-hidden p-5">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Syringe size={20} /> Manual bolus log</h2>
             <div className="patient-bolus-controls mt-4 grid min-w-0 gap-3">
@@ -287,7 +294,7 @@ export function PatientDashboard({
               ))}
             </div>
           </section>
-          {!focusFood && patient.usesCgm && patient.slug === 'omar-hassan' ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
+          {!focusFood && patient.usesCgm && showDemo ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-xl font-semibold"><TrendingUp size={20} /> Predicted Glucose</h2>
               <span className="text-sm font-semibold text-clinical-muted">Simulated digital twin</span>
@@ -303,14 +310,14 @@ export function PatientDashboard({
               ))}
             </div>
           </section> : null}
-          {!focusFood && patient.usesCgm && patient.slug === 'omar-hassan' ? <section className="patient-log-monitoring surface p-5">
+          {!focusFood && patient.usesCgm && showDemo ? <section className="patient-log-monitoring surface p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-xl font-semibold"><Activity size={20} /> CGM Graph</h2>
               <div className="text-sm"><GlucoseValue value={patient.currentGlucose} /> <span className="ml-2"><TrendIndicator trend={patient.trend} /></span></div>
             </div>
             <CGMChart blue data={cgmReadings} />
           </section> : null}
-          {!focusFood && patient.usesCgm && patient.slug === 'omar-hassan' ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
+          {!focusFood && patient.usesCgm && showDemo ? <section className="patient-log-monitoring surface min-w-0 overflow-hidden p-5">
             <h2 className="text-xl font-semibold">Digital Twin Forecast Graph</h2>
             <DigitalTwinChart blue data={digitalTwinForecast} />
           </section> : null}

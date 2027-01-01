@@ -58,7 +58,27 @@ database instead.
 
 ## Run
 
-From the repository root, start the isolated API, then run the iOS app:
+The app defaults to the Oracle backend at
+`https://api.92-6-26-54.sslip.io`. No `API_BASE_URL` argument is needed for the
+hosted backend. For the browser client, use the origin allowed by the backend:
+
+```sh
+cd apps/mobile
+flutter run -d chrome --web-hostname 127.0.0.1 --web-port 5173
+```
+
+For iOS or Android, run `flutter run -d <device-id>`. Fully restart/rebuild an
+already-running app after changing the backend URL. Sign in again when switching
+from the local database to the hosted backend.
+
+The LinX connection dialog displays the upload URL supplied by the backend.
+Existing connections also show that URL in Profile → LinX CGM, where it can be
+copied without replacing the upload secret. Oracle advertises
+`https://linx.92-6-26-54.sslip.io`. Public HTTPS requires the Oracle ingress rules
+for TCP 80 and 443 to be open and trusted certificates to be issued.
+
+To use a local development backend instead, start the isolated API from the
+repository root and explicitly override the URL:
 
 ```sh
 npm run dev:api

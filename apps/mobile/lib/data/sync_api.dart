@@ -111,9 +111,7 @@ class SyncApi {
   static const configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
   static String get baseUrl => configuredBaseUrl.isNotEmpty
       ? configuredBaseUrl
-      : kIsWeb
-          ? 'http://127.0.0.1:8787'
-          : 'http://10.0.2.2:8787';
+      : 'https://api.92-6-26-54.sslip.io';
   static const _tokenKey = 'glucotwin.session.token.v1';
   static const _accountKey = 'glucotwin.session.account.v1';
   final KeyValueStore store;
