@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import type { Account, BolusEntry, CareAssignment, DoctorRating, FoodEntry, LoginRequest, Message, RegistrationRequest } from '../types';
 export { mergeById } from './syncState.ts';
 import { withoutLocalSyncMetadata } from './syncState.ts';
@@ -31,6 +32,11 @@ export class SyncResponseError extends Error {
 export class SyncStorageError extends Error {
   constructor() { super('The browser could not save the authenticated session.'); }
 }
+export function apiUrl(path: string) {
+  const origin = import.meta.env?.VITE_API_ORIGIN?.trim().replace(/\/+$/, '') ?? '';
+  return `${origin}/api/${path}`;
+}
+
 
 const authenticationMessages = {
   connection: 'Unable to connect to the care service. Check your connection and try again.',
@@ -71,7 +77,7 @@ async function api<T>(path: string, method = 'GET', payload?: unknown): Promise<
   catch { throw new SyncStorageError(); }
   let response: Response;
   try {
-    response = await fetch(`/api/${path}`, {
+    response = await fetch(apiUrl(path), {
       method,
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: payload ? JSON.stringify(payload) : undefined,
