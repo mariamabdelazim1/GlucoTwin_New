@@ -25,7 +25,7 @@ import { patients } from './data/patients';
 import { initialMessages } from './data/messages';
 import { bolusHistory, foodLog } from './data/cgm';
 import { useStoredState } from './utils/storage';
-import { authenticationErrorMessage, bridgeAccount, getSnapshot, loginAccount, mergeById, requestCareDoctor, SyncApiError, syncAssignment, syncItem, syncRating, updateAccountProfile } from './utils/sync';
+import { apiUrl, authenticationErrorMessage, bridgeAccount, getSnapshot, loginAccount, mergeById, requestCareDoctor, SyncApiError, syncAssignment, syncItem, syncRating, updateAccountProfile } from './utils/sync';
 import type { GlucoseEntry } from './utils/sync';
 import { retryDecision } from './utils/syncState';
 import { mergePublicDoctors, sanitizeStoredAccounts } from './utils/accountState';
@@ -242,7 +242,7 @@ export default function App() {
     if (onLoginPage) return;
     const refreshDoctors = async () => {
       try {
-        const response = await fetch('/api/doctors');
+        const response = await fetch(apiUrl('doctors'));
         if (!response.ok) throw new Error('Doctor directory request failed');
         const result = await response.json() as { doctors: Account[]; ratings: DoctorRating[] };
         setRatings(result.ratings);
