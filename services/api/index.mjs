@@ -1,3 +1,4 @@
+import { mealPreview, modelConfig } from './meal-preview.mjs';
 import { createServer } from 'node:http';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -187,6 +188,13 @@ const server = createServer(async (req, res) => {
 
     const user = await authenticate(req);
     if (!user) throw new ApiError(401, 'Sign in required');
+    if (req.method === 'GET' && path === '/api/meal-preview/status')
+      return reply(res, 200, { configured: Boolean(modelConfig()) });
+    if (req.method === 'POST' && ['/api/meal-preview/estimate', '/api/meal-preview/forecast'].includes(path)) {
+      if (!modelConfig()) throw new ApiError(503, 'Meal model offline. Use the label calculator or enter carbs manually.');
+      return reply(res, 200, await mealPreview(pool, user, path.split('/').pop(), await readBody(req)));
+    }
+
 
     if (req.method === 'PUT' && path === '/api/profile') {
       const input = await readBody(req);
