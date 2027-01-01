@@ -45,7 +45,8 @@ function RoleOnly({ role, allowed, children }: { role: Role; allowed: Role[]; ch
   return allowed.includes(role) ? <>{children}</> : <Navigate to={fallback} replace />;
 }
 
-function Shell({ session, account, accounts, assignments, assignmentActions, onAssignmentDecision, onRequestDoctor, ratings, setRatings, allPatients, patientProfiles, messages, setMessages, foodEntries, setFoodEntries, bolusEntries, setBolusEntries, glucoseEntries, setGlucoseEntries, syncError, onUpdateAccount, onSignOut, directoryError }: {
+function Shell({ directory, session, account, accounts, assignments, assignmentActions, onAssignmentDecision, onRequestDoctor, ratings, setRatings, allPatients, patientProfiles, messages, setMessages, foodEntries, setFoodEntries, bolusEntries, setBolusEntries, glucoseEntries, setGlucoseEntries, syncError, onUpdateAccount, onSignOut, directoryError }: {
+  directory: DirectoryState;
   session: Session;
   account?: Account;
   accounts: Account[];
@@ -90,11 +91,11 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
     <AppSidebar role={role} account={account} collapsed={collapsed} mobileOpen={mobileOpen} dashboardTheme={bluePortalTheme} onSignOut={onSignOut} onToggle={() => { setMobileOpen((open) => !open); setCollapsed((value) => !value); }} onMobileClose={() => setMobileOpen(false)} />
     <div className="min-w-0 flex-1">
       <TopHeader title={title} role={role} account={account} />
-      <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-6">{syncError && role !== 'admin' ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{syncError}</div> : null}{directoryError ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{directoryError}</div> : null}<Routes>
+      <main className="mx-auto max-w-[1500px] px-4 py-6 md:px-6">{syncError && role !== 'admin' ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{syncError}</div> : null}{directoryError && role !== 'patient' ? <div role="alert" className="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{directoryError}</div> : null}<Routes>
         <Route path="/dashboard" element={<RoleOnly role={role} allowed={['doctor']}><Dashboard doctorId={session.id} doctorName={account?.doctorProfile?.fullName || 'Doctor'} patientRecords={allPatients} foodEntries={foodEntries} bolusEntries={bolusEntries} messages={messages} acceptedPatientSlugs={acceptedPatientSlugs} patientRequests={patientRequests} assignmentActions={assignmentActions} onAcceptPatient={(id) => onAssignmentDecision(id, 'accepted')} onDeclinePatient={(id) => onAssignmentDecision(id, 'declined')} /></RoleOnly>} />
         <Route path="/patient/dashboard" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
         <Route path="/patient/food" element={<RoleOnly role={role} allowed={['patient']}>{currentPatient && account?.patientProfile ? <PatientDashboard focusFood patient={currentPatient} doctorName={doctorName} assignmentStatus={currentAssignment?.status} foodEntries={foodEntries} setFoodEntries={setFoodEntries} bolusEntries={bolusEntries} setBolusEntries={setBolusEntries} /> : null}</RoleOnly>} />
-        <Route path="/patient/doctors" element={<RoleOnly role={role} allowed={['patient']}><Doctors accounts={accounts} ratings={ratings} patientAccount={account} assignmentStatus={currentAssignment?.status} onChoose={onRequestDoctor} onRate={(score) => {
+        <Route path="/patient/doctors" element={<RoleOnly role={role} allowed={['patient']}><Doctors directory={directory} error={directoryError} ratings={ratings} patientAccount={account} assignmentStatus={currentAssignment?.status} onChoose={onRequestDoctor} onRate={(score) => {
           if (!account?.patientProfile) return;
           const patientId = account.id;
           const doctorId = account.patientProfile.selectedDoctorId;
@@ -117,6 +118,8 @@ function Shell({ session, account, accounts, assignments, assignmentActions, onA
   </div>;
 }
 
+type DirectoryState = { doctors: Account[] | null; refresh: () => void };
+
 export default function App() {
   const onLoginPage = useLocation().pathname.startsWith('/login');
   const [accounts, setAccounts] = useStoredState('ddt.accounts.v1', seedAccounts, (value) => sanitizeStoredAccounts(value, seedAccounts));
@@ -127,6 +130,9 @@ export default function App() {
   const [bolusEntries, setBolusEntries] = useStoredState('ddt.bolus.v1', bolusHistory);
   const [glucoseEntries, setGlucoseEntries] = useStoredState<GlucoseEntry[]>('ddt.glucose.v1', []);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [liveDoctors, setLiveDoctors] = useState<Account[] | null>(null);
+  const [version, setVersion] = useState(0);
+  const directory = { doctors: liveDoctors, refresh: () => setVersion((v) => v + 1) };
   const [directoryError, setDirectoryError] = useState<string | null>(null);
   const [assignmentActions, setAssignmentActions] = useState<Record<string, AssignmentAction>>({});
   const inFlight = useRef(new Set<string>());
@@ -149,6 +155,8 @@ export default function App() {
       try {
         const snapshot = await getSnapshot();
         if (!active) return;
+        setLiveDoctors(snapshot.doctors);
+        setDirectoryError(null);
         const remoteAccounts = [...snapshot.doctors, ...snapshot.patients];
         setAccounts((current) => {
           let changed = false;
@@ -233,25 +241,29 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, [session, account?.patientProfile?.selectedDoctorId, foodEntries, bolusEntries, glucoseEntries, messages]);
   useEffect(() => {
-    setAccounts((current) => {
-      const missing = seedAccounts.filter((seed) => seed.role === 'doctor' && !current.some((account) => account.id === seed.id));
-      return missing.length ? [...current, ...missing] : current;
-    });
-  }, [setAccounts]);
-  useEffect(() => {
     if (onLoginPage) return;
+    const controller = new AbortController();
+    setLiveDoctors(null);
+    setDirectoryError(null);
     const refreshDoctors = async () => {
       try {
-        const response = await fetch(apiUrl('doctors'));
+        const response = await fetch(apiUrl('doctors'), { signal: controller.signal, cache: 'no-store' });
         if (!response.ok) throw new Error('Doctor directory request failed');
         const result = await response.json() as { doctors: Account[]; ratings: DoctorRating[] };
-        setRatings(result.ratings);
+        if (controller.signal.aborted) return;
+        if (!Array.isArray(result.doctors) || !Array.isArray(result.ratings)) throw new Error('Invalid directory');
+        setLiveDoctors(mergePublicDoctors([], result.doctors));
+        if (!session) setRatings(result.ratings);
         setAccounts((current) => mergePublicDoctors(current, result.doctors));
-        setDirectoryError(null);
-      } catch { setDirectoryError('The live doctor directory is unavailable. Showing saved profile information.'); }
+      } catch {
+        if (controller.signal.aborted) return;
+        setDirectoryError('Could not load registered doctors. Refresh the directory to try again.');
+        setLiveDoctors([]);
+      }
     };
     void refreshDoctors();
-  }, [onLoginPage, setAccounts, setRatings]);
+    return () => controller.abort();
+  }, [onLoginPage, session, version, setAccounts, setRatings]);
   useEffect(() => {
     if (messages.some((message) => !message.doctorId)) {
       setMessages((current) => current.map((message) => message.doctorId ? message : { ...message, doctorId: accounts.find((item) => item.id === message.patientSlug)?.patientProfile?.selectedDoctorId || 'DR-001' }));
@@ -341,13 +353,13 @@ export default function App() {
   const loginProps = { onSignIn: signIn, onRegister: register };
   return <Routes>
     <Route path="/" element={session ? <Navigate to={home} replace /> : <Landing />} />
-    <Route path="/doctors" element={session?.role === 'patient' ? <Navigate to="/patient/doctors" replace /> : <Doctors publicView accounts={accounts} ratings={ratings} error={directoryError} />} />
+    <Route path="/doctors" element={session?.role === 'patient' ? <Navigate to="/patient/doctors" replace /> : <Doctors publicView directory={directory} ratings={ratings} error={directoryError} />} />
     <Route path="/mobile-preview" element={session?.role === 'doctor' || session?.role === 'admin' ? <Navigate to={home} replace /> : <MobilePreview existingPatient={account?.role === 'patient' ? account : undefined} />} />
     <Route path="/login" element={session ? <Navigate to={home} replace /> : <Login {...loginProps} />} />
     <Route path="/login/doctor" element={session ? <Navigate to={home} replace /> : <Login mode="doctor" {...loginProps} />} />
     <Route path="/login/patient" element={session ? <Navigate to={home} replace /> : <Login mode="patient" {...loginProps} />} />
     <Route path="/login/admin" element={<Navigate to="/login" replace />} />
-    <Route path="/*" element={session && (session.role === 'admin' || account) ? <Shell session={session} account={account} accounts={accounts} assignments={assignments} assignmentActions={assignmentActions} onAssignmentDecision={decideAssignment} onRequestDoctor={chooseDoctor} ratings={ratings} setRatings={setRatings} allPatients={allPatients} patientProfiles={patientProfiles} messages={visibleMessages} setMessages={setMessages} foodEntries={visibleFood} setFoodEntries={setFoodEntries} bolusEntries={visibleBolus} setBolusEntries={setBolusEntries} glucoseEntries={glucoseEntries} setGlucoseEntries={setGlucoseEntries} syncError={displayedSyncError} directoryError={directoryError} onUpdateAccount={async (updated) => {
+    <Route path="/*" element={session && (session.role === 'admin' || account) ? <Shell directory={directory} session={session} account={account} accounts={accounts} assignments={assignments} assignmentActions={assignmentActions} onAssignmentDecision={decideAssignment} onRequestDoctor={chooseDoctor} ratings={ratings} setRatings={setRatings} allPatients={allPatients} patientProfiles={patientProfiles} messages={visibleMessages} setMessages={setMessages} foodEntries={visibleFood} setFoodEntries={setFoodEntries} bolusEntries={visibleBolus} setBolusEntries={setBolusEntries} glucoseEntries={glucoseEntries} setGlucoseEntries={setGlucoseEntries} syncError={displayedSyncError} directoryError={directoryError} onUpdateAccount={async (updated) => {
       try {
         const result = await updateAccountProfile(updated);
         setAccounts((current) => current.map((item) => item.id === updated.id ? result.account : item));
