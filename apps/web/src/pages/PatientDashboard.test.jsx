@@ -166,3 +166,37 @@ test('Food Log offers camera and gallery without requiring a photo', () => {
   expect(container.querySelector('input[capture="environment"]')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Add food' }).disabled).toBe(false);
 });
+
+test('carbs from a fractional serving can be logged without a model', () => {
+  render(<Harness focusFood initialFood={[]} />);
+  fireEvent.change(screen.getByPlaceholderText('Food items'), {target:{value:'Test meal'}});
+  fireEvent.click(screen.getByText('Calculate carbs from a nutrition label'));
+  fireEvent.change(screen.getByLabelText('Carbs per serving (g)'), {target:{value:'30'}});
+  fireEvent.change(screen.getByLabelText('Servings eaten'), {target:{value:'1.5'}});
+  fireEvent.click(screen.getByText('Use 45 g carbs'));
+  fireEvent.click(screen.getByRole('button', {name:'Add food'}));
+  expect(JSON.parse(screen.getByTestId('food-state').textContent)[0].consumedCarbsG).toBe(45);
+});
+
+test('photo estimate can be corrected before preview and editing clears stale predictions', async () => {
+  const {MealPreview} = await import('./MealPreview');
+  const setCarbs = vi.fn();
+  const props = { photo:new Blob(['synthetic']), setCarbs, setBusy:vi.fn(), preparing:false };
+  const mock = vi.fn(async url => ({ok:true, json:async () =>
+    url.endsWith('/status') ? {configured:true} : url.endsWith('/estimate') ? {carbs_g:{value:35}} :
+      {confirmed_g:30, glucose_mg_dl:Array(25).fill(118), assumptions:'Test only', meal_at:'2026-01-01T00:00:00Z'}}));
+  sessionStorage.setItem('ddt.sync.token','synthetic');
+  vi.stubGlobal('fetch', mock);
+  try {
+    const {rerender} = render(<MealPreview {...props} carbs="" />);
+    fireEvent.click(screen.getByText('Estimate carbs from photo'));
+    await screen.findByText(/Photo estimate:/);
+    expect(setCarbs).toHaveBeenCalledWith('35');
+    rerender(<MealPreview {...props} carbs="30" />);
+    fireEvent.click(screen.getByText('Preview glucose for 2 hours'));
+    await screen.findByText('+120 min: 118 mg/dL');
+    expect(JSON.parse(mock.mock.calls[3][1].body)).toEqual({confirmed_g:30});
+    rerender(<MealPreview {...props} carbs="20" />);
+    expect(screen.queryByText(/Simulated glucose/)).toBeNull();
+  } finally { vi.unstubAllGlobals(); sessionStorage.removeItem('ddt.sync.token'); }
+});

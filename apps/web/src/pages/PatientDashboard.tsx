@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { MealPreview } from './MealPreview';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MealPhotoPicker, SavedMealPhoto, mealPhoto } from './MealPhoto';
 import type { Dispatch, SetStateAction } from 'react';
@@ -100,10 +101,38 @@ export function PatientDashboard({
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    let active = true;
+    mealPhoto(patient.slug, 'draft').then(blob => {
+      if (active && blob) setPhoto(current => current || blob);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [patient.slug]);
+  const changePhoto = (next: Blob | null) => {
+    setPhoto(next);
+    setRevision(r => r + 1);
+    setFoodError('');
+    setNotice('');
+    if (!next) void mealPhoto(patient.slug, 'draft', null).catch(() => setFoodError('Could not remove the local draft.'));
+    if (photo) setMealForm(current => ({ ...current, carbs: '' }));
+  };
   const addFood = async () => {
     if (saving || preparing) return;
     const carbs = validCarbs(mealForm.carbs);
-    if (!mealForm.items.trim()) {
+    if (photo && !mealForm.carbs.trim()) {
+      setSaving(true);
+      setFoodError('');
+      try {
+        await mealPhoto(patient.slug, 'draft', photo);
+        setNotice('Photo draft saved in this browser. Enter carbs to log this meal. Only the photo is saved in the draft.');
+      } catch { setFoodError('Cannot store the draft on this device. Enter carbs to log the food.'); }
+      finally { setSaving(false); }
+      return;
+    }
+    if (!photo && !mealForm.items.trim()) {
       setFoodError('Enter the food items.');
       return;
     }
@@ -113,12 +142,12 @@ export function PatientDashboard({
     }
     const eventAt = new Date().toISOString();
     const id = crypto.randomUUID();
+    setNotice('');
     if (photo) {
       setSaving(true);
       try { await mealPhoto(patient.slug, id, photo); }
       catch {
-        setFoodError('Photo storage unavailable. Remove the photo to save this meal without it.');
-        return;
+        setNotice('The food was added without the photo. This browser could not store it.');
       } finally { setSaving(false); }
     }
     setFoodEntries((current) => [
@@ -128,7 +157,7 @@ export function PatientDashboard({
         patient: patient.name,
         time: currentLocalTime(eventAt),
         meal: mealForm.meal,
-        items: mealForm.items.trim(),
+        items: mealForm.items.trim() || mealForm.meal + ' photo',
         carbs: `${carbs}g`,
         impact: 'Pending CGM impact',
         status: 'eaten',
@@ -141,6 +170,8 @@ export function PatientDashboard({
       },
       ...current,
     ]);
+    if (photo) void mealPhoto(patient.slug, 'draft', null).catch(() => {});
+    setRevision(r => r + 1);
     setPhoto(null);
     setMealForm({ meal: 'Lunch', items: '', carbs: '' });
     setFoodError('');
@@ -205,8 +236,8 @@ export function PatientDashboard({
             {assignmentStatus === 'accepted' && <span className="rounded-md bg-clinical-secondary px-2 py-1 text-xs font-semibold text-clinical-primaryDark">Shared with assigned doctor</span>}
           </div>
           <div className="mt-4 rounded-lg border border-clinical-border bg-clinical-bg p-3">
-            <fieldset disabled={saving} className="grid min-w-0 gap-2">
-              <MealPhotoPicker image={photo} onChange={setPhoto} busy={preparing} setBusy={setPreparing} />
+            <fieldset disabled={saving || previewing} className="grid min-w-0 gap-2">
+              <MealPhotoPicker image={photo} onChange={changePhoto} busy={preparing} setBusy={setPreparing} />
               <select value={mealForm.meal} onChange={(event) => setMealForm({ ...mealForm, meal: event.target.value })} className="focus-ring rounded-md border border-clinical-border px-3 py-2 text-sm">
                 <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
               </select>
@@ -214,8 +245,11 @@ export function PatientDashboard({
                 <input value={mealForm.items} onChange={(event) => setMealForm({ ...mealForm, items: event.target.value })} placeholder="Food items" className="focus-ring min-w-0 rounded-md border border-clinical-border px-3 py-2 text-sm" />
                 <input aria-label="Carbohydrates in grams" value={mealForm.carbs} onChange={(event) => setMealForm({ ...mealForm, carbs: event.target.value })} inputMode="decimal" placeholder="Carbs g" className="focus-ring min-w-0 rounded-md border border-clinical-border px-3 py-2 text-sm" />
               </div>
-              <button disabled={preparing || saving} onClick={addFood} className="focus-ring inline-flex items-center justify-center gap-2 rounded-md bg-clinical-primary px-3 py-2 text-sm font-semibold text-white hover:bg-clinical-primaryDark"><Plus size={16} /> Add food</button>
+              <MealPreview key={revision} photo={photo} preparing={preparing} carbs={mealForm.carbs}
+                setCarbs={carbs => { setMealForm(current => ({ ...current, carbs })); setFoodError(''); setNotice(''); }} setBusy={setPreviewing} />
+              <button disabled={preparing || saving} onClick={addFood} className="focus-ring inline-flex items-center justify-center gap-2 rounded-md bg-clinical-primary px-3 py-2 text-sm font-semibold text-white hover:bg-clinical-primaryDark"><Plus size={16} /> {photo && !mealForm.carbs.trim() ? 'Save photo draft' : 'Add food'}</button>
             </fieldset>
+            {notice && <p role="status" className="mt-2 text-sm">{notice}</p>}
             {foodError ? <p role="alert" className="mt-2 text-sm text-red-700">{foodError}</p> : null}
           </div>
           <div className="mt-4 space-y-3">

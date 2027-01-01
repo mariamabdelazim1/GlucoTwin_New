@@ -96,7 +96,7 @@ export function MealPhotoPicker({ image, onChange, busy, setBusy }: {
       <button type="button" className={style} disabled={busy} onClick={() => camera.current?.click()}><Camera size={17} />Take photo</button>
       <button type="button" className={style} disabled={busy} onClick={() => gallery.current?.click()}><ImagePlus size={17} />Choose photo</button>
     </div>
-    <p className="mt-2 text-xs text-clinical-muted">Optional. Photos stay in this browser and are not shared with your doctor. Enter carbs manually.</p>
+    <p className="mt-2 text-xs text-clinical-muted">Photos are stored on this device. Only Estimate sends a photo for analysis. Add food requires confirmed carbs.</p>
     {busy && <p role="status">Preparing photo…</p>}
     {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
     {image && <Preview image={image} remove={() => onChange(null)} />}
