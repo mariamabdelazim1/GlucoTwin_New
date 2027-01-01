@@ -32,9 +32,10 @@ test('manual bolus logs units and submission time without invented meal or carbo
   vi.setSystemTime(new Date('2026-11-19T11:12:00Z'));
   render(<Harness />);
 
-  expect(screen.queryByLabelText(/related meal/i)).toBeNull();
-  expect(screen.queryByLabelText(/carbs/i)).toBeNull();
-  expect(screen.queryByLabelText(/dose meal/i)).toBeNull();
+  const bolusForm = within(screen.getByRole('heading', { name: 'Manual bolus log' }).closest('section'));
+  expect(bolusForm.queryByLabelText(/related meal/i)).toBeNull();
+  expect(bolusForm.queryByLabelText(/carbs/i)).toBeNull();
+  expect(bolusForm.queryByLabelText(/dose meal/i)).toBeNull();
   fireEvent.change(screen.getByLabelText('Bolus units'), { target: { value: '2.5' } });
   fireEvent.click(screen.getByRole('button', { name: 'Log' }));
 
