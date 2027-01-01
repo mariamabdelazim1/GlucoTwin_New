@@ -55,3 +55,17 @@ test('legacy account passwords are sanitized without changing profiles or pendin
   expect(JSON.parse(localStorage.getItem('ddt.glucose.v1'))).toEqual(pending);
   expect(localStorage.getItem('ddt.accounts.v1')).not.toContain('must-disappear');
 });
+
+test('an empty hosted directory hides local demos and refreshes when a doctor joins', async () => {
+  const fetcher = vi.fn()
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ doctors: [], ratings: [] }) })
+    .mockResolvedValueOnce({ ok: true, json: async () => response });
+  vi.stubGlobal('fetch', fetcher);
+  window.history.pushState({}, '', '/doctors');
+  render(<BrowserRouter><App /></BrowserRouter>);
+  expect(await screen.findByText('No doctors have registered yet.')).toBeTruthy();
+  expect(screen.queryAllByRole('article')).toHaveLength(0);
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh doctors' }));
+  expect(await screen.findByText('Dr. Sarah Server')).toBeTruthy();
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+});

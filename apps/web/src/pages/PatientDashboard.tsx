@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MealPhotoPicker, SavedMealPhoto, mealPhoto } from './MealPhoto';
 import type { Dispatch, SetStateAction } from 'react';
 import { Activity, Apple, Plus, Syringe, TrendingUp } from 'lucide-react';
 import { cgmReadings, digitalTwinForecast, forecastSnapshots } from '../data/cgm';
@@ -95,7 +97,11 @@ export function PatientDashboard({
   const [bolusUnits, setBolusUnits] = useState('');
   const [bolusError, setBolusError] = useState('');
 
-  const addFood = () => {
+  const [photo, setPhoto] = useState<Blob | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const addFood = async () => {
+    if (saving || preparing) return;
     const carbs = validCarbs(mealForm.carbs);
     if (!mealForm.items.trim()) {
       setFoodError('Enter the food items.');
@@ -106,9 +112,18 @@ export function PatientDashboard({
       return;
     }
     const eventAt = new Date().toISOString();
+    const id = crypto.randomUUID();
+    if (photo) {
+      setSaving(true);
+      try { await mealPhoto(patient.slug, id, photo); }
+      catch {
+        setFoodError('Photo storage unavailable. Remove the photo to save this meal without it.');
+        return;
+      } finally { setSaving(false); }
+    }
     setFoodEntries((current) => [
       {
-        id: crypto.randomUUID(),
+        id,
         patientSlug: patient.slug,
         patient: patient.name,
         time: currentLocalTime(eventAt),
@@ -126,6 +141,7 @@ export function PatientDashboard({
       },
       ...current,
     ]);
+    setPhoto(null);
     setMealForm({ meal: 'Lunch', items: '', carbs: '' });
     setFoodError('');
   };
@@ -169,6 +185,7 @@ export function PatientDashboard({
     <div className="patient-dashboard-content">
       {!focusFood ? <>
         <PageHeader title={`Welcome, ${patient.name}`} subtitle={patient.usesCgm ? 'Your glucose, forecast, food, and insulin records in one place.' : 'Your food and insulin records in one place.'} />
+        {!assignmentStatus && <Link to="/patient/doctors" className="focus-ring mb-5 inline-block rounded-md bg-clinical-primary px-4 py-2 font-semibold text-white">Find a doctor</Link>}
         {patient.slug === 'omar-hassan' ? <div role="status" className="mb-5 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Demo patient: sample CGM readings, forecasts, and historical logs. This is not a live sensor feed.</div> : null}
         {assignmentStatus && assignmentStatus !== 'accepted' ? <div className="surface mb-6 p-4 text-sm"><strong>Doctor request {assignmentStatus}</strong><p className="mt-1 text-clinical-muted">{doctorName} will appear here after accepting your request. You can still record food and insulin.</p></div> : null}
         {patient.usesCgm ? (
@@ -188,7 +205,8 @@ export function PatientDashboard({
             {assignmentStatus === 'accepted' && <span className="rounded-md bg-clinical-secondary px-2 py-1 text-xs font-semibold text-clinical-primaryDark">Shared with assigned doctor</span>}
           </div>
           <div className="mt-4 rounded-lg border border-clinical-border bg-clinical-bg p-3">
-            <div className="grid gap-2">
+            <fieldset disabled={saving} className="grid min-w-0 gap-2">
+              <MealPhotoPicker image={photo} onChange={setPhoto} busy={preparing} setBusy={setPreparing} />
               <select value={mealForm.meal} onChange={(event) => setMealForm({ ...mealForm, meal: event.target.value })} className="focus-ring rounded-md border border-clinical-border px-3 py-2 text-sm">
                 <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
               </select>
@@ -196,8 +214,8 @@ export function PatientDashboard({
                 <input value={mealForm.items} onChange={(event) => setMealForm({ ...mealForm, items: event.target.value })} placeholder="Food items" className="focus-ring min-w-0 rounded-md border border-clinical-border px-3 py-2 text-sm" />
                 <input aria-label="Carbohydrates in grams" value={mealForm.carbs} onChange={(event) => setMealForm({ ...mealForm, carbs: event.target.value })} inputMode="decimal" placeholder="Carbs g" className="focus-ring min-w-0 rounded-md border border-clinical-border px-3 py-2 text-sm" />
               </div>
-              <button onClick={addFood} className="focus-ring inline-flex items-center justify-center gap-2 rounded-md bg-clinical-primary px-3 py-2 text-sm font-semibold text-white hover:bg-clinical-primaryDark"><Plus size={16} /> Add food</button>
-            </div>
+              <button disabled={preparing || saving} onClick={addFood} className="focus-ring inline-flex items-center justify-center gap-2 rounded-md bg-clinical-primary px-3 py-2 text-sm font-semibold text-white hover:bg-clinical-primaryDark"><Plus size={16} /> Add food</button>
+            </fieldset>
             {foodError ? <p role="alert" className="mt-2 text-sm text-red-700">{foodError}</p> : null}
           </div>
           <div className="mt-4 space-y-3">
@@ -208,6 +226,7 @@ export function PatientDashboard({
                   <span className="text-right text-xs text-clinical-muted">{foodDateLabel(entry)}</span>
                 </div>
                 <p className="mt-1 text-sm text-clinical-muted">{entry.items}</p>
+                <SavedMealPhoto patient={patient.slug} meal={entry.id} />
                 <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
                   <span className="rounded-md bg-clinical-secondary px-2 py-1">{displayCarbs(entry)} carbs</span>
                   <span className="rounded-md bg-amber-50 px-2 py-1 text-clinical-warning">{entry.impact}</span>

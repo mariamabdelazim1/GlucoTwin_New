@@ -158,3 +158,11 @@ test('Food Log route renders only the two log sections before and after new entr
   expect(document.querySelectorAll('.patient-log-region .surface')).toHaveLength(2);
   expect(screen.queryByText('Predicted Glucose')).toBeNull();
 });
+
+test('Food Log offers camera and gallery without requiring a photo', () => {
+  const { container } = render(<Harness focusFood />);
+  expect(screen.getByRole('button', { name: 'Take photo' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Choose photo' })).toBeTruthy();
+  expect(container.querySelector('input[capture="environment"]')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Add food' }).disabled).toBe(false);
+});
